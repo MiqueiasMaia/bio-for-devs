@@ -96,7 +96,7 @@ export default function ChapterList() {
                     className="font-mono text-xs shrink-0 hidden sm:block"
                     style={{ color: "var(--color-text-muted)" }}
                   >
-                    {part.chapters.length} chapters
+                    {t("chaptersCount", { count: part.chapters.length })}
                   </span>
                 </button>
 

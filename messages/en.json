@@ -48,6 +48,7 @@
     "heading": "The Curriculum",
     "readChapter": "Read chapter",
     "minutes": "min read",
+    "chaptersCount": "{count} chapters",
     "parts": {
       "0": "Why This Matters",
       "1": "The Infrastructure of Life",
