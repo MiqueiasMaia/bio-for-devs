@@ -1,0 +1,127 @@
+---
+title: "Receptors and Ligands"
+part: 4
+slug: "receptors-and-ligands"
+description: "Receptors are molecular sensors — proteins that detect specific extracellular signals and transduce them into intracellular responses."
+tags: ["receptors", "ligands", "cell signaling", "pharmacology"]
+hasCode: false
+estimatedMinutes: 12
+---
+
+A cell cannot see, hear, or taste. It lives in a chemical environment it can only sample through molecular contact. The mechanism by which cells detect and interpret their environment is through **receptors** — proteins that bind specific signaling molecules (**ligands**) with high specificity and affinity, and in doing so, change their own state and trigger a cellular response.
+
+This receptor-ligand system is the cell's sensory apparatus. Understanding it is essential for pharmacology (most drugs work by binding receptors), cell biology (virtually all intercellular communication uses receptors), and bioinformatics (receptor expression patterns determine cell responses to drugs and environments).
+
+## The Receptor-Ligand Relationship
+
+A receptor is characterized by:
+- **Specificity**: binds a defined set of ligands, not all molecules
+- **Affinity**: strength of binding, quantified as dissociation constant (Kd). Lower Kd = tighter binding.
+- **Saturation**: a finite number of receptors; binding follows a saturation curve
+- **Signal transduction**: binding triggers a conformational change that propagates information
+
+A **ligand** is any molecule that binds a receptor:
+- **Agonist**: binds and activates the receptor (mimics the natural ligand)
+- **Antagonist**: binds and blocks activation (competes with agonist but doesn't activate)
+- **Partial agonist**: binds and produces submaximal activation
+- **Inverse agonist**: binds and reduces activity below basal level (for constitutively active receptors)
+
+<Analogy title="Receptor-ligand as API authentication">
+Think of a receptor as an API endpoint that requires a specific authentication token (ligand). The shape and charge distribution of the ligand is the token; the receptor's binding pocket is the verifier. Only the correct token triggers the downstream response.
+
+An agonist is a valid token. An antagonist is a structurally similar molecule that occupies the endpoint without triggering a response — like a key that fits the lock but doesn't turn. An inverse agonist turns the response below baseline — like a key that actively locks a previously cracked door.
+
+Drug design is largely the engineering of better tokens: molecules with higher specificity (fewer off-target receptors) and appropriate agonism/antagonism for the therapeutic goal.
+</Analogy>
+
+## Receptor Classes
+
+### G Protein-Coupled Receptors (GPCRs)
+
+**GPCRs** are the largest family of membrane receptors in the human genome (~800 members). They share a characteristic 7-transmembrane helix structure and signal through heterotrimeric **G proteins** (Gα, Gβ, Gγ subunits).
+
+When a ligand binds the GPCR, the receptor undergoes a conformational change that causes Gα to exchange GDP for GTP and dissociate from Gβγ. Both Gα-GTP and Gβγ then activate downstream effectors:
+- Gαs activates adenylyl cyclase → cAMP production → PKA activation
+- Gαi inhibits adenylyl cyclase → reduced cAMP
+- Gαq activates PLCβ → IP₃ and DAG production → Ca²⁺ release and PKC activation
+- Gβγ activates K⁺ channels, ion channels, PI3K
+
+GPCRs mediate responses to an enormous range of ligands: hormones (adrenaline, glucagon), neurotransmitters (dopamine, serotonin), chemokines (CCR5, target of HIV entry), light (rhodopsin in the eye), and odorants (olfactory receptors — the largest subfamily with ~400 members).
+
+**~35% of all FDA-approved drugs target GPCRs** — the largest single drug target class.
+
+### Receptor Tyrosine Kinases (RTKs)
+
+**RTKs** have an extracellular ligand-binding domain, a single transmembrane helix, and an intracellular kinase domain. When a growth factor (EGF, PDGF, VEGF, insulin) binds, it induces receptor dimerization. The two kinase domains trans-phosphorylate each other on tyrosine residues in the activation loop, activating the kinase.
+
+The phosphorylated receptor then serves as a docking platform for SH2 domain-containing proteins, which bind the phosphotyrosines and initiate downstream signaling cascades (RAS-MAPK, PI3K-AKT, STATs).
+
+RTKs are central to cancer biology. EGFR is amplified or mutated in lung, breast, and head/neck cancers. HER2 (ERBB2) is amplified in ~20% of breast cancers. Targeted therapies (gefitinib, erlotinib for EGFR; trastuzumab for HER2) revolutionized treatment of these cancers.
+
+### Cytokine Receptors (JAK-STAT)
+
+Many cytokines and growth factors signal through receptors that lack intrinsic kinase activity but are constitutively associated with **JAK** (Janus kinase) family kinases. Cytokine binding induces receptor dimerization → JAK activation → JAK cross-phosphorylation → phosphorylation of **STAT** transcription factors → STAT dimerization → nuclear translocation → gene expression changes.
+
+The JAK-STAT pathway mediates responses to interferons, interleukins, and hematopoietic growth factors. JAK inhibitors (ruxolitinib, baricitinib, tofacitinib) are approved for myelofibrosis, rheumatoid arthritis, and COVID-19.
+
+### Ion Channel Receptors (Ionotropic Receptors)
+
+Also called **ligand-gated ion channels**. The receptor IS the ion channel. When a neurotransmitter binds, the channel opens, allowing ions to flow rapidly (within milliseconds). Used for fast synaptic transmission.
+
+- **Nicotinic acetylcholine receptor**: Na⁺/K⁺ channel, opened by acetylcholine at neuromuscular junctions
+- **GABA-A receptor**: Cl⁻ channel, opened by GABA; target of benzodiazepines and barbiturates
+- **NMDA/AMPA receptors**: glutamate-gated channels; central to learning and memory
+
+### Nuclear Receptors
+
+These are intracellular receptors for lipid-soluble signals (steroids, thyroid hormone, retinoic acid, vitamin D). The ligand diffuses through the membrane, binds the receptor in the cytoplasm or nucleus, and the receptor-ligand complex binds DNA directly as a TF.
+
+Nuclear receptors include: estrogen receptor (ER), androgen receptor (AR), glucocorticoid receptor (GR), thyroid hormone receptor (TR), retinoic acid receptor (RAR), PPARs.
+
+ER is the target of tamoxifen and aromatase inhibitors in breast cancer. AR is the target of enzalutamide in prostate cancer. GR is the target of glucocorticoids (dexamethasone) in inflammation. Nuclear receptors are among the most tractable drug targets because the ligand-binding domain is well-defined.
+
+## Receptor Kinetics and Dose-Response
+
+The quantitative relationship between ligand concentration and receptor response follows **saturation binding** kinetics:
+
+```
+Fraction occupied = [L] / (Kd + [L])
+```
+
+At ligand concentration equal to Kd, 50% of receptors are occupied. This is a hyperbolic curve (sigmoidal when plotted on a log scale) — the classic dose-response relationship.
+
+For pharmacology, EC₅₀ (half-maximal effective concentration) is measured for agonists; IC₅₀ (half-maximal inhibitory concentration) for antagonists. These are the primary quantitative outputs of drug screening.
+
+<Callout type="info" title="Allosteric modulation">
+Most classical pharmacology assumes ligands bind the orthosteric (primary) binding site where the natural ligand binds. **Allosteric modulators** bind elsewhere on the receptor and change its response to orthosteric ligands:
+- **PAMs (Positive Allosteric Modulators)**: enhance agonist response without activating the receptor alone. More subtle modulation; often fewer side effects.
+- **NAMs (Negative Allosteric Modulators)**: reduce agonist response.
+
+Benzodiazepines are PAMs at GABA-A receptors: they don't open the chloride channel themselves but make GABA more potent at doing so. This is why benzodiazepines are safer than barbiturates (which are full agonists) — they can only work when GABA is present.
+</Callout>
+
+## Receptor Desensitization and Downregulation
+
+Receptors don't remain active indefinitely. After sustained ligand exposure:
+
+**Desensitization (rapid, minutes)**: GPCRs are phosphorylated by GRKs (GPCR kinases) on their intracellular tails. β-arrestin binds the phosphorylated receptor, sterically blocking G protein coupling. The receptor is functionally uncoupled while still on the cell surface.
+
+**Internalization (minutes–hours)**: β-arrestin recruits clathrin and the receptor is endocytosed. In endosomes, it can either be recycled to the surface (resensitization) or targeted to lysosomes for degradation.
+
+**Downregulation (hours–days)**: sustained activation leads to net reduction in receptor number at the cell surface, through decreased transcription and/or increased degradation.
+
+This is the molecular basis of **drug tolerance**: prolonged receptor stimulation by a drug leads to desensitization and downregulation, requiring higher doses for the same effect. It underlies tolerance to opioids, benzodiazepines, and many other drugs.
+
+## Receptor Expression in Bioinformatics
+
+Receptor biology intersects bioinformatics at several points:
+
+**Cell type identification**: single-cell RNA-seq identifies cell types partly based on receptor expression. CD8+ T cells express CD8 (CD8A/CD8B), T cell receptors (TRAC/TRBC), and co-stimulatory receptors. NK cells express NK cell receptors (NKG2D, KIRs). These expression patterns are standard cell type markers.
+
+**Drug response prediction**: which cells will respond to a drug often depends on which cells express the target receptor. Receptor expression from bulk or single-cell RNA-seq predicts response patterns.
+
+**Ligand-receptor interaction analysis**: tools like CellChat, NicheNet, and LIANA infer cell-cell communication from single-cell data by identifying which cells express complementary ligands and receptors. This reveals how cells in a tumor microenvironment or developing tissue communicate.
+
+**GPCR databases**: GPCRdb provides structural, pharmacological, and sequence data for all GPCRs. The Drugbank and ChEMBL databases link receptors to known drugs and pharmacological activities.
+
+The receptor-ligand interaction landscape is dense with clinically relevant biology — understanding it provides the mechanistic foundation for interpreting drug effects, cell type behaviors, and intercellular communication in complex tissues.

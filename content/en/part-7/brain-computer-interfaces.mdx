@@ -1,0 +1,161 @@
+---
+title: "Brain-Computer Interfaces (BCI)"
+part: 7
+slug: "brain-computer-interfaces"
+description: "BCIs decode neural signals into device commands — from clinical communication aids to motor neuroprosthetics to augmentation technology."
+tags: ["BCI", "brain-computer interface", "neuroprosthetics", "neural decoding"]
+hasCode: false
+estimatedMinutes: 16
+---
+
+A patient with ALS has lost the ability to speak or move but retains full cognitive capacity. A spinal cord injury has severed the connection between the brain and the limbs. A cochlear hair cell degeneration has destroyed hearing. In each case, the brain's information is intact — the interface to the world has failed. **Brain-computer interfaces** are technologies that bypass the failed interface by reading neural signals directly.
+
+Beyond clinical applications, BCI sits at the intersection of several fields that are reshaping computing: neuroscience, signal processing, machine learning, and implantable hardware. Understanding it requires integrating everything in Part 7 — neural signal properties, decoding methodology, and the biological constraints on signal quality.
+
+## The BCI Pipeline
+
+Every BCI shares the same basic architecture:
+
+```
+Neural signal acquisition
+    ↓
+Preprocessing and artifact rejection
+    ↓
+Feature extraction
+    ↓
+Decoding (signal → intent)
+    ↓
+Device command (cursor, prosthetic, speech synthesizer)
+    ↓
+Feedback to user
+    ↑
+(closed-loop: feedback modifies neural signals → update decoder)
+```
+
+The quality of each step determines BCI performance. Signal acquisition determines bandwidth and noise floor. Feature extraction determines the information available to the decoder. The decoder transforms features into commands. Feedback enables learning and decoder calibration.
+
+## Invasive BCIs: High-Resolution Neural Recording
+
+### Electrocorticography (ECoG)
+
+**ECoG** places electrode grids on the cortical surface (subdural, under the dura). Developed in epilepsy surgery for seizure focus mapping, it's increasingly used for BCI research:
+- Better spatial resolution than EEG (~1 cm)
+- Higher frequencies accessible (gamma band, HFB: high-frequency broadband)
+- No skull filtering
+- Requires craniotomy; lower infection risk than penetrating electrodes
+- Typically temporary (1–2 weeks); chronic ECoG implants being developed
+
+### Intracortical Microelectrodes
+
+Penetrating arrays record from individual neurons and small populations within the cortex:
+
+**Utah Array** (Blackrock Neurotech): 10×10 grid of silicon needles, 400 μm spacing, 1–1.5 mm depth. Records spikes and LFPs from ~100 sites simultaneously. The standard for motor BCI research and clinical trials.
+
+**Neuropixels**: research probe with 960 recording sites along a thin shank, spanning multiple cortical layers and subcortical structures simultaneously. Transformed systems neuroscience; not yet approved for human implantation.
+
+**BrainGate consortium** demonstrated the first high-performance intracortical BCIs in paralyzed humans:
+- Matthew Nagle (2004): first human with a Utah array; could move cursor, watch TV, control lights
+- Jens Naumann et al.: various demonstrations of cursor control, typing, limb movement via FES (functional electrical stimulation)
+- 2012 and beyond: high-performance decoding of arm movements enabling real-time cursor control and robotic arm manipulation
+
+**Neural interface degradation**: foreign body response causes gliosis and neuronal loss around electrode tracks over months to years, degrading signal quality. Materials science and coating strategies to reduce the immune response are an active research area.
+
+### Neuralink and Commercial BCIs
+
+**Neuralink** (Elon Musk's company) developed the "N1 chip" — a 64-thread polymer electrode array implanted by a surgical robot, with on-chip amplification and wireless data transmission. First human implant (January 2024) enabled cursor control via motor imagery. The company aims for high-bandwidth neural communication, though current clinical capabilities are comparable to academic BCI systems.
+
+Other commercial systems: **Synchron's Stentrode** (endovascular — inserted via blood vessels, no open brain surgery), **Paradromics**, **Blackrock Neurotech** (Utah array, clinical use).
+
+## Non-Invasive BCIs: EEG-Based
+
+EEG provides a non-invasive, relatively affordable route to BCIs, though with much lower information transfer rates than invasive approaches.
+
+### P300 Speller
+
+The P300 is a positive EEG deflection ~300 ms after an infrequent, attended target stimulus. In a P300 speller:
+- A matrix of characters is displayed; rows and columns flash randomly
+- When the user's target character flashes, it evokes a P300
+- Identify which row+column evoked the P300 → decode the intended character
+
+Validated clinically for ALS patients. Information transfer rate: ~10–25 characters per minute. No training required — the P300 is elicited automatically by attending to the stimulus.
+
+### SSVEP (Steady-State Visual Evoked Potential)
+
+Visual cortex responds at the same frequency as a flickering visual stimulus. Different targets flicker at different frequencies (e.g., 8 Hz, 10 Hz, 12 Hz, 15 Hz):
+- User looks at target → occipital EEG shows peak at that frequency
+- Frequency classification → command
+
+Fast to decode (~1 second), high accuracy. Used in commercial BCIs and research. Limitation: requires visual stimuli, limiting use in severely visually impaired patients.
+
+### Motor Imagery BCI
+
+Users imagine moving limbs (without actual movement). Motor imagery produces event-related desynchronization (ERD) of alpha and beta rhythms over motor cortex, lateralized to the imagined limb:
+- Right hand imagery → ERD over left motor cortex
+- Left hand imagery → ERD over right motor cortex
+- Foot imagery → ERD over vertex (top of head)
+
+Decoding lateralized ERD patterns allows 2–4 class BCIs. Performance is highly user-dependent: ~30% of users ("BCI illiterates") cannot produce discriminable signals even after training. Why? Unknown — possibly related to cortical activation patterns during imagery.
+
+## Decoding: From Features to Intent
+
+Feature extraction → decoder is the core machine learning problem in BCI:
+
+### Feature Types
+
+**Time domain**: raw signal amplitude, bandpower in specific frequency bands (alpha, beta, gamma)
+
+**Frequency domain**: power spectral density, coherence between channels, phase
+
+**Spatial domain**: ICA components, beamformer spatial filters (LCMV), CSP (Common Spatial Patterns) for motor imagery classification
+
+### Classifier Types
+
+**LDA (Linear Discriminant Analysis)**: fast, few parameters, often competitive with complex models for EEG classification. Standard baseline.
+
+**SVM**: good margin maximization; works well for small training sets (EEG sessions are short).
+
+**Riemannian geometry classifiers**: represent EEG covariance matrices as points on a Riemannian manifold; distance metrics on the manifold are more robust than Euclidean approaches. State-of-the-art for motor imagery and P300 BCIs.
+
+**Deep learning**: CNNs and EEGNet (a compact CNN designed for EEG) have achieved competitive or superior performance. Require more data; domain adaptation methods address cross-session and cross-subject variability.
+
+### Neural Population Decoding (Motor BCIs)
+
+For high-dimensional intracortical recordings:
+
+**Kalman filter**: models neural activity as a linear function of kinematic state; filters velocity from population activity in real time. Standard in motor BCIs.
+
+**RNN-based decoders**: recurrent networks model the temporal dynamics of neural population activity; higher performance but more complex to train and adapt.
+
+**Factor analysis**: dimensionality reduction to extract low-dimensional "neural manifold" trajectories; decoding in the low-dimensional space is often more robust.
+
+## Performance Metrics
+
+BCI performance is measured by:
+- **Accuracy**: classification accuracy on held-out trials
+- **Information transfer rate (ITR)**: bits per second or bits per minute, combining accuracy and speed
+- **Online vs. offline performance**: classifiers trained on past data (offline) may not generalize to real-time use (online) — non-stationarity
+- **Subject-independence**: can a decoder trained on one subject work on another? (essential for consumer BCIs)
+
+Top invasive BCIs achieve: ~10 words/minute for handwriting decoding (Shenoy lab, 2021), ~80 words/minute for speech decoding from ECoG (Chang lab, 2023). These are competitive with or exceeding standard assistive technology.
+
+## The Closed-Loop BCI
+
+The most powerful BCIs are **closed-loop**: the user receives feedback (visual, auditory, somatosensory) about the BCI's interpretation, allowing real-time correction and, over time, neural adaptation to optimize signals for BCI control.
+
+Evidence shows that with closed-loop feedback, the motor cortex "remaps" — neurons that previously encoded arm movements begin encoding cursor movements, with the learning following Hebbian principles. This **cortical plasticity** can dramatically improve BCI performance and reduce user workload.
+
+**Neural stimulation BCIs** close the loop in the other direction: not only reading neural signals but writing them back. Cochlear implants are the oldest and most successful example — they stimulate the auditory nerve with electrical pulses encoding sound, restoring hearing to ~700,000 people worldwide. The same principle is being applied to:
+- Retinal prostheses (Argus II, Alpha IMS)
+- Deep brain stimulation (DBS) for Parkinson's, treatment-resistant depression
+- Spinal cord stimulation for chronic pain and restored walking
+- Somatosensory feedback for prosthetic limbs (bidirectional prostheses)
+
+## Ethical and Future Considerations
+
+BCI raises substantial questions:
+- **Privacy**: BCIs that decode thought could expose mental content beyond the user's control
+- **Agency**: closed-loop BCIs that continuously adapt raise questions about where the human ends and the device begins
+- **Equity**: high costs currently limit access to wealthy countries and patients
+- **Enhancement vs. treatment**: the same technology used to restore function could theoretically augment function in non-disabled users
+
+For computational practitioners, the BCI field represents one of the most direct connections between neural data analysis skills and human outcomes. The signal processing and ML methods used in BCI are closely related to clinical EEG analysis, neuroimaging, and single-cell recording — making BCI a useful unifying context for Chapter 7.7's practical exercises.

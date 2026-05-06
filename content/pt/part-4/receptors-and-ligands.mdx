@@ -1,0 +1,127 @@
+---
+title: "Receptores e Ligantes"
+part: 4
+slug: "receptors-and-ligands"
+description: "Receptores são sensores moleculares — proteínas que detectam sinais extracelulares específicos e os transduzem em respostas intracelulares."
+tags: ["receptores", "ligantes", "sinalização celular", "farmacologia"]
+hasCode: false
+estimatedMinutes: 12
+---
+
+Uma célula não consegue ver, ouvir ou sentir sabor. Ela vive em um ambiente químico que só pode amostrar por meio de contato molecular. O mecanismo pelo qual as células detectam e interpretam seu ambiente é através de **receptores** — proteínas que ligam moléculas sinalizadoras específicas (**ligantes**) com alta especificidade e afinidade, e ao fazê-lo, mudam seu próprio estado e desencadeiam uma resposta celular.
+
+Esse sistema receptor-ligante é o aparato sensorial da célula. Entendê-lo é essencial para a farmacologia (a maioria dos medicamentos funciona ligando-se a receptores), a biologia celular (virtualmente toda comunicação intercelular usa receptores) e a bioinformática (padrões de expressão de receptores determinam as respostas celulares a medicamentos e ambientes).
+
+## A Relação Receptor-Ligante
+
+Um receptor é caracterizado por:
+- **Especificidade**: liga um conjunto definido de ligantes, não todas as moléculas
+- **Afinidade**: força de ligação, quantificada como constante de dissociação (Kd). Kd menor = ligação mais forte.
+- **Saturação**: número finito de receptores; a ligação segue uma curva de saturação
+- **Transdução de sinal**: a ligação desencadeia uma mudança conformacional que propaga informação
+
+Um **ligante** é qualquer molécula que se liga a um receptor:
+- **Agonista**: liga e ativa o receptor (imita o ligante natural)
+- **Antagonista**: liga e bloqueia a ativação (compete com o agonista mas não o ativa)
+- **Agonista parcial**: liga e produz ativação submáxima
+- **Agonista inverso**: liga e reduz a atividade abaixo do nível basal (para receptores constitutivamente ativos)
+
+<Analogy title="Receptor-ligante como autenticação de API">
+Pense em um receptor como um endpoint de API que requer um token de autenticação específico (ligante). A forma e distribuição de carga do ligante é o token; o bolso de ligação do receptor é o verificador. Apenas o token correto aciona a resposta downstream.
+
+Um agonista é um token válido. Um antagonista é uma molécula estruturalmente similar que ocupa o endpoint sem acionar uma resposta — como uma chave que se encaixa na fechadura mas não gira. Um agonista inverso leva a resposta abaixo da linha de base — como uma chave que ativamente fecha uma porta que estava entreaberta.
+
+O design de medicamentos é amplamente a engenharia de tokens melhores: moléculas com maior especificidade (menos receptores fora do alvo) e agonismo/antagonismo apropriado para o objetivo terapêutico.
+</Analogy>
+
+## Classes de Receptores
+
+### Receptores Acoplados à Proteína G (GPCRs)
+
+**GPCRs** são a maior família de receptores de membrana no genoma humano (~800 membros). Eles compartilham uma característica estrutura de 7 hélices transmembrana e sinalizam por meio de **proteínas G** heterotrímeras (subunidades Gα, Gβ, Gγ).
+
+Quando um ligante se liga ao GPCR, o receptor sofre uma mudança conformacional que faz com que Gα troque GDP por GTP e se dissocie de Gβγ. Tanto Gα-GTP quanto Gβγ então ativam efetores downstream:
+- Gαs ativa a adenilil ciclase → produção de AMPc → ativação de PKA
+- Gαi inibe a adenilil ciclase → AMPc reduzido
+- Gαq ativa PLCβ → produção de IP₃ e DAG → liberação de Ca²⁺ e ativação de PKC
+- Gβγ ativa canais de K⁺, canais iônicos, PI3K
+
+GPCRs medeiam respostas a uma enorme variedade de ligantes: hormônios (adrenalina, glucagon), neurotransmissores (dopamina, serotonina), quimiocinas (CCR5, alvo de entrada do HIV), luz (rodopsina no olho) e odorantes (receptores olfativos — a maior subfamília com ~400 membros).
+
+**~35% de todos os medicamentos aprovados pela FDA têm como alvo GPCRs** — a maior classe única de alvos de medicamentos.
+
+### Receptores Tirosina Quinases (RTKs)
+
+**RTKs** têm um domínio extracelular de ligação ao ligante, uma única hélice transmembrana e um domínio de quinase intracelular. Quando um fator de crescimento (EGF, PDGF, VEGF, insulina) se liga, induz a dimerização do receptor. Os dois domínios de quinase se trans-fosforilam em resíduos de tirosina no loop de ativação, ativando a quinase.
+
+O receptor fosforilado então serve como plataforma de ancoragem para proteínas contendo domínio SH2, que se ligam às fosfotirosinas e iniciam cascatas de sinalização downstream (RAS-MAPK, PI3K-AKT, STATs).
+
+RTKs são centrais para a biologia do câncer. EGFR é amplificado ou mutado em cânceres de pulmão, mama e cabeça/pescoço. HER2 (ERBB2) é amplificado em ~20% dos cânceres de mama. Terapias direcionadas (gefitinibe, erlotinibe para EGFR; trastuzumabe para HER2) revolucionaram o tratamento desses cânceres.
+
+### Receptores de Citocinas (JAK-STAT)
+
+Muitas citocinas e fatores de crescimento sinalizam por meio de receptores que carecem de atividade intrínseca de quinase, mas estão constitutivamente associados a quinases da família **JAK** (Janus kinase). A ligação de citocinas induz dimerização do receptor → ativação de JAK → cross-fosforilação de JAK → fosforilação de fatores de transcrição **STAT** → dimerização de STAT → translocação nuclear → mudanças na expressão gênica.
+
+A via JAK-STAT media respostas a interferons, interleucinas e fatores de crescimento hematopoiéticos. Inibidores de JAK (ruxolitinibe, baricitinibe, tofacitinibe) são aprovados para mielofibrose, artrite reumatoide e COVID-19.
+
+### Receptores de Canais Iônicos (Receptores Ionotrópicos)
+
+Também chamados de **canais iônicos dependentes de ligante**. O receptor É o canal iônico. Quando um neurotransmissor se liga, o canal abre, permitindo que íons fluam rapidamente (em milissegundos). Usado para transmissão sináptica rápida.
+
+- **Receptor nicotínico de acetilcolina**: canal de Na⁺/K⁺, aberto pela acetilcolina nas junções neuromusculares
+- **Receptor GABA-A**: canal de Cl⁻, aberto pelo GABA; alvo de benzodiazepínicos e barbitúricos
+- **Receptores NMDA/AMPA**: canais dependentes de glutamato; centrais para aprendizado e memória
+
+### Receptores Nucleares
+
+São receptores intracelulares para sinais lipossolúveis (esteroides, hormônio tireoidiano, ácido retinoico, vitamina D). O ligante se difunde pela membrana, liga-se ao receptor no citoplasma ou núcleo, e o complexo receptor-ligante se liga diretamente ao DNA como um TF.
+
+Receptores nucleares incluem: receptor de estrogênio (ER), receptor de androgênio (AR), receptor de glicocorticoide (GR), receptor do hormônio tireoidiano (TR), receptor do ácido retinoico (RAR), PPARs.
+
+ER é o alvo do tamoxifeno e dos inibidores da aromatase no câncer de mama. AR é o alvo da enzalutamida no câncer de próstata. GR é o alvo dos glicocorticoides (dexametasona) na inflamação. Receptores nucleares estão entre os alvos de medicamentos mais tratáveis porque o domínio de ligação ao ligante é bem definido.
+
+## Cinética de Receptor e Relação Dose-Resposta
+
+A relação quantitativa entre a concentração do ligante e a resposta do receptor segue a cinética de **ligação de saturação**:
+
+```
+Fração ocupada = [L] / (Kd + [L])
+```
+
+Na concentração de ligante igual a Kd, 50% dos receptores estão ocupados. Esta é uma curva hiperbólica (sigmoidal quando plotada em escala log) — a relação dose-resposta clássica.
+
+Para farmacologia, EC₅₀ (concentração efetiva semi-máxima) é medida para agonistas; IC₅₀ (concentração inibitória semi-máxima) para antagonistas. Esses são os principais resultados quantitativos do screening de medicamentos.
+
+<Callout type="info" title="Modulação alostérica">
+A maioria da farmacologia clássica assume que os ligantes se ligam ao sítio ortostérico (primário) onde o ligante natural se liga. **Moduladores alostéricos** se ligam em outro lugar no receptor e mudam sua resposta aos ligantes ortostéricos:
+- **PAMs (Moduladores Alostéricos Positivos)**: aumentam a resposta ao agonista sem ativar o receptor sozinhos. Modulação mais sutil; frequentemente menos efeitos colaterais.
+- **NAMs (Moduladores Alostéricos Negativos)**: reduzem a resposta ao agonista.
+
+Benzodiazepínicos são PAMs nos receptores GABA-A: eles não abrem o canal de cloreto por si só, mas tornam o GABA mais potente para fazê-lo. É por isso que os benzodiazepínicos são mais seguros que os barbitúricos (que são agonistas completos) — eles só funcionam quando o GABA está presente.
+</Callout>
+
+## Dessensibilização e Regulação Negativa do Receptor
+
+Os receptores não permanecem ativos indefinidamente. Após exposição sustentada ao ligante:
+
+**Dessensibilização (rápida, minutos)**: GPCRs são fosforilados por GRKs (quinases de GPCRs) em suas caudas intracelulares. A β-arrestina se liga ao receptor fosforilado, bloqueando estericamente o acoplamento da proteína G. O receptor é funcionalmente desacoplado enquanto ainda está na superfície celular.
+
+**Internalização (minutos–horas)**: a β-arrestina recruta clatrina e o receptor é endocitado. Nos endossomos, pode ser reciclado de volta à superfície (ressensibilização) ou direcionado aos lisossomos para degradação.
+
+**Regulação negativa (horas–dias)**: ativação sustentada leva à redução líquida do número de receptores na superfície celular, por meio de diminuição da transcrição e/ou aumento da degradação.
+
+Esta é a base molecular da **tolerância a medicamentos**: a estimulação prolongada do receptor por um medicamento leva à dessensibilização e regulação negativa, exigindo doses mais altas para o mesmo efeito. Ela está por trás da tolerância a opioides, benzodiazepínicos e muitos outros medicamentos.
+
+## Expressão de Receptores em Bioinformática
+
+A biologia dos receptores se intersecta com a bioinformática em vários pontos:
+
+**Identificação de tipos celulares**: o RNA-seq de célula única identifica tipos celulares em parte com base na expressão de receptores. Células T CD8+ expressam CD8 (CD8A/CD8B), receptores de células T (TRAC/TRBC) e receptores coestimulatórios. Células NK expressam receptores de células NK (NKG2D, KIRs). Esses padrões de expressão são marcadores padrão de tipos celulares.
+
+**Predição de resposta a medicamentos**: quais células responderão a um medicamento depende frequentemente de quais células expressam o receptor alvo. A expressão do receptor por RNA-seq em massa ou de célula única prediz padrões de resposta.
+
+**Análise de interação ligante-receptor**: ferramentas como CellChat, NicheNet e LIANA inferem comunicação célula-célula a partir de dados de célula única, identificando quais células expressam ligantes e receptores complementares. Isso revela como as células em um microambiente tumoral ou tecido em desenvolvimento se comunicam.
+
+**Bancos de dados de GPCRs**: GPCRdb fornece dados estruturais, farmacológicos e de sequência para todos os GPCRs. Os bancos de dados Drugbank e ChEMBL ligam receptores a medicamentos conhecidos e atividades farmacológicas.
+
+O panorama de interação receptor-ligante é denso em biologia clinicamente relevante — entendê-lo fornece a base mecanística para interpretar os efeitos de medicamentos, comportamentos de tipos celulares e comunicação intercelular em tecidos complexos.

@@ -1,0 +1,136 @@
+---
+title: "Sinais Cerebrais como Dados"
+part: 7
+slug: "brain-signals-as-data"
+description: "Registros neurais são séries temporais de sinais elétricos, magnéticos e ópticos — entender suas propriedades determina quais análises são válidas."
+tags: ["neurociência", "EEG", "fMRI", "dados neurais", "processamento de sinais"]
+hasCode: false
+estimatedMinutes: 12
+---
+
+Estudar o cérebro computacionalmente significa trabalhar com registros neurais — fluxos de dados que refletem a atividade neural subjacente. Mas os sinais que os neurocientistas medem não são leituras diretas da atividade de neurônios individuais; são médias espaciais e temporais, filtradas por tecido, física e tecnologia de medição. Entender o que cada medição captura, com que resolução e com quais artefatos é essencial antes de aplicar qualquer análise.
+
+Este capítulo examina as principais modalidades de registro neural, as origens de seus sinais e as propriedades dos dados que moldam as escolhas de análise.
+
+## A Hierarquia de Sinais: Escalas de Atividade Neural
+
+A atividade neural pode ser medida em uma hierarquia de escalas espaciais e temporais:
+
+| Escala | O que é medido | Resolução temporal | Resolução espacial |
+|---|---|---|---|
+| **Unidade única** | Spikes de neurônio individual | ~0,1 ms | 1 célula |
+| **Atividade multi-unidade (MUA)** | Spikes de neurônios próximos | ~1 ms | ~100 μm |
+| **Potencial de campo local (LFP)** | Atividade sináptica média da população | ~1 ms | ~1 mm |
+| **EEG** | Campos elétricos registrados no couro cabeludo | ~1 ms | ~1–2 cm (nível girial) |
+| **MEG** | Campos magnéticos de correntes neurais | ~1 ms | ~1 cm |
+| **fMRI BOLD** | Oxigenação do sangue (indireta) | ~1–2 s (atraso BOLD) | ~1–3 mm |
+| **PET** | Atividade metabólica/receptora | ~10 s–minutos | ~5 mm |
+| **Imageamento de cálcio** | Fluorescência de indicador de Ca²⁺ | ~50–100 ms | Célula única |
+
+Nenhuma modalidade única captura tudo. Métodos invasivos (unidade única, LFP) têm alta resolução, mas requerem cirurgia. Métodos não invasivos (EEG, fMRI) têm baixa resolução, mas podem ser aplicados com segurança em humanos.
+
+## EEG: Atividade Elétrica no Couro Cabeludo
+
+A **eletroencefalografia (EEG)** coloca eletrodos no couro cabeludo e mede as diferenças de voltagem produzidas pela atividade neural síncrona. O sinal medido reflete as correntes pós-sinápticas somadas de grandes populações de neurônios piramidais corticais com geometria alinhada.
+
+### O Sinal
+
+Por que podemos medir sinais neurais no couro cabeludo? A corrente de um único neurônio é imensurável a distância. Mas quando milhares de neurônios piramidais em um trecho cortical estão simultaneamente ativos e geometricamente alinhados (perpendicular à superfície cortical), seus dipolos de corrente se somam construtivamente → um campo elétrico detectável no couro cabeludo.
+
+Amplitude do sinal: 10–100 μV. Conteúdo de frequência: principalmente 0,1–100 Hz (faixa útil).
+
+**O que o EEG mede?** Principalmente as correntes pós-sinápticas síncronas (não os spikes) de grandes conjuntos corticais. Os potenciais de ação são muito breves e assíncronos para produzir sinais detectáveis no couro cabeludo. Fontes profundas (hipocampo, tronco cerebral) são difíceis de detectar porque o sinal se atenua com a distância e é borrado pelo crânio (que é um condutor elétrico ruim).
+
+### Bandas de Frequência do EEG
+
+A estrutura oscilatória do EEG carrega informação interpretável:
+
+- **Delta (0,5–4 Hz)**: oscilações lentas durante o sono profundo. O poder delta correlaciona-se inversamente com a degradação da qualidade do sono. Delta anormalmente alto em vigília sugere encefalopatia ou dano cerebral focal.
+
+- **Teta (4–8 Hz)**: proeminente durante a sonolência e no hipocampo durante a navegação espacial e codificação de memória. O teta frontal mediano está associado à carga de memória de trabalho.
+
+- **Alfa (8–12 Hz)**: o ritmo EEG dominante em vigília relaxada com olhos fechados. Mais forte sobre o córtex posterior. O poder alfa é um proxy para inibição cortical — alfa alto = menos processamento nessa região. Usado em neurofeedback e BCI.
+
+- **Beta (12–30 Hz)**: proeminente durante atividade motora e pensamento ativo. O beta diminui antes e durante o movimento (**dessincronização relacionada a eventos, ERD**) e retorna após a conclusão do movimento (**sincronização relacionada a eventos, ERS**). Usado em BCI motor.
+
+- **Gama (30–100 Hz)**: associado ao processamento sensorial ativo e à atenção. Difícil de medir confiavelmente no EEG de couro cabeludo porque é fraco, facilmente contaminado por artefatos musculares e requer amostragem de alta frequência.
+
+### Artefatos do EEG
+
+O EEG é notoriamente suscetível a artefatos. Fontes comuns:
+- **Piscadas e movimentos dos olhos** (EOG): grandes deflexões elétricas dos músculos oculares; dominam os canais frontais
+- **Atividade muscular** (EMG): ruído de banda larga de alta frequência, especialmente dos músculos da mandíbula, pescoço e couro cabeludo
+- **Sinais cardíacos** (ECG): artefatos regulares do complexo QRS, especialmente em eletrodos do pescoço
+- **Movimento**: o movimento do eletrodo produz grandes artefatos transitórios
+- **Ruído de linha**: interferência de 50 ou 60 Hz de equipamentos elétricos
+
+O pipeline de pré-processamento sempre inclui: filtragem passa-banda → remoção de artefatos (ICA, regressão ou rejeição manual) → rereferenciamento.
+
+## MEG: Campos Magnéticos
+
+A **magnetoencefalografia (MEG)** mede os campos magnéticos produzidos por correntes neurais usando dispositivos de interferência quântica supercondutora (SQUIDs). Detecta as mesmas correntes neurais síncronas que o EEG, mas de uma propriedade física diferente:
+- MEG é sensível a fontes tangenciais (horizontalmente orientadas); menos sensível a fontes radiais
+- O crânio não distorce campos magnéticos → melhor resolução espacial do que o EEG
+- MEG requer uma sala blindada magneticamente e equipamentos criogênicos → sistemas caros e estacionários
+
+MEG e EEG fornecem informações complementares e frequentemente são combinados. O MEG é particularmente valioso para mapeamento pré-cirúrgico de epilepsia (localização do foco de convulsão) e neurociência auditiva/de linguagem.
+
+## fMRI: O Sinal BOLD
+
+A **fMRI funcional** mede o sinal **BOLD (Blood-Oxygen-Level-Dependent)** — mudanças na proporção de hemoglobina oxigenada para desoxigenada, que têm diferentes propriedades magnéticas. Atividade neural → maior demanda metabólica local → vasodilatação e aumento do fluxo sanguíneo → mudança na proporção oxi/desoxi hemoglobina → mudança no sinal BOLD.
+
+### A Função de Resposta Hemodinâmica (HRF)
+
+O sinal BOLD é uma medida indireta e temporalmente borrada da atividade neural:
+- O HRF atinge o pico ~5–6 segundos após o início da atividade neural
+- Tem um undershoot característico após o retorno à linha de base
+- Duração: o HRF completo dura ~20–30 segundos
+
+Esse atraso de ~5 segundos significa que o fMRI não pode distinguir eventos mais próximos do que 2–3 segundos (resolução temporal). Mas a resolução espacial (1–3 mm isotrópica) e a cobertura de todo o cérebro fazem do fMRI a ferramenta dominante para estudar onde no cérebro as coisas acontecem.
+
+### O Que o fMRI Não Diz
+
+Um equívoco comum: ativação BOLD significa "esta região está ativa." Mais precisamente: a mudança de sinal BOLD indica uma resposta hemodinâmica, que se correlaciona com a entrada sináptica líquida (predominantemente entradas excitatórias e inibitórias para uma região, não apenas saída de spikes). Um neurônio inibitório aumentando seu disparo pode produzir ativação BOLD.
+
+O acoplamento neurovascular — a relação entre atividade neural e fluxo sanguíneo — não é perfeitamente compreendida e pode ser modificada por drogas, idade e doença, complicando a interpretação.
+
+## Imageamento de Cálcio: Observando Neurônios Opticamente
+
+O **imageamento de cálcio de dois fótons** permite visualizar a atividade de centenas a milhares de neurônios individuais simultaneamente em animais acordados e se comportando.
+
+Mecanismo: as células são carregadas com um indicador fluorescente de cálcio (indicadores geneticamente codificados como GCaMP são agora padrão). Quando um neurônio dispara, o Ca²⁺ entra por canais dependentes de voltagem → fluorescência do GCaMP aumenta → imageado com um microscópio de dois fótons.
+
+Propriedades:
+- Resolução de célula única em tecido intacto
+- Pode imagear >1000 neurônios simultaneamente ao longo de semanas (imageamento crônico com janelas crônicas)
+- Resolução temporal ~50–100 ms (cinética do sinal de cálcio) — mais lento que a eletrofisiologia
+- Requer cirurgia (janela craniana) em camundongos
+
+O imageamento de dois fótons revolucionou a neurociência de sistemas — possibilitando registros populacionais em grande escala em animais acordados e se comportando para estudar controle motor, processamento sensorial e formação de memória.
+
+## Propriedades dos Dados e Implicações para Análise
+
+Cada modalidade produz dados com propriedades características que determinam análises válidas:
+
+| Propriedade | EEG | fMRI | Imageamento de cálcio |
+|---|---|---|---|
+| **Tipo de dado** | Série temporal contínua (μV) | Série temporal volumétrica (% mudança de sinal) | Traços de fluorescência |
+| **Artefato principal** | Músculo, olho, ECG | Movimento de cabeça, deriva do scanner | Fotobranqueamento, movimento |
+| **Pré-processamento** | Filtro passa-banda, ICA | Correção de movimento, suavização, GLM | Registro, normalização ΔF/F |
+| **Métodos de análise** | Análise espectral de potência, ICA, ERPs | GLM, conectividade baseada em semente, ICA | PCA, UMAP, decodificação |
+| **Estacionariedade** | Não estacionário (adapta ao longo do tempo) | Aproximadamente estacionário | Aproximadamente estacionário |
+| **Comparações múltiplas** | ~64–256 canais | ~50.000 voxels | ~500–5000 neurônios |
+
+O problema de comparações múltiplas é grave em dados cerebrais: testar 50.000 voxels ou 5000 neurônios com p < 0,05 produz ~2500 ou ~250 falsos positivos por acaso. Correções (FWE, FDR, teste de permutação) são essenciais.
+
+## Aplicações Clínicas
+
+Essas modalidades de registro não são apenas ferramentas de pesquisa:
+
+**EEG em neurologia clínica**: diagnóstico de convulsão, graduação de encefalopatia, estadiamento do sono, monitoramento intraoperatório e, cada vez mais, BCI para comunicação em pacientes com ELA.
+
+**fMRI no planejamento pré-cirúrgico**: mapeamento da linguagem (áreas de Broca/Wernicke) e do córtex motor em relação a um tumor para orientar margens de ressecção seguras.
+
+**EEG quantitativo (qEEG)**: biomarcadores de profundidade anestésica (índice bispectral, BIS), nível de sedação em pacientes de UTI e prognósticos no coma.
+
+Entender a física do sinal por trás de cada modalidade não é apenas teórico — determina o que você pode e não pode concluir a partir dos dados, quais etapas de pré-processamento são apropriadas e quais artefatos podem produzir resultados falsos. Os capítulos de análise que se seguem usam dados de EEG especificamente, onde você aplicará esses conceitos diretamente.

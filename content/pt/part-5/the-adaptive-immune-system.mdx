@@ -1,0 +1,142 @@
+---
+title: "O Sistema Imune Adaptativo"
+part: 5
+slug: "the-adaptive-immune-system"
+description: "O sistema imune adaptativo aprende a reconhecer patógenos específicos e constrói memória imunológica — a base molecular da vacinação e o fundamento da imunoterapia."
+tags: ["imunologia", "imunidade adaptativa", "células T", "células B", "anticorpos"]
+hasCode: false
+estimatedMinutes: 16
+---
+
+O sistema imune inato responde a padrões. O sistema imune adaptativo responde a sequências específicas. Demora dias para se mobilizar, mas uma vez que reconhece um patógeno, o ataca com moléculas precisas de alta afinidade e o lembra por toda uma vida. Essa especificidade é a base de todas as vacinas, o mecanismo que torna a infecção natural protetora e o alvo de essencialmente toda a imunoterapia moderna.
+
+Entender a imunidade adaptativa não é opcional para profissionais de bioinformática em biologia — o sequenciamento de receptores de células T e B é um tipo de dado importante, os checkpoints imunes são a classe de medicamentos para câncer mais bem-sucedida, e os fenótipos imunes dos pacientes são biomarcadores críticos para resposta a medicamentos e progressão da doença.
+
+## Os Dois Ramos
+
+O sistema imune adaptativo tem dois ramos efetores:
+
+**Imunidade humoral** — mediada por **células B** e os **anticorpos** que produzem. Os anticorpos são proteínas secretadas que ligam antígenos específicos (alvos moleculares) com alta afinidade e neutralizam patógenos ou os marcam para destruição.
+
+**Imunidade celular** — mediada por **células T**. As células T citotóxicas (CD8+) matam diretamente células infectadas ou cancerosas. As células T auxiliares (CD4+) orquestram a resposta imune — ativando células B, macrófagos e células T citotóxicas.
+
+Ambos os ramos requerem ativação inicial por **células apresentadoras de antígeno** (principalmente células dendríticas), que processam e exibem peptídeos derivados do patógeno para células T nos linfonodos.
+
+## Reconhecimento de Antígeno: A Lógica Molecular Central
+
+### Apresentação por MHC
+
+Cada célula nucleada do corpo exibe constantemente fragmentos de suas proteínas internas na superfície celular, ligados a moléculas **MHC (Complexo Principal de Histocompatibilidade)**:
+
+**MHC classe I** (HLA-A, HLA-B, HLA-C): Apresenta peptídeos de proteínas **intracelulares** (~8–10 aa). Estes incluem proteínas próprias (normais), proteínas virais (em células infectadas) e proteínas tumorais mutantes (neoantigenos). Reconhecidos por células T CD8+.
+
+**MHC classe II** (HLA-DR, HLA-DP, HLA-DQ): Apresenta peptídeos de proteínas **extracelulares** captadas por fagocitose ou endocitose (~13–25 aa). Encontrado apenas em células apresentadoras de antígeno profissionais (DCs, macrófagos, células B). Reconhecidos por células T CD4+.
+
+As proteínas MHC são as mais polimórficas no genoma humano — centenas de alelos por locus. Esse polimorfismo significa que as moléculas MHC de diferentes pessoas apresentam repertórios de peptídeos diferentes do mesmo patógeno, explicando algumas diferenças individuais na suscetibilidade à infecção e resposta a vacinas.
+
+<Callout type="info" title="Tipagem HLA em bioinformática">
+As proteínas MHC são codificadas pelos loci HLA (Antígeno Leucocitário Humano). A tipagem HLA — determinação dos alelos HLA específicos de um paciente — é necessária para:
+- Compatibilidade de transplante de órgãos (HLA incompatível causa rejeição)
+- Previsão de resposta a vacinas (alguns tipos de HLA apresentam antígenos de vacinas melhor)
+- Previsão de hipersensibilidade a medicamentos (hipersensibilidade ao abacavir em pacientes com HIV com HLA-B*57:01)
+- Predição de neoantigenos em imunoterapia do câncer (quais mutações tumorais serão apresentadas a células T depende do tipo HLA do paciente)
+
+A tipagem HLA agora é realizada computacionalmente a partir de dados WGS/WES usando ferramentas como HLA-HD, OptiType ou POLYSOLVER.
+</Callout>
+
+### Receptores de Células T (TCR)
+
+Cada célula T expressa um único **receptor de célula T (TCR)** — uma proteína de superfície que reconhece um complexo peptídeo-MHC específico. Os TCRs são gerados pela **recombinação V(D)J**: os segmentos de DNA que codificam o receptor são cortados e emendados aleatoriamente a partir de segmentos gênicos (V, D, J), gerando enorme diversidade (~10¹⁸ combinações possíveis para TCRs αβ).
+
+Quando um TCR reconhece seu complexo cognato peptídeo-MHC, a célula T é ativada — mas apenas com co-estimulação (interação CD28-CD80/86). O reconhecimento de antígeno sem co-estimulação leva à **anergia** (tolerância em vez de ativação). Isso impede que as células T ataquem o tecido próprio normal.
+
+### Receptores de Células B (BCR) e Anticorpos
+
+As células B carregam **receptores de células B** — anticorpos ligados à membrana. Como os TCRs, são gerados por recombinação V(D)J, criando diversidade no sítio de ligação.
+
+Quando o BCR de uma célula B liga seu antígeno E recebe ajuda de células T (via CD40L-CD40 e citocinas), a célula B:
+1. Prolifera (expansão clonal)
+2. Sofre **hipermutação somática** — mutações pontuais são introduzidas na região de ligação ao antígeno em alta frequência
+3. Sofre **maturação de afinidade** em centros germinativos — células B com mutações de maior afinidade superam outras por antígeno limitado
+4. Se diferencia em **plasmócitos** (fábricas de anticorpos) ou **células B de memória**
+
+O resultado é um anticorpo com afinidade extraordinariamente alta por seu antígeno — frequentemente 10.000 vezes maior do que o BCR inicial. Esse processo de maturação de afinidade é o que faz a resposta imune adaptativa ficar progressivamente mais forte a cada exposição.
+
+## Estrutura e Função dos Anticorpos
+
+Um anticorpo é uma glicoproteína em forma de Y com:
+- Duas **regiões Fab** (Fragmento de ligação ao antígeno): os "braços" que ligam o antígeno. Cada um contém domínios variáveis de uma cadeia pesada e uma cadeia leve.
+- Uma **região Fc** (Fragmento cristalizável): a "haste"; reconhecida por receptores Fc em células imunes e pelo complemento
+
+Os domínios variáveis contêm **CDRs (Regiões Determinantes de Complementaridade)** — alças hipervariáveis que contatam diretamente o antígeno. CDR3 é o mais diverso; em células B, é o sítio de hipermutação somática.
+
+**Classes de anticorpo (isótipos)**:
+| Classe | Localização/Função |
+|---|---|
+| IgM | Primeiro respondedor; pentâmero; ativação eficiente do complemento |
+| IgG | Mais abundante no sangue; longa meia-vida; atravessa a placenta |
+| IgA | Superfícies mucosas (intestino, trato respiratório); dímero em secreções |
+| IgE | Alergia/parasitas; aciona a degranulação de mastócitos |
+| IgD | Sinalização de superfície de células B |
+
+Os anticorpos funcionam por três mecanismos principais:
+1. **Neutralização**: bloqueando a fixação do patógeno aos receptores do hospedeiro
+2. **Opsonização**: revestindo patógenos para aumentar a fagocitose (receptores Fc em macrófagos reconhecem o Fc do anticorpo)
+3. **Ativação do complemento**: IgG/IgM ligam o complemento → poros líticos ou opsonização
+
+## Subconjuntos de Células T
+
+Após a ativação, as células T CD4+ se diferenciam em subtipos distintos com base no ambiente de citocinas:
+
+| Subconjunto | Principais citocinas secretadas | Função |
+|---|---|---|
+| **Th1** | IFN-γ, TNF-α | Combate patógenos intracelulares; ativa macrófagos; apoia respostas CTL |
+| **Th2** | IL-4, IL-5, IL-13 | Coordena respostas a parasitas; impulsiona IgE e eosinófilos; alergias |
+| **Th17** | IL-17A, IL-17F, IL-22 | Defesa mucosa contra bactérias e fungos |
+| **Tfh** (auxiliar folicular) | IL-21, CXCR5 | Fornecem ajuda a células B em centros germinativos |
+| **Treg** (regulatório) | TGF-β, IL-10 | Suprimem respostas imunes; previnem autoimunidade |
+
+O equilíbrio desses subconjuntos determina o caráter da resposta imune. Em doenças autoimunes, a função Treg é frequentemente prejudicada; em alguns cânceres, os Tregs infiltrantes tumorais suprimem a imunidade antitumoral.
+
+## Memória Imunológica
+
+Após eliminar uma infecção, a maioria das células T e B efetoras morre, mas um subconjunto sobrevive como **células de memória**. As células de memória:
+- São de longa vida (décadas)
+- Respondem mais rápida e vigorosamente à re-exposição
+- Têm limiares de ativação mais baixos (menos co-estimulação necessária)
+- São mantidas por citocinas homeostáticas (IL-7 para células T, IL-15 para células NK)
+
+Esta é a base celular da vacinação: você dá ao sistema imune uma prévia do patógeno (antígeno de vírus morto, subunidade proteica, mRNA codificando a proteína spike) para gerar memória sem causar doença. Na exposição subsequente ao patógeno real, as células de memória respondem em 24–48 horas, eliminando a infecção antes que cause doença grave.
+
+## Checkpoints Imunes: Freios na Ativação de Células T
+
+A ativação de células T requer um "segundo sinal" além da ligação do TCR. Esse requisito de co-estimulação impede que células T sejam ativadas por tecidos normais. Além disso, sinais regulatórios **regulam negativamente** células T ativas para prevenir dano tecidual excessivo:
+
+**CTLA-4** (Antígeno 4 de Linfócito T Citotóxico): Expresso em células T ativadas; compete com CD28 pela ligação a B7 (CD80/86) em APCs. O engajamento entrega um sinal inibitório, reduzindo a ativação de células T. Atua principalmente nos linfonodos.
+
+**PD-1** (Morte Programada-1): Expresso em células T exauridas ou ativadas; liga PD-L1 ou PD-L2 em células alvo. Entrega um sinal inibitório, prevenindo a morte. Atua em tecidos periféricos — particularmente no microambiente tumoral.
+
+**Por que cânceres exploram esses checkpoints**: Os tumores expressam PD-L1 para se proteger das células T citotóxicas. É como exibir um crachá "amigo" que diz às células T "não me matem." CTLA-4 e PD-1 são freios necessários para prevenir autoimunidade na fisiologia normal, mas são explorados por tumores.
+
+**Inibidores de checkpoint imune**: Bloquear CTLA-4 (ipilimumabe) ou PD-1/PD-L1 (nivolumabe, pembrolizumabe, atezolizumabe) libera esses freios, permitindo que células T exauridas infiltrantes tumorais ataquem o tumor. Isso produziu remissões duráveis em melanoma metastático, câncer de pulmão e muitos outros cânceres. O pembrolizumabe agora é aprovado em mais de 20 tipos diferentes de câncer.
+
+## Sequenciamento de TCR e BCR em Bioinformática
+
+As regiões variáveis de TCRs e BCRs são diretamente sequenciáveis por sequenciamento de alto throughput (**TCR-seq**, **BCR-seq** ou **immunoSEQ**). Isso produz um **repertório de clonótipos** — uma lista de todos os receptores únicos em uma amostra e suas frequências.
+
+**Aplicações**:
+- **Monitoramento de imunoterapia do câncer**: rastreamento da expansão de clones de células T reativos a tumor durante o tratamento com inibidores de checkpoint
+- **Detecção de DRM (doença residual mínima)**: rastreamento de clones de células B cancerosas (em LLC, LLA) para detectar recaída
+- **Imunogenicidade de vacinas**: medindo a expansão clonal de células T/B específicas à vacina
+- **Autoimunidade**: identificando clones autorreativos em lesões inflamatórias
+- **Infecção**: rastreando respostas de células T específicas ao vírus
+
+Ferramentas: MiXCR (alinhamento e montagem de clonótipos), IMGT/V-QUEST (atribuição de linhagem germinativa), VDJdb (banco de dados de TCRs específicos a antígenos), ClusTCR/GLIPH2 (agrupamento de TCRs por especificidade provável ao antígeno).
+
+**Pipeline de predição de neoantigenos** (central para imunoterapia do câncer):
+1. Identificar mutações somáticas de WES tumoral vs. normal
+2. Prever quais mutações produzem novos peptídeos
+3. Prever quais peptídeos ligam os alelos HLA do paciente (usando NetMHCpan)
+4. Identificar células T reativas a neoantigenos via TCR-seq ou ensaios funcionais
+
+Esse pipeline computacional conecta a genômica à imunoterapia: saber quais mutações o sistema imune do paciente provavelmente reconhecerá orienta o design de vacinas personalizadas contra o câncer.

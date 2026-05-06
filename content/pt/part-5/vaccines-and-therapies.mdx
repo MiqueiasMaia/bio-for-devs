@@ -1,0 +1,143 @@
+---
+title: "Vacinas e Terapias"
+part: 5
+slug: "vaccines-and-therapies"
+description: "Como as vacinas geram imunidade protetora, como os medicamentos antivirais têm como alvo a biologia viral e como as terapias baseadas no sistema imune estão transformando a medicina."
+tags: ["vacinas", "antivirais", "imunoterapia", "vacinas de mRNA"]
+hasCode: false
+estimatedMinutes: 12
+---
+
+A história das doenças infecciosas é em grande parte uma história de mortalidade. A varíola matou 300 milhões de pessoas somente no século XX. A poliomielite paralisou centenas de milhares anualmente. O HIV matou ~40 milhões desde o início da epidemia. As ferramentas que abordaram essas doenças — vacinas e antivirais — representam a tradução direta da virologia e imunologia em intervenções que salvam vidas. E a geração atual de terapias baseadas no sistema imune para o câncer segue a mesma lógica conceitual.
+
+Entender vacinas e terapias não é conhecimento de fundo opcional para biólogos computacionais — é diretamente relevante para os dados que você encontrará: ensaios de imunogenicidade de vacinas, vigilância de resistência antiviral, endpoints de ensaios clínicos e o pipeline computacional que habilita a imunoterapia personalizada do câncer.
+
+## Princípios das Vacinas: Treinando o Sistema Imune
+
+Todas as vacinas operam no mesmo princípio: expor o sistema imune a antígenos de um patógeno em um contexto que gera memória imunológica, sem causar doença. No encontro subsequente com o patógeno real, células T e B de memória respondem rápida e vigorosamente.
+
+As variáveis-chave no design de vacinas são:
+1. **Quais antígenos apresentar** — idealmente epítopos neutralizantes, conservados entre variantes
+2. **Em que forma** — atenuado vivo, inativado, subunidade proteica, ácido nucleico
+3. **Com qual adjuvante** — ingredientes que aumentam a imunogenicidade ativando a imunidade inata
+4. **Por qual via** — intramuscular, intranasal, oral (afeta o tipo de resposta imune)
+
+### Tipos de Vacinas
+
+**Vacinas de vírus atenuado vivo** contêm uma forma enfraquecida do patógeno que replica mas não causa doença. Elas geram imunidade robusta e duradoura porque o vírus atenuado passa por seu ciclo completo de replicação, produzindo todos os antígenos virais e ativando respostas de células T e B.
+
+Exemplos: MMR (sarampo-caxumba-rubéola), varicela, febre amarela, VPO (vacina oral contra poliomielite).
+
+Limitação: raramente pode reverter à virulência (VPO → poliovírus derivado de vacina em populações com baixa vacinação); contraindicada em indivíduos imunocomprometidos.
+
+**Vacinas inativadas** contêm patógeno morto — incapaz de replicar. Mais seguras que as atenuadas; requerem adjuvante para imunogenicidade; frequentemente requerem doses de reforço.
+
+Exemplos: VIP (vacina inativada contra poliomielite), influenza (maioria das formulações), hepatite A, vacinas COVID inteiras (CoronaVac, Covaxin).
+
+**Vacinas de subunidade proteica** contêm proteínas purificadas específicas do patógeno. Muito seguras; requerem adjuvante e reforços; podem selecionar os alvos mais imunogênicos e neutralizantes.
+
+Exemplos: Antígeno de superfície da hepatite B (HBsAg), proteína L1 do HPV (Gardasil), toxoide pertussis (em Tdap), vacina recombinante contra herpes-zóster (Shingrix).
+
+**Vacinas de mRNA** contêm mRNA encapsulado em nanopartícula lipídica codificando um antígeno viral. O mRNA é captado pelas células, traduzido em antígeno, que ativa células T e B. O mRNA é degradado em dias; nenhum DNA viral entra no núcleo; nenhuma integração é possível.
+
+Vantagens: desenvolvimento rápido (dias da sequência ao design); produção altamente escalável; não requer cultura celular de vírus; facilmente adaptável a novas variantes.
+
+As vacinas COVID-19 da Pfizer-BioNTech (BNT162b2) e Moderna (mRNA-1273) demonstraram ~90% de eficácia contra a cepa original — a maior eficácia já alcançada para uma vacina contra vírus respiratório, e alcançada em menos de 12 meses desde a sequência até a autorização.
+
+<Callout type="info" title="Por que as vacinas de mRNA COVID foram rápidas, mas não apressadas">
+A plataforma de vacina de mRNA existia por quase duas décadas antes da COVID-19 — a BioNTech havia a desenvolvido para imunoterapia do câncer, e a Moderna havia feito ensaios de Fase 1 para MERS e outros alvos. Quando o SARS-CoV-2 foi sequenciado em janeiro de 2020, o design da sequência de mRNA levou dias. O que tornou o desenvolvimento da COVID rápido:
+- Não há necessidade de cultivar vírus em cultura celular
+- Estrutura regulatória da plataforma já parcialmente estabelecida
+- Financiamento sem precedentes permitiu ensaios de Fase 1/2/3 rodarem em paralelo
+- Nenhum novo sinal de segurança surgiu que exigisse interrupção e investigação
+
+Os próprios ensaios clínicos inscreveram dezenas de milhares de participantes e seguiram endpoints padrão de eficácia e segurança.
+</Callout>
+
+**Vacinas de vetor viral** usam um vírus inócuo (adenovírus, vaccínia) projetado para carregar um gene codificando o antígeno do patógeno. O vetor infecta células, produz o antígeno e ativa a imunidade.
+
+Exemplos: COVID-19 Oxford-AstraZeneca (ChAdOx1), Johnson & Johnson (Ad26), vacina contra Ebola (rVSV-ZEBOV).
+
+### Adjuvantes
+
+Os adjuvantes aumentam a imunogenicidade da vacina ativando sinais imunes inatos que fornecem o "sinal de perigo" necessário para a ativação completa do sistema imune adaptativo. Sem adjuvante, as vacinas de subunidade proteica geram respostas fracas e de curta duração.
+
+Adjuvantes comuns:
+- **Alúmen (hidróxido/fosfato de alumínio)**: mais antigo e comum; ativa o inflamassomo NLRP3; inclina para respostas Th2
+- **AS01B** (em Shingrix): lipossomos + MPL + QS-21; ativa TLR4 e receptores citoplasmáticos; impulsiona respostas fortes de células T CD4+ e anticorpos
+- **AS04** (em Cervarix): alúmen + MPL; ativa TLR4
+- **CpG 1018** (em Heplisav-B): agonista de TLR9; forte ativação de células B
+
+A escolha do adjuvante molda o caráter da resposta imune — inclinação Th1 vs. Th2, respostas de células T CD4 vs. CD8, anticorpos IgG vs. IgA.
+
+## Medicamentos Antivirais: Tendo como Alvo a Biologia Viral
+
+Ao contrário dos antibióticos, que podem ter como alvo estruturas específicas de bactérias (paredes celulares, ribossomos), os antivirais devem ter como alvo os poucos componentes específicos do vírus enquanto deixam a maquinaria da célula hospedeira intacta.
+
+### Terapia Antiretroviral do HIV (TARV)
+
+A TARV moderna suprime a replicação viral a níveis indetectáveis, prevenindo a AIDS e bloqueando a transmissão. Múltiplas classes de medicamentos têm como alvo etapas diferentes:
+
+| Classe de medicamento | Alvos | Exemplos |
+|---|---|---|
+| ITRN/ITRNt | Transcriptase reversa (análogo de nucleosídeo, incorporado ao DNA viral → terminação de cadeia) | Tenofovir, emtricitabina |
+| ITRNN | Transcriptase reversa (inibidor não competitivo, muda conformação da RT) | Efavirenz, rilpivirina |
+| IP | Protease do HIV (bloqueia a clivagem de Gag-Pol → vírions imaturos) | Darunavir, atazanavir |
+| INSTI | Integrase (bloqueia a integração no cromossomo do hospedeiro) | Dolutegravir, bictegravir |
+| Inibidor de entrada | Co-receptor CCR5 ou fusão de gp41 | Maraviroque, enfuvirtida |
+
+A TARV padrão de primeira linha é 2 ITRNs + 1 INSTI. Os regimes baseados em dolutegravir são agora recomendados pela OMS globalmente devido à alta eficácia, baixos efeitos colaterais e alta barreira à resistência.
+
+### Antivirais de Ação Direta (AAD) para Hepatite C
+
+Antes de 2011, o tratamento do HCV exigia interferon-α peguilado + ribavirina — tóxico, mal tolerado, ~50% de taxa de cura. A descoberta de inibidores de NS5B (polimerase), inibidores de NS5A e inibidores de protease NS3/4A, e sua combinação em regimes totalmente orais, transformou o tratamento do HCV:
+
+As combinações modernas de AAD (sofosbuvir/velpatasvir, glecaprevir/pibrentasvir) alcançam **>95% de taxas de cura** em 8–12 semanas, em todos os genótipos de HCV, com efeitos colaterais mínimos. Este é um dos maiores sucessos na farmacologia de doenças infecciosas — uma infecção viral crônica sem cura tornou-se curável em uma década.
+
+### Terapêuticas para SARS-CoV-2
+
+**Nirmatrelvir/ritonavir (Paxlovid)**: Um inibidor de protease tendo como alvo a Mpro (protease principal) do SARS-CoV-2, co-administrado com ritonavir (um potencializador farmacocinético). ~90% de redução nas hospitalizações quando tomado precocemente. O ritonavir inibe CYP3A4, aumentando os níveis plasmáticos de nirmatrelvir, mas também causando interações medicamento-medicamento significativas.
+
+**Remdesivir**: Um análogo de nucleotídeo de adenosina que inibe a RdRp. Administrado IV; benefício modesto quando dado precocemente em pacientes hospitalizados.
+
+**Molnupiravir**: Um inibidor de RdRp que funciona causando hipermutação catastrófica no genoma viral. Preocupações com mutagênese em células do hospedeiro limitaram seu uso; menor eficácia que o Paxlovid.
+
+## Anticorpos Monoclonais: Imunoterapia Direcionada
+
+**Anticorpos monoclonais (mAbs)** são anticorpos produzidos em laboratório com especificidade definida. Eles podem:
+- Neutralizar vírus diretamente (bloquear ligação ao receptor)
+- Recrutar células imunes para matar células infectadas (mecanismos mediados por Fc)
+- Bloquear sinalização de citocinas para modular respostas inflamatórias
+
+Para uso antiviral:
+- **Nirsevimabe** (Beyfortus): mAb neutralizante do RSV para bebês
+- **mAbs COVID-19**: tixagevimabe/cilgavimabe, bebtelovimabe (agora largamente obsoletos devido à evasão imune do Omicron)
+
+Para doença inflamatória associada à infecção:
+- **Tocilizumabe (IL-6R)**: reduziu a mortalidade na tempestade de citocinas grave da COVID-19
+- **Baricitinibe (JAK1/2)**: também eficaz na COVID-19 grave
+
+## Imunoterapia do Câncer: Aplicando Princípios Imunes
+
+Os mesmos princípios que fazem as vacinas e os antivirais funcionarem também estão por trás da imunoterapia do câncer:
+
+**Inibidores de checkpoint** (abordados no capítulo do sistema imune adaptativo) liberam a inibição de células T em tumores.
+
+**Terapia com células CAR-T**: Células T são extraídas de um paciente, geneticamente projetadas para expressar um **receptor de antígeno quimérico (CAR)** tendo como alvo um antígeno tumoral (CD19 em cânceres de células B, BCMA em mieloma múltiplo), expandidas e reinfundidas. O CAR combina o reconhecimento de antígeno de um anticorpo (sem restrição de MHC necessária) com domínios de sinalização de células T. Os produtos aprovados de CAR-T alcançam remissões completas em >40% do linfoma de células B recidivado/refratário.
+
+**Vacinas contra o câncer**: Usar neoantigenos específicos do tumor (do sequenciamento do tumor) para vacinar um paciente contra seu próprio câncer. Vacinas de neoantigenos personalizadas baseadas em mRNA estão em ensaios de Fase 2/3 para melanoma e outros cânceres.
+
+**Anticorpos biespecíficos**: Anticorpos projetados para ligar tanto uma proteína de superfície de célula T (CD3) quanto um antígeno tumoral, forçando fisicamente uma célula T a contatar e matar a célula tumoral. Blinatumomabe (CD19xCD3) e tebentafusp são exemplos aprovados.
+
+## Papéis Computacionais no Desenvolvimento de Vacinas e Terapias
+
+A bioinformática contribui em cada estágio:
+
+- **Seleção de antígeno**: Identificando proteínas virais conservadas e imunogênicas a partir da análise de sequências
+- **Vigilância de variantes**: Monitorando mutações de escape em regiões alvo da vacina (o monitoramento da evolução da proteína spike foi central para a resposta à COVID)
+- **Predição de HLA-epítopo**: Prevendo quais peptídeos de um patógeno são provavelmente apresentados e imunogênicos — crítico para o design de vacinas de subunidade
+- **Vigilância de resistência**: Rastreando mutações de resistência em populações de HIV, HCV, influenza
+- **Análise de ensaios clínicos**: Analisando imunogenicidade de vacina a partir de títulos de anticorpos, resposta de células T e dados de sorologia
+- **Terapia baseada em neoantigenos**: O pipeline computacional completo desde o WES tumoral até a vacina personalizada
+
+A convergência de genômica, imunologia e computação fundamentalmente mudou tanto os cronogramas de desenvolvimento de vacinas (vacinas de mRNA projetadas em dias) quanto o tratamento do câncer (imunoterapia personalizada com base em mutações tumorais individuais). É aqui que as habilidades que você está desenvolvendo neste currículo se tornam diretamente clinicamente impactantes.

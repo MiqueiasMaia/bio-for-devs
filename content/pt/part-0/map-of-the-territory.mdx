@@ -1,0 +1,81 @@
+---
+title: "Mapa do Território"
+part: 0
+slug: "map-of-the-territory"
+description: "Uma visão geral das nove partes do Bio for Devs — o que cada uma cobre, como elas se conectam e quais caminhos são mais relevantes para o seu trabalho."
+tags: ["visão geral", "currículo", "navegação"]
+hasCode: false
+estimatedMinutes: 10
+---
+
+Antes de começar a ler, ajuda conhecer o formato do que você vai ler. Este capítulo mapeia o currículo completo — o que cada parte cobre, como as partes dependem umas das outras e quais caminhos são mais relevantes dependendo do tipo de trabalho que você faz.
+
+## As Nove Partes
+
+**Parte 0 — Por que isso importa** é o que você está lendo agora. Explica o gap entre software e biologia, como este site é estruturado e como usá-lo. Você pode ler em menos de trinta minutos.
+
+**Parte 1 — A Infraestrutura da Vida** constrói a fundação. A célula como sistema, os principais atores moleculares, a membrana como fronteira. Esta é a camada de hardware: antes de entender o que o software faz, você precisa saber em que ele roda. O capítulo Na Prática apresenta o NCBI e os principais bancos de dados biológicos que você consultará constantemente.
+
+**Parte 2 — O Código Genético** é o coração do currículo. DNA como código-fonte, genes como funções, RNA como bytecode, proteínas como executáveis. Esta parte culmina no Dogma Central — o fluxo fundamental de informação da biologia — e então mostra como trabalhar com ele usando Biopython.
+
+**Parte 3 — Controle e Regulação** é onde a biologia fica interessante. A expressão gênica não é uma leitura estática do código-fonte — é um processo dinâmico, dependente do contexto. Epigenética, splicing, redes regulatórias. Esta parte explica como o mesmo genoma pode produzir centenas de tipos celulares diferentes. O capítulo Na Prática constrói uma rede de regulação gênica usando NetworkX e o banco de dados de interação proteica STRING.
+
+**Parte 4 — Comunicação e Sinalização** explica como as células se comunicam e respondem ao ambiente. Receptores, ligantes, cascatas de sinalização, o ciclo celular. Esta é a arquitetura orientada a eventos da biologia.
+
+**Parte 5 — Virologia e Imunologia** cobre um tema com que a maioria dos desenvolvedores se importa, mas poucos entendem mecanisticamente: como os vírus funcionam, como o sistema imune responde e como vacinas e terapias exploram esses mecanismos. O capítulo Na Prática trabalha com dados de sequências virais usando BLAST.
+
+**Parte 6 — Variação, Evolução e Doenças** conecta o maquinário molecular a fenômenos em nível populacional. Mutações, câncer, otimização evolutiva, doenças genéticas. O capítulo Na Prática apresenta os arquivos VCF — o formato padrão para dados de variantes genômicas.
+
+**Parte 7 — Neurociência Computacional** cobre o neurônio como unidade computacional, redes neurais biológicas, plasticidade, sinais cerebrais como dados e interfaces cérebro-computador. Esta parte tem a conexão mais direta com ML e IA. O capítulo Na Prática analisa sinais de EEG usando MNE-Python.
+
+**Parte 8 — Bioestatística e ML Aplicado à Biologia** é a peça final. Explica por que a bioestatística é diferente da estatística geral, cobre os testes e métodos essenciais e percorre um pipeline completo de análise de RNA-seq. Esta é a parte que transforma conhecimento de domínio em análises funcionais.
+
+## Como as Partes se Conectam
+
+O currículo tem um grafo de dependências leve. Algumas partes requerem partes anteriores; outras podem ser lidas de forma mais independente.
+
+```
+Parte 0 (orientação)
+    └── Parte 1 (infraestrutura celular)
+            └── Parte 2 (código genético)    ← hub central
+                    ├── Parte 3 (regulação)
+                    ├── Parte 4 (sinalização)
+                    ├── Parte 5 (virologia)
+                    ├── Parte 6 (variação e doenças)
+                    └── Parte 7 (neurociência)
+                                └── Parte 8 (estatística e ML)
+```
+
+**As Partes 1 e 2 são pré-requisitos para todo o resto.** Você não precisa tê-las memorizado, mas precisa tê-las lido. O resto do currículo assume que você sabe o que é DNA, o que uma proteína faz e o que o Dogma Central diz.
+
+**As Partes 3 a 7 são relativamente independentes entre si**, embora compartilhem vocabulário. Você pode lê-las em qualquer ordem após a Parte 2. A exceção: a Parte 7 é muito mais fácil após a Parte 3, porque entender a regulação gênica em neurônios é o mesmo conceito que regulação gênica em qualquer lugar.
+
+**A Parte 8 requer todas as anteriores.** Os métodos estatísticos só fazem sentido se você entende o que está medindo e por quê. As aplicações de ML requerem saber o que as features representam biologicamente.
+
+## Para Diferentes Perfis
+
+Se você é um **engenheiro de software migrando para biotech ou genômica**, leia as Partes 0 a 3 primeiro. Isso cobre o vocabulário que você encontrará com mais frequência — DNA, genes, expressão, regulação. Depois leia a Parte 6 para variantes e a Parte 8 para os métodos de análise.
+
+Se você é um **cientista de dados trabalhando com dados ômicos**, comece com as Partes 1 e 2 para o contexto biológico e vá direto para a Parte 8. Volte para as Partes 3 a 6 conforme tópicos específicos aparecerem no seu trabalho.
+
+Se você é um **engenheiro de ML trabalhando em estrutura de proteínas, descoberta de medicamentos ou modelos genômicos**, as Partes 2 e 3 são essenciais. Entender o que são proteínas no nível molecular — não apenas como sequências ou estruturas 3D — tornará sua engenharia de features muito mais fundamentada. A Parte 8 é diretamente útil para metodologia de avaliação.
+
+Se você é um **pesquisador da área de biologia** que quer entender o lado computacional, pode escanear as Partes 0 a 3 rapidamente (você já conhece esse material) e focar nos capítulos Na Prática, que explicam as ferramentas em termos biológicos.
+
+## O Que Você Será Capaz de Fazer
+
+Após a Parte 1: você consegue ler artigos que descrevem experimentos em nível celular e entender o que está sendo medido e por quê.
+
+Após a Parte 2: você consegue entender o que as ferramentas de bioinformática estão de fato computando — o que significa alinhar sequências, chamar variantes ou quantificar expressão gênica.
+
+Após a Parte 3: você consegue ler sobre mecanismos regulatórios e redes de genes sem perder o fio. Você entende por que o mesmo gene pode se comportar de forma diferente em células diferentes.
+
+Após a Parte 8: você consegue projetar e criticar análises de dados biológicos. Você sabe quais são as premissas estatísticas, por que elas importam especificamente na biologia e como é um resultado "bom o suficiente para publicar".
+
+<Callout type="info" title="Os Capítulos Na Prática">
+Cada capítulo Na Prática encerra uma parte com código funcional. Esses capítulos são auto-contidos — você pode rodar o código sem ter feito os capítulos teóricos, e os capítulos teóricos não exigem que você tenha rodado o código. Mas os dois juntos são mais do que a soma das partes.
+</Callout>
+
+O mapa não é o território. Você encontrará conceitos no seu trabalho que este currículo não cobre em profundidade. Isso é esperado. O objetivo é te dar a fundação conceitual a partir da qual você mesmo pode navegar pelo território.
+
+Comece a ler. O gap fecha mais rápido do que você pensa.

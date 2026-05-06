@@ -1,0 +1,152 @@
+---
+title: "Mecanismos de Infecção"
+part: 5
+slug: "infection-mechanisms"
+description: "Como os vírus entram nas células, se replicam e saem — e por que cada etapa é tanto uma vulnerabilidade quanto um alvo de medicamentos."
+tags: ["virologia", "infecção", "ciclo de replicação", "medicamentos antivirais"]
+hasCode: false
+estimatedMinutes: 12
+---
+
+Um vírus fora de uma célula é inerte. Ele não pode replicar, não pode responder ao seu ambiente, não pode fazer nada. É somente dentro de uma célula hospedeira que o programa viral é executado — e o caminho de "fora da célula" para "produzindo milhares de novos vírions" envolve uma série de etapas moleculares precisamente orquestradas.
+
+Entender os mecanismos de infecção não é apenas trivialidade da virologia. Cada etapa do ciclo de vida viral é um potencial alvo de medicamento. A maioria dos antivirais em uso hoje bloqueia uma ou mais dessas etapas: inibidores de entrada, inibidores de transcriptase reversa, inibidores de protease, inibidores de polimerase, inibidores de neuraminidase. A compreensão mecanística habilita diretamente a intervenção terapêutica.
+
+## O Ciclo de Replicação Viral
+
+Apesar da enorme diversidade, todos os vírus seguem o mesmo programa básico:
+
+```
+1. Ligação      — o vírus se liga ao receptor de superfície da célula hospedeira
+2. Entrada      — o vírus leva o genoma ao citoplasma
+3. Replicação   — o genoma viral é copiado
+4. Transcrição/Tradução — proteínas virais são sintetizadas
+5. Montagem     — novos vírions são construídos
+6. Liberação    — vírions saem da célula
+```
+
+Vamos examinar cada etapa em detalhe usando vírus específicos e bem caracterizados como exemplos.
+
+## Etapa 1: Ligação — Encontrando o Hospedeiro Certo
+
+Os vírus não infectam todas as células indiscriminadamente. A especificidade de infecção (**tropismo**) é determinada em grande parte pelo receptor que o vírus usa para fixação.
+
+### HIV
+
+A proteína de superfície **gp120** do HIV liga o receptor **CD4** em células T auxiliares (e monócitos/macrófagos). Mas a ligação ao CD4 por si só não é suficiente — gp120 então se liga a um co-receptor, seja **CCR5** ou **CXCR4** (receptores de quimiocinas), desencadeando as mudanças estruturais necessárias para a fusão de membrana.
+
+**Por que isso importa clinicamente**: Indivíduos com uma deleção homozigótica em CCR5 (CCR5Δ32) são quase completamente resistentes à infecção por HIV-1. Isso levou ao desenvolvimento do primeiro inibidor de entrada: **maraviroque**, um antagonista de CCR5. Também inspirou o experimento do Paciente de Berlim — usando um transplante de medula óssea CCR5Δ32 para curar o HIV em Timothy Ray Brown.
+
+### SARS-CoV-2
+
+A **proteína spike** do SARS-CoV-2 liga **ACE2** (enzima conversora de angiotensina 2) em células epiteliais respiratórias. A expressão de ACE2 é mais alta nos pulmões, intestino e coração — explicando o tropismo da COVID-19. A proteína spike também deve ser clivada por uma protease do hospedeiro (**TMPRSS2** ou furina) para ativação.
+
+Rastrear mutações da proteína spike (D614G, Delta N501Y, Omicron BA.1 etc.) tornou-se o trabalho central da vigilância genômica da COVID-19 — mutações no domínio de ligação ao receptor afetam a afinidade pelo ACE2 e a evasão imune.
+
+### Influenza
+
+A **hemaglutinina (HA)** da influenza liga resíduos de **ácido siálico** em glicoproteínas de superfície celular. A influenza de tropismo humano prefere se ligar a ácidos siálicos α-2,6 ligados (abundantes no trato respiratório superior); a influenza de tropismo aviário liga ácidos siálicos α-2,3 ligados (no trato respiratório inferior e intestino). Essa diferença na ligação do ácido siálico é parte da razão pela qual a maioria das cepas de influenza aviária não infecta humanos de forma eficiente.
+
+## Etapa 2: Entrada — Levando o Genoma para Dentro
+
+Após a ligação ao receptor, o vírus deve entregar seu genoma ao citoplasma (ou núcleo, para vírus de DNA). Duas estratégias principais:
+
+### Fusão de Membrana (Vírus Envelopados)
+
+Após a ligação ao receptor, o envelope viral se funde com:
+- A **membrana plasmática** diretamente (HIV, SARS-CoV-2 com clivagem por TMPRSS2)
+- A **membrana endossômica** após endocitose (influenza, SARS-CoV-2 via via de catepsina)
+
+Para a influenza:
+1. O vírus é endocitado
+2. O endossomo acidifica (o pH cai para ~5)
+3. O pH baixo desencadeia mudança conformacional na HA, expondo o **peptídeo de fusão**
+4. O peptídeo de fusão se insere na membrana endossômica
+5. As membranas se fundem, liberando os segmentos do genoma viral no citoplasma
+
+**Alvo de medicamento**: Amantadina/rimantadina bloqueiam o canal iônico M2 que acidifica o interior do vírion da influenza — necessário para o desempacotamento do genoma. Mutações de resistência (a maioria das cepas circulantes agora são resistentes) ilustram como os antivirais impulsionam a evolução viral.
+
+### Penetração do Capsídeo (Vírus Não Envelopados)
+
+Vírus não envelopados enfrentam um problema mais difícil: nenhuma membrana lipídica para fundir. Eles usam vários mecanismos:
+- Poliovírus: mudança conformacional desencadeada pelo receptor cria um poro na membrana endossômica
+- Adenovírus: escapa do endossomo rompendo a membrana endossômica com suas proteínas penton
+- Parvovírus: atividade de fosfolipase no capsídeo rompe a membrana endossômica
+
+## Etapas 3 e 4: Replicação e Síntese de Proteínas
+
+A estratégia de replicação varia dramaticamente pelo tipo de genoma:
+
+### Vírus de RNA de Senso Positivo (SARS-CoV-2, Poliovírus, Dengue)
+
+1. O genoma +ssRNA é imediatamente traduzido pelos ribossomos do hospedeiro → produz uma grande poliproteína
+2. A poliproteína é clivada por proteases virais em proteínas individuais, incluindo a RNA polimerase dependente de RNA (RdRp)
+3. A RdRp faz uma fita complementar de senso negativo
+4. A fita de senso negativo serve como molde para fazer milhares de novas cópias do genoma de senso positivo
+5. RNAs subgenômicos são feitos a partir de promotores internos → traduzem proteínas estruturais
+
+A RdRp do SARS-CoV-2 (complexo nsp12/nsp7/nsp8) é o alvo do **remdesivir** e **molnupiravir**. As proteases virais (Mpro/3CLpro e PLpro) são alvo do **nirmatrelvir** (no Paxlovid).
+
+### Retrovírus (HIV)
+
+A replicação do HIV requer transcrição reversa — uma etapa única desta classe:
+
+1. O genoma de RNA viral é transcrito reversamente para DNA pela **transcriptase reversa (RT)**
+2. O molde de RNA é degradado pela atividade RNase H da RT
+3. A segunda fita de DNA é sintetizada, produzindo DNA de fita dupla
+4. A enzima **integrase** integra o DNA viral em um cromossomo do hospedeiro — produzindo o **provírus**
+5. O provírus é transcrito pela RNA Pol II do hospedeiro → mRNAs virais e RNA genômico
+6. Proteínas virais são traduzidas; a poliproteína Gag é clivada pela **protease do HIV** durante o brotamento
+
+**Alvos antiretrovirais do HIV**: inibidores ITRN/ITRNN têm como alvo a RT; inibidores de protease têm como alvo a protease do HIV; inibidores de integrase (raltegravir, dolutegravir) têm como alvo a integrase. A terapia antiretroviral (TARV) moderna combina pelo menos duas classes de medicamentos para prevenir resistência.
+
+### Vírus de DNA (Herpesvírus)
+
+Vírus de DNA geralmente replicam no núcleo, usando uma combinação de polimerases do hospedeiro e virais:
+
+1. O DNA viral entra no núcleo
+2. A RNA Pol II do hospedeiro transcreve genes imediatos precoces (regulatórios)
+3. Proteínas imediatas precoces ativam a transcrição de genes precoces
+4. Proteínas precoces incluem DNA polimerase viral e outros fatores de replicação
+5. O DNA viral é replicado pela DNA polimerase viral
+6. Genes tardios são transcritos → proteínas estruturais
+7. Capsídeos se montam no núcleo
+
+**Herpesvírus estabelecem latência**: após infecção aguda, o DNA viral persiste em neurônios (HSV) ou células B (EBV) como um episomo circular, com apenas alguns transcritos associados à latência expressos. Estresse, imunossupressão ou luz UV podem reativar o vírus para replicação produtiva. Aciclovir tem como alvo a timidina quinase viral e a DNA polimerase — é incorporado no DNA viral e termina a replicação, mas não elimina o vírus latente.
+
+<Callout type="info" title="Por que antivirais são mais difíceis de desenvolver do que antibióticos">
+Os vírus usam a maquinaria da célula hospedeira para a maior parte de sua replicação. Os antibióticos podem ter como alvo ribossomos bacterianos, paredes celulares e vias metabólicas que não existem em células humanas — alta seletividade. Os antivirais devem ter como alvo os poucos componentes exclusivamente virais (polimerases virais, proteases, integrase, proteínas de superfície) enquanto poupam o hospedeiro. É por isso que medicamentos antivirais eficazes eram mais raros até que uma melhor compreensão mecanística possibilitasse o design racional de medicamentos.
+</Callout>
+
+## Etapa 5: Montagem — Construindo Novos Vírions
+
+Proteínas virais e RNA/DNA genômico são montados em novos vírions no citoplasma (vírus de RNA, alguns vírus de DNA) ou núcleo (herpesvírus).
+
+**Especificidade de empacotamento**: O genoma deve ser empacotado seletivamente, não RNA celular aleatório. Sinais de empacotamento — estruturas ou sequências específicas de RNA — são reconhecidos por proteínas do capsídeo. O HIV empacota seu genoma via o sinal de empacotamento Ψ (psi) próximo à extremidade 5'; mutações em Ψ impedem o empacotamento.
+
+**Processamento de proteína**: Muitos vírus produzem poliproteínas que devem ser clivadas em subunidades funcionais durante a montagem. A poliproteína Gag-Pol do HIV é clivada pela protease do HIV quando o novo vírion brota. Inibidores de protease bloqueiam essa clivagem → vírions imaturos e não infecciosos são produzidos.
+
+## Etapa 6: Liberação — Propagando a Infecção
+
+Os vírus saem das células infectadas por:
+
+**Brotamento** (vírus envelopados): Proteínas virais são inseridas na membrana do hospedeiro; o capsídeo se associa a essas manchas de membrana e brota para fora, adquirindo seu envelope. O vírus é liberado sem matar a célula. HIV e influenza usam essa estratégia.
+
+Para a influenza, a enzima **neuraminidase (NA)** cliva o ácido siálico das superfícies das células hospedeiras, liberando vírions recém-brotados que de outra forma adeririam à célula de origem. **Oseltamivir (Tamiflu)** e **zanamivir** são inibidores de NA — eles evitam a liberação de vírions e reduzem a gravidade dos sintomas.
+
+**Lise** (vírus não envelopados, e alguns envelopados): A célula é destruída, liberando vírions. Poliovírus, adenovírus e muitos bacteriófagos lisam suas células hospedeiras.
+
+**Transcitose**: Alguns vírus cruzam barreiras epiteliais entrando por um lado de uma célula polarizada e saindo pelo outro — usada para disseminação sistêmica.
+
+## Aptidão Viral e Resistência a Medicamentos
+
+Os vírus, especialmente os de RNA, sofrem mutações rapidamente porque suas polimerases carecem de correção de erros. O HIV gera ~10¹⁰ vírions por dia em um paciente não tratado, com uma taxa de mutação de ~3×10⁻⁵ por base por ciclo de replicação. Dado um genoma de ~10 kb, virtualmente toda mutação pontual simples possível é gerada várias vezes por dia.
+
+Isso significa:
+- Mutações de resistência pré-existem antes do tratamento na quasiespécie viral
+- Qualquer tratamento com um único medicamento seleciona variantes resistentes pré-existentes em dias
+- A terapia combinada (TARV) é necessária — a probabilidade de resistência pré-existente a três medicamentos simultaneamente é astronomicamente baixa
+
+Essa dinâmica evolutiva — mutação rápida + seleção — também é como o SARS-CoV-2 gerou variantes sucessivas (Alpha, Delta, Omicron) e por que as vacinas contra influenza devem ser reformuladas anualmente.
+
+Entender os mecanismos de replicação viral não é apenas conhecimento mecanístico — fornece o framework para prever como os vírus evoluem sob pressão de medicamentos ou imune, o que é trabalho central em genômica viral.

@@ -1,0 +1,177 @@
+---
+title: "Cascatas de Sinalização"
+part: 4
+slug: "signaling-cascades"
+description: "Cascatas de sinalização amplificam, integram e roteiam sinais extracelulares por meio de sequências ordenadas de interações moleculares — implementando a lógica de decisão da célula."
+tags: ["sinalização celular", "quinases", "MAPK", "PI3K", "transdução de sinal"]
+hasCode: false
+estimatedMinutes: 14
+---
+
+Uma única molécula de fator de crescimento se liga ao seu receptor na superfície celular. Minutos depois, centenas de genes mudam sua expressão, a célula começa a sintetizar novas proteínas e o programa de divisão é iniciado. Como um único evento de ligação ao receptor produz uma resposta tão amplificada e coordenada?
+
+**Cascatas de sinalização** — sequências ordenadas de ativações de proteínas, com cada etapa amplificando e roteando o sinal — explicam isso. Uma cascata converte uma entrada extracelular específica em uma saída intracelular precisa: quais genes ativar, quais proteínas ativar, quais processos celulares iniciar.
+
+## Transdução de Sinal: O Problema Central
+
+As células enfrentam um problema de roteamento de informações. Elas recebem dezenas de sinais simultâneos do ambiente. Cada sinal precisa:
+1. Ser detectado (ligação ao receptor)
+2. Ser amplificado (para que um sinal pequeno tenha um efeito significativo)
+3. Ser integrado com outros sinais
+4. Ser roteado para a saída apropriada (expressão gênica, mudança no citoesqueleto, mudança metabólica)
+5. Ser encerrado quando não for mais apropriado
+
+As cascatas de sinalização resolvem todos os cinco simultaneamente.
+
+## A Via MAPK/ERK: Uma Cascata Canônica
+
+A **via RAS-RAF-MEK-ERK** (também chamada de via MAPK) está entre as cascatas de sinalização mais estudadas e é um exemplo clássico de arquitetura de cascata.
+
+### A Cascata
+
+```
+Fator de crescimento (EGF, PDGF, FGF...)
+    ↓  se liga a
+RTK (EGFR, PDGFR, FGFR...)
+    ↓  autofosforilação
+Proteínas adaptadoras (GRB2, SOS)
+    ↓  ativam
+RAS (KRAS, NRAS, HRAS) — GTPase [ativado por carregamento de GTP]
+    ↓  ativa
+RAF (BRAF, CRAF) — quinase serina/treonina
+    ↓  fosforila
+MEK1/2 — quinase de dupla especificidade
+    ↓  fosforila
+ERK1/2 — quinase serina/treonina
+    ↓  fosforila >250 substratos, incluindo:
+        - ELK1, c-Fos (fatores de transcrição → genes imediatos precoces)
+        - Quinases RSK → S6, CREB
+        - Proteínas do citoesqueleto → motilidade celular
+```
+
+### Amplificação em Cada Etapa
+
+Cada etapa amplifica o sinal. Um RTK ativado ativa muitas moléculas de RAS. Cada molécula de RAS ativa muitas moléculas de RAF. Cada RAF fosforila muitas moléculas de MEK. Cada MEK fosforila muitas moléculas de ERK. Um único evento de ligação ao receptor pode ativar milhares de moléculas de ERK em minutos.
+
+A estrutura em cascata significa que a proporção de amplificação pode ser ajustada em cada etapa de forma independente — controle de ganho por meio da cinética enzimática.
+
+<Callout type="info" title="Mutações de RAS no câncer">
+RAS está mutado em ~25% de todos os cânceres humanos, tornando as mutações de KRAS/NRAS/HRAS as alterações oncogênicas mais comuns. Mutações oncogênicas de RAS (mais comumente G12D, G12V) prejudicam a atividade GTPase, travando RAS no estado ligado ao GTP (ativo) e ativando constitutivamente a cascata independentemente dos fatores de crescimento.
+
+O sinal downstream: "crescer continuamente" — independentemente de as condições externas o justificarem. Por décadas, o RAS oncogênico foi considerado "indruggable" (não passível de ser alvo de medicamentos). O desenvolvimento de inibidores de KRAS G12C (sotorasibe, adagrasibe) finalmente avançou em 2021, representando um grande avanço para o tratamento de câncer de pulmão e cólon.
+</Callout>
+
+### A Duração Importa: Ativação em Pulso vs. Sustentada
+
+A mesma cascata pode produzir resultados diferentes dependendo da duração da ativação. Em células PC12:
+- **Ativação breve de ERK** (minutos): as células proliferam
+- **Ativação sustentada de ERK** (horas): as células se diferenciam em neurônios
+
+Isso ocorre porque ERK sustentado ativa diferentes fatores de transcrição downstream (que requerem maior fosforilação cumulativa) do que a ativação breve. A duração é codificada na cinética, não apenas na amplitude.
+
+## A Via PI3K/AKT/mTOR: Sensoriamento de Nutrientes e Crescimento
+
+Outra cascata importante, ativada por RTKs, GPCRs e integrinas:
+
+```
+Ativação de RTK
+    ↓
+PI3K (PI3-quinase) — quinase lipídica
+    ↓  fosforila PIP₂ → PIP₃
+PIP₃ recruta PDK1 e AKT para a membrana
+    ↓
+AKT (PKB) — quinase serina/treonina
+    ↓  fosforila >100 substratos:
+        - BAD (promove sobrevivência, bloqueia apoptose)
+        - TFs FOXO → suprimem genes de apoptose/parada do ciclo celular
+        - TSC1/2 → ativa mTORC1
+        ↓
+mTORC1
+    ↓  ativa
+        - S6K → síntese de proteínas
+        - 4E-BP1 → tradução dependente de cap
+        - Supressão de autofagia
+```
+
+**PTEN** é a fosfatase que converte PIP₃ de volta a PIP₂, atuando como o "interruptor de desligamento" da via. PTEN é o segundo supressor de tumor mais comumente mutado depois de TP53 — a perda de PTEN ativa constitutivamente PI3K/AKT/mTOR, impulsionando a proliferação e sobrevivência.
+
+**mTOR** (alvo mecanístico da rapamicina) integra sinais de nutrientes, energia e fatores de crescimento para controlar a síntese de proteínas e o crescimento celular. Inibidores de mTOR (análogos da rapamicina — rapalogs) são aprovados para vários cânceres (carcinoma de células renais, câncer de mama, tumores neuroendócrinos).
+
+## Crosstalk: Redes, Não Cascatas Lineares
+
+O termo "cascata" implica linearidade, mas as vias de sinalização extensivamente se cruzam:
+
+- ERK fosforila e ativa mTORC1 (conectando ramos MAPK e PI3K)
+- AKT fosforila RAF, inibindo a sinalização MAPK (regulação cruzada negativa)
+- mTORC1 ativa feedback negativo em PI3K por meio de S6K → fosforilação de IRS1
+
+Isso cria uma **rede de sinalização** com loops de feedback, feedback positivo amplificante e conexões inibitórias de equilíbrio. Diagramas de vias lineares são simplificações; a realidade é uma rede regulatória densa.
+
+<Analogy title="Vias de sinalização como event buses">
+Pense nas vias de sinalização não como pipelines, mas como event buses de publish/subscribe. Cada quinase ativada publica eventos de fosforilação em resíduos específicos. Múltiplas proteínas downstream assinam esses eventos. O mesmo evento pode acionar respostas diferentes em diferentes tipos celulares (dependendo de quais assinantes são expressos), e um assinante pode receber eventos de múltiplas quinases upstream.
+
+O crosstalk é inevitável nessa arquitetura: uma quinase que assina eventos de ERK também recebe input de outras fontes. O comportamento da célula emerge do conjunto completo de assinaturas ativas a qualquer momento — não de uma única cadeia linear.
+</Analogy>
+
+## Segundos Mensageiros: Relés Moleculares
+
+A sinalização frequentemente passa por **segundos mensageiros** — pequenas moléculas que se difundem rapidamente pelo citoplasma, transportando informações de receptores associados à membrana para alvos citoplasmáticos.
+
+### AMPc (AMP cíclico)
+
+- Gerado pela **adenilil ciclase** (ativada por GPCRs acoplados a Gαs)
+- Ativa **PKA** (proteína quinase A) → fosforila CREB, enzimas metabólicas, canais iônicos
+- Degradado por **fosfodiesterases (PDEs)** → daí inibidores de PDE (sildenafil, teofilina) amplificam a sinalização de AMPc
+
+### Ca²⁺
+
+- Liberado do RE por IP₃ (produto da ativação de PLCβ/PLCγ) ou do espaço extracelular por canais iônicos
+- Ca²⁺ ativa **calmodulina** → ativa CaM quinases (CaMK), calcineurina
+- Controla contração muscular, liberação de neurotransmissores, transcrição (via NFAT)
+- Tamponado rapidamente por proteínas ligantes de Ca²⁺ → sinais de Ca²⁺ são transitórios e podem oscilar (ondas de Ca²⁺)
+
+### DAG (Diacilglicerol)
+
+- Co-gerado com IP₃ por PLCβ/γ
+- Ativa **PKC** (proteína quinase C) → múltiplos efeitos downstream na proliferação, diferenciação e apoptose
+
+### PIP₃
+
+- O segundo mensageiro lipídico da via PI3K (conforme descrito acima)
+- Atua como âncora/recrutador de membrana, trazendo proteínas com domínio PH (AKT, PDK1) para a membrana
+
+## Fosforilação como Mecanismo Primário de Chaveamento
+
+A maioria das cascatas de sinalização funciona, em última análise, por meio de **fosforilação** — adição de um grupo fosfato a resíduos de serina, treonina ou tirosina.
+
+Por que fosforilação?
+1. **Rápida**: reações de quinase são rápidas (ms–s)
+2. **Reversível**: fosfatases removem a marca — chaveamento fácil ON/OFF
+3. **Rica em informação**: uma proteína com 10 sítios de fosforilação tem 2¹⁰ = 1.024 estados possíveis
+4. **Alostérica**: a fosforilação muda a forma da proteína → muda a atividade, localização ou parceiros de ligação
+
+O genoma humano codifica ~520 quinases (o **quinoma**) e ~150 fosfatases. O quinoma é uma grande fonte de descoberta de oncogenes e alvos de medicamentos — mais de 70 inibidores de quinases são aprovados pela FDA.
+
+## Terminação do Sinal: A Importância de Desligar
+
+Os sinais devem ser terminados com precisão e prontidão. Falhar em desligar um sinal é tão prejudicial quanto falhar em enviá-lo — ativação persistente de ERK impulsiona o câncer; ativação persistente de NF-κB impulsiona inflamação crônica.
+
+Mecanismos de terminação:
+- **Atividade GTPase (RAS)**: GTPase intrínseca hidrolisa GTP → GDP, retornando ao estado inativo. GAPs (Proteínas Ativadoras de GTPase) aceleram isso.
+- **Fosfatases**: desfosforilam quinases e seus substratos. DUSPs (Fosfatases de Dupla Especificidade) desfosforilam e inativam especificamente ERK.
+- **Internalização do receptor**: conforme descrito no capítulo de receptores, a dessensibilização e internalização de GPCR terminam a sinalização.
+- **Ubiquitinação e degradação**: transdutores de sinal podem ser marcados com ubiquitina e enviados ao proteassoma quando não são mais necessários.
+
+## Sinalização em Bioinformática
+
+As vias de sinalização se conectam à bioinformática de múltiplas formas:
+
+**Inferência de atividade de quinase**: como as quinases deixam assinaturas de fosforilação em seus substratos, a fosfoproteômica (medição por MS de fosfopeptídeos) pode inferir quais quinases estão ativas. Ferramentas como KSEA (Análise de Enriquecimento de Substrato-Quinase) e PhosphoSitePlus permitem isso.
+
+**Enriquecimento de vias**: genes diferencialmente expressos são mapeados para vias (KEGG, Reactome) para determinar quais programas de sinalização estão desregulados. Isso contextualiza listas de genes como alterações de via.
+
+**Mecanismo de medicamentos**: a maioria dos medicamentos oncológicos direcionados inibe quinases (imatinibe/BCR-ABL, erlotinibe/EGFR, vemurafenibe/BRAF). Entender qual cascata é o alvo explica os efeitos do medicamento e prediz mecanismos de resistência.
+
+**Mecanismos de resistência**: quando ERK é inibido por um inibidor de BRAF (vemurafenibe em melanoma com mutação BRAF), o tumor frequentemente desenvolve resistência por meio da ativação da via PI3K/AKT — uma rota de desvio. O pensamento em nível de rede sobre o crosstalk de sinalização é necessário para prever e superar a resistência.
+
+O panorama das cascatas de sinalização é a arquitetura de tomada de decisões da célula. Entendê-la computacionalmente — por meio de fosfoproteômica, inferência de atividade de quinase, análise de vias e modelagem de redes — é onde a biologia de sinalização e a bioinformática se intersectam de forma mais direta.

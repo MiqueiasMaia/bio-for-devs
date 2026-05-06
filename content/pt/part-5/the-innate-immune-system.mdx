@@ -1,0 +1,148 @@
+---
+title: "O Sistema Imune Inato"
+part: 5
+slug: "the-innate-immune-system"
+description: "O sistema imune inato é a primeira linha de defesa do corpo — reconhecimento rápido e não específico de padrões que se ativa em minutos após a infecção."
+tags: ["imunologia", "imunidade inata", "interferon", "inflamação"]
+hasCode: false
+estimatedMinutes: 14
+---
+
+Quando um vírus entra em uma célula, ela não espera que o sistema imune adaptativo monte uma resposta. Isso levaria dias. Em vez disso, um sistema de detecção e resposta pré-programado se ativa em minutos: o **sistema imune inato**. Ele não é específico (reconhece padrões gerais de origem microbiana, não patógenos individuais), não tem memória e não melhora com exposição repetida. Mas é rápido, está sempre ativo e compra tempo para a resposta adaptativa mais lenta e precisa.
+
+O sistema imune inato também é um determinante importante de se uma infecção causa doença grave. Grande parte da patologia da COVID-19 foi impulsionada por uma resposta imune inata excessiva — uma tempestade de citocinas — e não pelo vírus destruindo tecido diretamente. Entender a imunidade inata é essencial para interpretar assinaturas de expressão gênica inflamatória, medições de citocinas e a biologia de doenças inflamatórias.
+
+## Reconhecimento de Padrão: A Lógica Fundamental
+
+O sistema imune inato distingue o "próprio" do "não próprio microbiano" por meio de **receptores de reconhecimento de padrão (PRRs)** que detectam **padrões moleculares associados a patógenos (PAMPs)** — estruturas moleculares conservadas em amplas classes de micróbios que estão ausentes de células hospedeiras saudáveis.
+
+PAMPs clássicos:
+- **Lipopolissacarídeo (LPS)**: componente das membranas externas de bactérias gram-negativas
+- **Peptidoglicano**: componente da parede celular bacteriana
+- **Flagelina**: proteína do flagelo bacteriano
+- **RNA de fita dupla (dsRNA)**: ausente da maioria das células normais; assinatura da replicação viral
+- **RNA de fita simples (ssRNA)**: certos padrões reconhecidos como não próprios
+- **DNA CpG**: DNA rico em CpG não metilado, comum em bactérias e vírus, mas raro em genomas de vertebrados
+- **RNA 5'-trifosfato**: assinatura de vírus de RNA; não produzido pela transcrição do hospedeiro
+
+A lógica é: se você detectar um desses padrões, algo microbiano está presente. Responda imediatamente.
+
+<Analogy title="PRRs como regras de firewall">
+Os receptores de reconhecimento de padrão implementam regras de firewall para a célula: "se detectar dsRNA, acionar resposta antiviral." As regras são pré-programadas no genoma (herdadas, não aprendidas) e cobrem características microbianas amplamente conservadas. Elas não capturarão todos os patógenos, mas capturarão qualquer coisa que tenha uma dessas assinaturas microbianas universais.
+
+O sistema imune adaptativo, em contraste, é como um modelo de ML que aprende a assinatura específica de cada patógeno que encontra — mais lento para responder na primeira vez, mas capaz de reconhecer padrões mais sutis e específicos.
+</Analogy>
+
+## Receptores Toll-Like (TLRs)
+
+TLRs são a família canônica de PRRs — 10 TLRs humanos, cada um reconhecendo PAMPs diferentes em diferentes localizações celulares:
+
+| TLR | Localização | PAMP detectado |
+|---|---|---|
+| TLR1/2 | Superfície celular | Lipoproteínas bacterianas |
+| TLR3 | Endossomo | dsRNA (intermediário de replicação viral) |
+| TLR4 | Superfície celular | LPS (bactérias gram-negativas) |
+| TLR5 | Superfície celular | Flagelina |
+| TLR7 | Endossomo | ssRNA (viral; reconhece RNA viral em endossomos) |
+| TLR8 | Endossomo | ssRNA |
+| TLR9 | Endossomo | DNA CpG não metilado |
+
+A ativação de TLR desencadeia uma cascata de sinalização (por meio de adaptadores MyD88 ou TRIF) que, em última análise, ativa os fatores de transcrição **NF-κB** e **IRF3/7**, impulsionando a expressão de citocinas pró-inflamatórias e interferons.
+
+## RIG-I e os Sensores de RNA Citoplasmático
+
+Os TLRs detectam principalmente patógenos extracelulares ou endossomais. Para vírus que replicam no citoplasma, uma família separada de sensores detecta RNA viral citoplasmático:
+
+**RIG-I** (Gene I Induzível por Ácido Retinoico) e **MDA5** (Proteína 5 Associada à Diferenciação de Melanoma) são helicases de RNA citoplasmáticas que detectam RNA viral:
+- RIG-I: detecta dsRNA curto e ssRNA contendo 5'-trifosfato (produtos iniciais de replicação viral)
+- MDA5: detecta dsRNA longo (produtos de replicação estendida)
+
+Juntos, RIG-I e MDA5 cobrem um amplo espectro de vírus de RNA. Detecção → adaptador MAVS na mitocôndria → ativação de IRF3/7 → produção de interferon Tipo I.
+
+A **via cGAS-STING** detecta DNA citoplasmático (de vírus de DNA ou dano/vazamento de DNA nuclear):
+- cGAS (Sintetase Cyclic GMP-AMP) produz cGAMP a partir de DNA citoplasmático
+- cGAMP liga STING (Estimulador de Genes de Interferon) → ativação de IRF3 → interferon Tipo I
+
+## A Resposta ao Interferon: Estado Antiviral
+
+Quando uma célula virada pelo vírus detecta ácidos nucleicos virais, ela secreta **interferons Tipo I** (IFN-α e IFN-β). Estas são pequenas proteínas sinalizadoras (citocinas) que:
+
+1. Atuam na própria célula infectada (autócrina) → estabelecendo estado antiviral
+2. Atuam em células vizinhas (parácrina) → estabelecendo preventivamente estado antiviral antes que o vírus chegue
+
+IFN liga o receptor IFNAR → sinalização JAK-STAT → complexo **ISGF3** → ativa centenas de **Genes Estimulados por Interferon (ISGs)**:
+
+| Categoria de ISG | Exemplos | Função antiviral |
+|---|---|---|
+| Degradação de RNA | Sistema OAS/RNase L | Degrada RNA viral |
+| Parada de tradução | PKR (quinase de eIF2α) | Interrompe a síntese de proteínas em células infectadas |
+| Fatores de restrição | Proteínas MX, TRIM5α | Bloqueiam diretamente a replicação viral |
+| Amplificação imune | IRF7 | Amplifica a produção de interferon |
+| Apresentação de antígeno | MHC-I | Apresenta peptídeos virais a células T citotóxicas |
+
+A resposta ao interferon é tão central para a defesa antiviral que essencialmente todos os vírus bem-sucedidos codificam pelo menos um mecanismo para bloqueá-la. O SARS-CoV-2 tem pelo menos 12 proteínas antagonistas de interferon diferentes. A proteína Vif do HIV degrada APOBEC3G (um ISG que mutaciona o DNA viral). A proteína NS1 da influenza sequestra dsRNA para prevenir a detecção por RIG-I.
+
+<Callout type="info" title="Assinaturas de ISG em transcriptômica">
+Quando você analisa dados de RNA-seq de tecido infectado ou sangue, uma forte **assinatura de gene estimulado por interferon (ISG)** — expressão elevada de IFIT1, IFIT2, IFIT3, OAS1, OAS2, MX1, MX2, ISG15, RSAD2 (Viperín), etc. — indica sinalização de interferon antiviral ativa.
+
+Pontuações de ISG são usadas como biomarcadores no sangue para gravidade de infecção viral, condições autoimunes (lúpus tem uma forte assinatura de interferon) e como marcadores farmacodinâmicos em ensaios de terapia com interferon. Uma média simples da expressão de uma lista curada de ISGs serve como uma "pontuação de interferon" quantitativa.
+</Callout>
+
+## Células do Sistema Imune Inato
+
+Além das respostas intrínsecas às células, células especializadas patrulham em busca de infecção:
+
+### Células Matadoras Naturais (NK)
+
+As células NK matam células que **perderam a expressão de MHC-I** — uma estratégia comum de evasão imune viral (os vírus frequentemente regulam negativamente o MHC-I para evitar células T citotóxicas). As células NK são ativadas por "ausência de próprio" (sem MHC-I) e por sinais de estresse de células infectadas (ligantes NKG2D, proteínas virais).
+
+As células NK matam células alvo via perforina/granzima (igual a células T citotóxicas) e interação Fas-FasL (indução de apoptose).
+
+### Macrófagos e Células Dendríticas
+
+**Macrófagos** são fagócitos residentes em tecidos que:
+- Fagocitam e degradam patógenos e detritos celulares
+- Produzem citocinas pró-inflamatórias (TNF-α, IL-1β, IL-6, IL-12) após ativação de PRR
+- Apresentam antígenos a células T via MHC-II (ligando imunidade inata à adaptativa)
+
+**Células dendríticas (DCs)** são as células apresentadoras de antígeno profissionais. As células dendríticas plasmocitoides (pDCs) são as maiores produtoras de IFN-α durante infecção viral.
+
+### Neutrófilos
+
+O leucócito mais abundante, os neutrófilos chegam em minutos a sítios de infecção via gradientes de quimiocinas. Eles fagocitam e matam bactérias e fungos, liberam espécies reativas de oxigênio e proteases, e formam armadilhas extracelulares de neutrófilos (NETs). Primariamente antibacteriano; menos importante para a defesa viral, mas contribui para imunopatologia.
+
+## Inflamação: Uma Resposta de Duplo Efeito
+
+A ativação imune inata impulsiona a **inflamação** — uma resposta local caracterizada por:
+- Vasodilatação (aumento do fluxo sanguíneo → vermelhidão, calor)
+- Aumento da permeabilidade vascular (permite que células imunes saiam do sangue → inchaço)
+- Recrutamento de células imunes (via quimiocinas e selectinas)
+- Sintomas sistêmicos: febre (IL-6, TNF-α atuando no hipotálamo), fadiga, proteínas de fase aguda
+
+A inflamação é essencial para eliminar a infecção, mas deve ser encerrada uma vez que a ameaça seja resolvida. A falha em resolver leva à inflamação crônica — um impulsionador de aterosclerose, diabetes, neurodegeneração e câncer.
+
+**Tempestade de citocinas** ocorre quando a ativação imune inata se torna autoamplificante e descontrolada: produção massiva de citocinas → dano endotelial generalizado → falência de múltiplos órgãos. Vista na COVID-19 grave, influenza, sepse e terapia com células CAR-T. Tratar a tempestade de citocinas com bloqueadores do receptor de IL-6 (tocilizumabe) ou inibidores de JAK (baricitinibe) foi uma descoberta chave no manejo da COVID-19.
+
+## NF-κB: O Fator de Transcrição Inflamatório Mestre
+
+**NF-κB** é o ativador transcricional central da resposta inflamatória. É ativado por:
+- Sinalização de PRR (TLRs, RIG-I)
+- Citocinas (TNF-α, IL-1β) — amplificação inflamatória
+- Dano ao DNA
+- Ativação de oncogenes (no câncer)
+
+NF-κB ativa centenas de genes alvo: citocinas (TNF-α, IL-1β, IL-6, IL-8), quimiocinas, moléculas de adesão, genes anti-apoptóticos (BCL-2, IAPs) e enzimas inflamatórias (iNOS, COX-2).
+
+Os alvos anti-apoptóticos do NF-κB explicam por que a ativação crônica de NF-κB é oncogênica: células infectadas ou danificadas que deveriam ser eliminadas sobrevivem. Muitos vírus sequestram NF-κB para seu próprio benefício — mantém as células infectadas vivas e produz citocinas que atraem células imunes que o vírus pode então infectar (por exemplo, HIV explorando NF-κB em células T ativadas).
+
+## Evasão Imune Inata: A Corrida Armamentista
+
+A corrida armamentista evolutiva entre vírus e imunidade inata produziu diversidade extraordinária de estratégias de evasão imune viral:
+
+- **Ocultação de RNA viral**: os coronavírus geram seu dsRNA dentro de vesículas de membrana dupla derivadas do RE, protegendo-o dos sensores citoplasmáticos
+- **Bloqueio da sinalização de interferon**: muitas proteínas virais têm como alvo IRF3, IRF7, STAT1, STAT2 para degradação ou inibição
+- **Depleção de receptores de reconhecimento de padrão**: proteases em alguns vírus clivam MAVS, cortando a sinalização de interferon na fonte
+- **Produção de moléculas isca**: proteínas virais de ligação a quimiocinas sequestram quimiocinas, bloqueando o recrutamento de células imunes
+- **Regulação negativa de MHC-I**: para evadir células T citotóxicas — mas isso ativa as células NK, levando a uma contra-adaptação
+
+Estudar esses mecanismos de evasão revela biologia fundamental da imunidade inata e identifica vulnerabilidades tanto nas defesas virais quanto do hospedeiro. Entender quais proteínas virais são antagonistas de interferon é imediatamente relevante para prever quais cepas podem causar doença mais grave.

@@ -1,0 +1,166 @@
+---
+title: "Gene Regulatory Networks"
+part: 3
+slug: "gene-regulatory-networks"
+description: "Gene regulatory networks describe how transcription factors and target genes are connected — directed graphs that encode the cell's decision logic."
+tags: ["gene regulatory networks", "transcription factors", "network biology"]
+hasCode: false
+estimatedMinutes: 16
+---
+
+A transcription factor activates 200 target genes. Some of those target genes encode other transcription factors. Those second-tier TFs activate or repress yet more genes, including feedback loops to the first TF. The result is not a simple linear chain — it's a directed network with complex dynamics, emergent behaviors, and logical circuit properties.
+
+**Gene regulatory networks (GRNs)** model these relationships: nodes are genes (or their products), edges are regulatory interactions (activation or repression), and the network topology determines how the system responds to perturbations, how cell states are maintained, and how development proceeds.
+
+Understanding GRNs is foundational for interpreting transcriptomics data, modeling disease mechanisms, and predicting the effects of genetic or pharmacological perturbations.
+
+## From Transcription to Networks
+
+The core regulatory relationship is simple:
+
+```
+TF → gene expression change
+```
+
+But TFs regulate many genes, and those genes may include other TFs:
+
+```
+TF_A → activates TF_B
+TF_A → activates Gene_X
+TF_B → activates Gene_Y
+TF_B → represses TF_A  (negative feedback)
+```
+
+Assembling these relationships genome-wide produces a network. The network has:
+- **Nodes**: genes (or their protein products)
+- **Directed edges**: regulatory relationships (A activates/represses B)
+- **Edge signs**: + (activation) or − (repression)
+
+## Network Motifs: The Logic Gates of Biology
+
+Certain small subgraph patterns appear far more often in real GRNs than expected by chance. These **network motifs** implement specific computational functions:
+
+### Autoregulation
+
+A TF regulates its own transcription.
+
+**Negative autoregulation (NAR)**: A TF represses its own gene. When TF levels rise too high, it shuts off its own production, stabilizing the concentration. This is a homeostatic control loop — equivalent to a thermostat. NAR speeds up the response time of a gene (compared to no autoregulation) and reduces noise in TF concentration.
+
+**Positive autoregulation (PAR)**: A TF activates its own gene. Creates bistability — once activated, the TF maintains its own expression. This enables cell memory: a transient signal can flip the switch, and the cell remembers the signal even after it's gone. Used in developmental decisions and cell fate commitment.
+
+### Feed-Forward Loops (FFL)
+
+Three nodes A → B → C, plus A → C directly (A regulates C both directly and through B).
+
+**Coherent FFLs** (direct and indirect paths have the same sign):
+- Type C1 (AND gate): A activates B, A activates C, B is required for C. C is only expressed when both A is present AND enough time has passed for B to accumulate. This implements a **pulse filter** — brief activation of A doesn't trigger C; sustained activation does.
+
+**Incoherent FFLs** (paths have opposite signs):
+- Type I1: A activates C directly but also activates B which represses C. Net effect: a pulse of C expression when A turns on, then C falls as B accumulates. This implements a **pulse generator** — even if A stays on, C expression is transient.
+
+<Analogy title="FFLs as logic gates">
+Feed-forward loops implement digital logic in analog biology:
+- Coherent FFL with AND gate: requires sustained input (like a debouncer in electronics)
+- Incoherent FFL: generates a timed pulse regardless of input duration (like a monoflop circuit)
+
+The prevalence of these motifs suggests evolution has converged on these logical structures because they provide robust computational functions: filtering noise, generating pulses, and implementing temporal logic.
+</Analogy>
+
+### Single-Input Modules (SIM)
+
+One master regulator controls a set of downstream genes. All target genes are co-regulated. Common in stress response: a single sensor TF (like HIF1α in hypoxia) turns on dozens of oxygen-response genes simultaneously.
+
+### Dense Overlapping Regulons (DOR)
+
+Multiple TFs control the same set of genes in a combinatorial manner. This allows fine-grained integration of multiple signals — a gene is activated only when TF_A AND TF_B are present, or TF_A OR TF_C.
+
+## Master Regulators and Cell Identity
+
+Some TFs act as **master regulators** — single factors sufficient to drive cell fate decisions. They typically:
+1. Activate a large program of cell-type-specific genes
+2. Repress competing cell fate programs
+3. Often have positive autoregulation (maintaining their own expression)
+4. Recruit chromatin remodeling complexes to open cell-type-specific enhancers
+
+Classic examples:
+- **MyoD**: a single TF that, when expressed in fibroblasts, converts them to muscle cells. Activates the entire skeletal muscle gene expression program.
+- **Yamanaka factors (Oct4, Sox2, Klf4, c-Myc)**: four TFs that reprogram differentiated somatic cells back to induced pluripotent stem cells (iPSCs). The Nobel Prize in Physiology or Medicine was awarded to Yamanaka in 2012 for this discovery.
+- **GATA1**: master regulator of erythroid differentiation; drives red blood cell development
+
+The concept of master regulators is powerful for bioinformatics: instead of tracking thousands of differentially expressed genes, identifying the one or few master regulators that changed provides a mechanistic explanation for the entire expression shift.
+
+## Regulatory Network Reconstruction
+
+Inferring GRNs from data is a major computational challenge. Approaches:
+
+### TF Binding Data (ChIP-seq)
+
+**ChIP-seq** (Chromatin Immunoprecipitation sequencing) identifies genome-wide binding sites of a specific TF. By pulling down a TF with an antibody, then sequencing the associated DNA, you get a map of where that TF binds.
+
+From ChIP-seq peaks, you can infer which genes are likely regulated by that TF (peaks near promoters or in active enhancers). ENCODE and CHIP-Atlas contain TF binding data for hundreds of TFs across many cell types.
+
+### Motif Analysis
+
+TFs recognize specific short DNA sequences (motifs) of 6–20 bp. Given a set of candidate regulatory regions (e.g., ATAC-seq peaks in a cell type), scanning for known TF motifs identifies which TFs likely regulate those regions. Tools: HOMER, MEME-CHIP, Jaspar.
+
+### Co-expression Networks (WGCNA, ARACNE, SCENIC)
+
+**WGCNA** (Weighted Gene Co-expression Network Analysis) clusters genes by correlation of expression across samples. Genes that are frequently co-expressed are placed in the same "module," and a hub gene with high connectivity within the module often represents a regulatory driver.
+
+**ARACNE** and **VIPER** use mutual information to identify TF-target relationships from expression data. The key insight: a TF and its targets should have high mutual information in expression. VIPER extends this to infer TF activity from the combined differential expression of all its targets.
+
+**SCENIC** (Single-Cell rEgulatory Network Inference and Clustering) combines motif enrichment with co-expression to infer TF regulons from single-cell RNA-seq data. It identifies which TFs are active in each cell and can define cell-type-specific regulatory programs.
+
+### Perturbation-Based Inference
+
+The gold standard: knock out or overexpress TFs and measure the transcriptional response. This directly measures causal regulatory relationships. Large-scale CRISPR screens now allow systematic perturbation of all TFs in a cell type with transcriptomic readout (**Perturb-seq / CROP-seq**).
+
+## Boolean Network Models
+
+One approach to modeling GRN dynamics: **Boolean networks**, where each gene is ON or OFF and regulatory logic is encoded as Boolean functions:
+
+```
+Gene_A = ON if TF1 AND (NOT TF2)
+Gene_B = ON if TF1 OR Gene_A
+Gene_C = ON if Gene_B AND Gene_A
+```
+
+Starting from any initial state, you can compute the network's trajectory through state space. Boolean networks:
+- Are analytically tractable
+- Can identify **attractors** (stable states, corresponding to cell types)
+- Can predict the effects of TF knockouts/overexpression
+- Capture the logical structure of regulatory interactions without requiring quantitative kinetic parameters
+
+More quantitative ODE-based models require kinetic parameters that are rarely available at scale.
+
+## The Developmental GRN: Hardwired Circuits
+
+Developmental biologists have reconstructed some of the most detailed GRNs for embryonic development — particularly in sea urchin embryos (Britten and Davidson's work). These networks describe how a fertilized egg progressively specifies cell types through cascading TF activation.
+
+Key features:
+- **Hierarchical**: early expressed TFs activate later TFs, creating layers of specification
+- **Irreversible switches**: once a cell commits to a fate, positive feedback locks in the TF program
+- **Robustness**: redundant regulatory inputs ensure correct development despite genetic or environmental variation
+
+The sea urchin endomesoderm GRN is the most completely mapped developmental circuit — a model system for understanding how genetic programs generate stereotyped developmental outcomes.
+
+## Disease Applications: Oncogenic Regulatory Networks
+
+Cancer is, in part, a disease of dysregulated GRNs. Oncogenes hijack regulatory networks:
+
+**MYC** — perhaps the most recurrently amplified oncogene — is a TF with ~15% of all human genes as targets. When overexpressed, it drives a massive transcriptional program promoting proliferation, metabolic reprogramming, and suppression of differentiation.
+
+**KRAS → RAF → MEK → ERK → ELK1/c-Fos**: an oncogenic signaling cascade that ultimately activates transcription of cell proliferation genes. KRAS mutations are the most common activating mutations in human cancer (~25%). The network amplifies the constitutive KRAS signal through multiple tiers of kinase cascades.
+
+Identifying which master regulatory TF is driving a cancer's transcriptional state — and finding vulnerabilities in that TF or its dependencies — is a major goal of cancer transcriptomics.
+
+## Graph Analysis of GRNs
+
+Network analysis tools (networkx in Python, igraph in R) are used to characterize GRN structure:
+
+- **Degree distribution**: how many connections does each node have? Real GRNs are scale-free — a few highly connected "hub" genes regulate many others.
+- **Shortest path length**: how many regulatory steps separate any two genes? Real networks are "small world" — most nodes are reachable in few steps.
+- **Centrality measures**: betweenness centrality identifies genes that are regulatory bottlenecks — perturbing them affects many downstream pathways.
+- **Community detection**: algorithms like Louvain or Leiden identify clusters of densely connected genes (regulatory modules).
+
+We'll implement several of these analyses in the next chapter using NetworkX and the STRING protein interaction database.

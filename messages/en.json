@@ -1,0 +1,82 @@
+{
+  "nav": {
+    "chapters": "Chapters",
+    "about": "About",
+    "startReading": "Start Reading",
+    "toggleTheme": "Toggle theme",
+    "switchLanguage": "PT"
+  },
+  "hero": {
+    "title": "Bio for Devs",
+    "tagline": "Biology for people who think in code",
+    "description": "A complete guide to molecular and cell biology for software developers entering bioinformatics and computational biology — with real code examples and computational analogies throughout.",
+    "cta": "Start Reading",
+    "ctaSecondary": "View Chapters",
+    "statParts": "Parts",
+    "statChapters": "Chapters",
+    "statCodeLabs": "Code Labs"
+  },
+  "whatIsThis": {
+    "heading": "What is this?",
+    "card1Title": "Computational Analogies",
+    "card1Description": "Every biological concept is paired with a software equivalent. DNA is source code. Proteins are executables. The cell membrane is a firewall.",
+    "card2Title": "Real Code Examples",
+    "card2Description": "Each part ends with a practical chapter using Biopython, NetworkX, MNE-Python, and other bioinformatics tools.",
+    "card3Title": "Progressive Depth",
+    "card3Description": "From cell basics to computational neuroscience and ML in biology — structured like a well-architected codebase."
+  },
+  "audience": {
+    "heading": "Who is this for?",
+    "dev": {
+      "title": "Software Developers",
+      "description": "Transitioning into biotech, genomics, or healthtech and need the biology foundation."
+    },
+    "ds": {
+      "title": "Data Scientists",
+      "description": "Working with biological datasets and need to understand what the numbers actually mean."
+    },
+    "ml": {
+      "title": "ML Engineers",
+      "description": "Building models on genomics, protein structures, or brain signals and need domain context."
+    },
+    "researcher": {
+      "title": "Researchers",
+      "description": "Coming from biology and want to deeply understand the computational side of their field."
+    }
+  },
+  "chapters": {
+    "heading": "The Curriculum",
+    "readChapter": "Read chapter",
+    "minutes": "min read",
+    "parts": {
+      "0": "Why This Matters",
+      "1": "The Infrastructure of Life",
+      "2": "The Genetic Code",
+      "3": "Control and Regulation",
+      "4": "Communication and Signaling",
+      "5": "Virology and Immunology",
+      "6": "Variation, Evolution and Disease",
+      "7": "Computational Neuroscience",
+      "8": "Biostatistics and ML Applied to Biology"
+    }
+  },
+  "footer": {
+    "madeBy": "Made by",
+    "author": "Miqueias Maia",
+    "tagline": "Biology for people who think in code",
+    "github": "GitHub",
+    "switchLanguage": "PT"
+  },
+  "chapter": {
+    "part": "Part",
+    "estimatedRead": "min read",
+    "previousChapter": "Previous",
+    "nextChapter": "Next",
+    "tableOfContents": "On this page"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you're looking for doesn't exist.",
+    "back": "Go back home"
+  }
+}

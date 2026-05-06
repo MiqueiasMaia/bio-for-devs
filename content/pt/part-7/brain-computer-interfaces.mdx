@@ -1,0 +1,161 @@
+---
+title: "Interfaces Cérebro-Computador (BCI)"
+part: 7
+slug: "brain-computer-interfaces"
+description: "BCIs decodificam sinais neurais em comandos de dispositivo — de auxílios de comunicação clínica a neuropróteses motoras a tecnologia de aumento."
+tags: ["BCI", "interface cérebro-computador", "neuropróteses", "decodificação neural"]
+hasCode: false
+estimatedMinutes: 16
+---
+
+Um paciente com ELA perdeu a capacidade de falar ou mover-se, mas mantém plena capacidade cognitiva. Uma lesão medular cortou a conexão entre o cérebro e os membros. A degeneração de células ciliadas cocleares destruiu a audição. Em cada caso, as informações do cérebro estão intactas — a interface com o mundo falhou. As **interfaces cérebro-computador** são tecnologias que ignoram a interface defeituosa lendo sinais neurais diretamente.
+
+Além das aplicações clínicas, a BCI está na interseção de vários campos que estão reformulando a computação: neurociência, processamento de sinais, aprendizado de máquina e hardware implantável. Entendê-la requer integrar tudo na Parte 7 — propriedades do sinal neural, metodologia de decodificação e as restrições biológicas na qualidade do sinal.
+
+## O Pipeline de BCI
+
+Toda BCI compartilha a mesma arquitetura básica:
+
+```
+Aquisição do sinal neural
+    ↓
+Pré-processamento e rejeição de artefatos
+    ↓
+Extração de características
+    ↓
+Decodificação (sinal → intenção)
+    ↓
+Comando do dispositivo (cursor, prótese, sintetizador de fala)
+    ↓
+Feedback para o usuário
+    ↑
+(malha fechada: o feedback modifica os sinais neurais → atualiza o decodificador)
+```
+
+A qualidade de cada etapa determina o desempenho da BCI. A aquisição do sinal determina a largura de banda e o piso de ruído. A extração de características determina a informação disponível para o decodificador. O decodificador transforma características em comandos. O feedback permite aprendizado e calibração do decodificador.
+
+## BCIs Invasivas: Registro Neural de Alta Resolução
+
+### Eletrocorticografia (ECoG)
+
+A **ECoG** coloca grades de eletrodos na superfície cortical (subdural, sob a dura-máter). Desenvolvida na cirurgia de epilepsia para mapeamento do foco de convulsão, está sendo cada vez mais usada para pesquisa de BCI:
+- Melhor resolução espacial do que o EEG (~1 cm)
+- Frequências mais altas acessíveis (banda gama, HFB: banda larga de alta frequência)
+- Sem filtragem pelo crânio
+- Requer craniotomia; menor risco de infecção do que eletrodos penetrantes
+- Tipicamente temporária (1–2 semanas); implantes crônicos de ECoG sendo desenvolvidos
+
+### Microeletrodos Intracorticais
+
+Arrays penetrantes registram de neurônios individuais e pequenas populações dentro do córtex:
+
+**Utah Array** (Blackrock Neurotech): grade 10×10 de agulhas de silício, espaçamento de 400 μm, profundidade de 1–1,5 mm. Registra spikes e LFPs de ~100 locais simultaneamente. O padrão para pesquisa de BCI motor e ensaios clínicos.
+
+**Neuropixels**: sonda de pesquisa com 960 locais de registro ao longo de um haste fino, abrangendo múltiplas camadas corticais e estruturas subcorticais simultaneamente. Transformou a neurociência de sistemas; ainda não aprovado para implantação humana.
+
+O **consórcio BrainGate** demonstrou as primeiras BCIs intracorticais de alto desempenho em humanos paralisados:
+- Matthew Nagle (2004): primeiro humano com um Utah Array; podia mover cursor, assistir TV, controlar luzes
+- Jens Naumann et al.: várias demonstrações de controle de cursor, digitação, movimento de membros via FES (estimulação elétrica funcional)
+- 2012 em diante: decodificação de alto desempenho de movimentos de braço permitindo controle de cursor em tempo real e manipulação de braço robótico
+
+**Degradação da interface neural**: a resposta ao corpo estranho causa gliose e perda neuronal ao redor das trilhas de eletrodos ao longo de meses a anos, degradando a qualidade do sinal. A ciência de materiais e as estratégias de revestimento para reduzir a resposta imune são uma área de pesquisa ativa.
+
+### Neuralink e BCIs Comerciais
+
+A **Neuralink** (empresa de Elon Musk) desenvolveu o "chip N1" — um array de eletrodos de polímero com 64 fios implantado por um robô cirúrgico, com amplificação no chip e transmissão de dados sem fio. O primeiro implante humano (janeiro de 2024) permitiu controle de cursor via imagem motora. A empresa visa comunicação neural de alta largura de banda, embora as capacidades clínicas atuais sejam comparáveis aos sistemas acadêmicos de BCI.
+
+Outros sistemas comerciais: **Stentrode da Synchron** (endovascular — inserido via vasos sanguíneos, sem cirurgia cerebral aberta), **Paradromics**, **Blackrock Neurotech** (Utah Array, uso clínico).
+
+## BCIs Não Invasivas: Baseadas em EEG
+
+O EEG fornece uma rota não invasiva e relativamente acessível para BCIs, embora com taxas de transferência de informação muito menores do que as abordagens invasivas.
+
+### P300 Speller
+
+O P300 é uma deflexão positiva do EEG ~300 ms após um estímulo alvo infrequente e atendido. Em um P300 speller:
+- Uma matriz de caracteres é exibida; linhas e colunas piscam aleatoriamente
+- Quando o caractere alvo do usuário pisca, evoca um P300
+- Identificar qual linha+coluna evocou o P300 → decodificar o caractere pretendido
+
+Validado clinicamente para pacientes com ELA. Taxa de transferência de informação: ~10–25 caracteres por minuto. Sem treinamento necessário — o P300 é elicitado automaticamente ao atender ao estímulo.
+
+### SSVEP (Potencial Visual Evocado de Estado Estacionário)
+
+O córtex visual responde na mesma frequência que um estímulo visual piscante. Diferentes alvos piscam em diferentes frequências (por exemplo, 8 Hz, 10 Hz, 12 Hz, 15 Hz):
+- O usuário olha para o alvo → EEG occipital mostra pico nessa frequência
+- Classificação de frequência → comando
+
+Rápido para decodificar (~1 segundo), alta precisão. Usado em BCIs comerciais e pesquisa. Limitação: requer estímulos visuais, limitando o uso em pacientes com deficiência visual grave.
+
+### BCI de Imagem Motora
+
+Os usuários imaginam mover membros (sem movimento real). A imagem motora produz dessincronização relacionada a eventos (ERD) dos ritmos alfa e beta sobre o córtex motor, lateralizada para o membro imaginado:
+- Imagem da mão direita → ERD sobre o córtex motor esquerdo
+- Imagem da mão esquerda → ERD sobre o córtex motor direito
+- Imagem do pé → ERD sobre o vértice (topo da cabeça)
+
+A decodificação de padrões ERD lateralizados permite BCIs de 2–4 classes. O desempenho é altamente dependente do usuário: ~30% dos usuários ("analfabetos de BCI") não conseguem produzir sinais discrimináveis mesmo após o treinamento. Por quê? Desconhecido — possivelmente relacionado a padrões de ativação cortical durante a imagem.
+
+## Decodificação: De Características à Intenção
+
+Extração de características → decodificador é o problema central de aprendizado de máquina na BCI:
+
+### Tipos de Características
+
+**Domínio do tempo**: amplitude de sinal bruto, potência de banda em bandas de frequência específicas (alfa, beta, gama)
+
+**Domínio da frequência**: densidade espectral de potência, coerência entre canais, fase
+
+**Domínio espacial**: componentes ICA, filtros espaciais beamformer (LCMV), CSP (Padrões Espaciais Comuns) para classificação de imagem motora
+
+### Tipos de Classificadores
+
+**LDA (Análise Discriminante Linear)**: rápido, poucos parâmetros, frequentemente competitivo com modelos complexos para classificação de EEG. Linha de base padrão.
+
+**SVM**: boa maximização de margem; funciona bem para conjuntos de treinamento pequenos (sessões de EEG são curtas).
+
+**Classificadores de geometria Riemanniana**: representam matrizes de covariância de EEG como pontos em uma variedade Riemanniana; métricas de distância na variedade são mais robustas do que abordagens Euclidianas. Estado da arte para BCIs de imagem motora e P300.
+
+**Aprendizado profundo**: CNNs e EEGNet (uma CNN compacta projetada para EEG) alcançaram desempenho competitivo ou superior. Requerem mais dados; métodos de adaptação de domínio abordam a variabilidade entre sessões e sujeitos.
+
+### Decodificação de População Neural (BCIs Motoras)
+
+Para registros intracorticais de alta dimensão:
+
+**Filtro de Kalman**: modela a atividade neural como uma função linear do estado cinemático; filtra a velocidade da atividade da população em tempo real. Padrão em BCIs motoras.
+
+**Decodificadores baseados em RNN**: redes recorrentes modelam a dinâmica temporal da atividade da população neural; maior desempenho, mas mais complexo de treinar e adaptar.
+
+**Análise de fatores**: redução de dimensionalidade para extrair trajetórias de "manifold neural" de baixa dimensão; a decodificação no espaço de baixa dimensão é frequentemente mais robusta.
+
+## Métricas de Desempenho
+
+O desempenho da BCI é medido por:
+- **Precisão**: precisão de classificação em ensaios retidos
+- **Taxa de transferência de informação (ITR)**: bits por segundo ou bits por minuto, combinando precisão e velocidade
+- **Desempenho online vs. offline**: classificadores treinados em dados passados (offline) podem não generalizar para uso em tempo real (online) — não estacionaridade
+- **Independência de sujeito**: um decodificador treinado em um sujeito pode funcionar em outro? (essencial para BCIs de consumidor)
+
+As melhores BCIs invasivas alcançam: ~10 palavras/minuto para decodificação de escrita manual (laboratório Shenoy, 2021), ~80 palavras/minuto para decodificação de fala de ECoG (laboratório Chang, 2023). Esses resultados são competitivos com ou excedem a tecnologia assistiva padrão.
+
+## A BCI de Malha Fechada
+
+As BCIs mais poderosas são de **malha fechada**: o usuário recebe feedback (visual, auditivo, somatossensorial) sobre a interpretação da BCI, permitindo correção em tempo real e, ao longo do tempo, adaptação neural para otimizar os sinais para o controle da BCI.
+
+Evidências mostram que com feedback de malha fechada, o córtex motor "remapeia" — neurônios que anteriormente codificavam movimentos do braço começam a codificar movimentos do cursor, com o aprendizado seguindo princípios Hebbianos. Essa **plasticidade cortical** pode melhorar dramaticamente o desempenho da BCI e reduzir a carga do usuário.
+
+**BCIs de estimulação neural** fecham o loop na direção oposta: não apenas lendo sinais neurais, mas escrevendo-os de volta. Os implantes cocleares são o exemplo mais antigo e bem-sucedido — eles estimulam o nervo auditivo com pulsos elétricos codificando som, restaurando a audição para ~700.000 pessoas em todo o mundo. O mesmo princípio está sendo aplicado a:
+- Próteses retinianas (Argus II, Alpha IMS)
+- Estimulação cerebral profunda (DBS) para Parkinson's, depressão resistente ao tratamento
+- Estimulação da medula espinhal para dor crônica e recuperação da caminhada
+- Feedback somatossensorial para membros protéticos (próteses bidirecionais)
+
+## Considerações Éticas e Futuras
+
+A BCI levanta questões substanciais:
+- **Privacidade**: BCIs que decodificam pensamentos poderiam expor conteúdo mental além do controle do usuário
+- **Agência**: BCIs de malha fechada que se adaptam continuamente levantam questões sobre onde o humano termina e o dispositivo começa
+- **Equidade**: os altos custos atualmente limitam o acesso a países ricos e pacientes
+- **Aumento vs. tratamento**: a mesma tecnologia usada para restaurar funções poderia teoricamente aumentar funções em usuários não deficientes
+
+Para profissionais computacionais, o campo da BCI representa uma das conexões mais diretas entre habilidades de análise de dados neurais e resultados humanos. Os métodos de processamento de sinais e ML usados na BCI estão intimamente relacionados à análise clínica de EEG, neuroimagem e registro de célula única — tornando a BCI um contexto unificador útil para os exercícios práticos do Capítulo 7.7.

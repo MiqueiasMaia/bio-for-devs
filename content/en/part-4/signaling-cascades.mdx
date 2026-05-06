@@ -1,0 +1,177 @@
+---
+title: "Signaling Cascades"
+part: 4
+slug: "signaling-cascades"
+description: "Signaling cascades amplify, integrate, and route extracellular signals through ordered sequences of molecular interactions — implementing the cell's decision logic."
+tags: ["cell signaling", "kinases", "MAPK", "PI3K", "signal transduction"]
+hasCode: false
+estimatedMinutes: 14
+---
+
+A single growth factor molecule binds its receptor on the cell surface. Minutes later, hundreds of genes change their expression, the cell begins synthesizing new proteins, and the division program is initiated. How does one receptor binding event produce such an amplified, coordinated response?
+
+**Signaling cascades** — ordered sequences of protein activations, each step amplifying and routing the signal — explain this. A cascade converts a specific extracellular input into a precise intracellular output: which genes to turn on, which proteins to activate, which cellular processes to initiate.
+
+## Signal Transduction: The Core Problem
+
+Cells face an information routing problem. They receive dozens of simultaneous signals from the environment. Each signal needs to:
+1. Be detected (receptor binding)
+2. Be amplified (so a small signal has a significant effect)
+3. Be integrated with other signals
+4. Be routed to the appropriate output (gene expression, cytoskeletal change, metabolic shift)
+5. Be terminated when no longer appropriate
+
+Signaling cascades solve all five simultaneously.
+
+## The MAPK/ERK Pathway: A Canonical Cascade
+
+The **RAS-RAF-MEK-ERK pathway** (also called the MAPK pathway) is among the most studied signaling cascades and a textbook example of cascade architecture.
+
+### The Cascade
+
+```
+Growth factor (EGF, PDGF, FGF...)
+    ↓  binds
+RTK (EGFR, PDGFR, FGFR...)
+    ↓  autophosphorylation
+Adaptor proteins (GRB2, SOS)
+    ↓  activate
+RAS (KRAS, NRAS, HRAS) — GTPase [activated by GTP loading]
+    ↓  activates
+RAF (BRAF, CRAF) — serine/threonine kinase
+    ↓  phosphorylates
+MEK1/2 — dual-specificity kinase
+    ↓  phosphorylates
+ERK1/2 — serine/threonine kinase
+    ↓  phosphorylates >250 substrates, including:
+        - ELK1, c-Fos (transcription factors → immediate early genes)
+        - RSK kinases → S6, CREB
+        - Cytoskeletal proteins → cell motility
+```
+
+### Amplification at Each Step
+
+Each step amplifies the signal. One activated RTK activates many RAS molecules. Each RAS molecule activates many RAF molecules. Each RAF phosphorylates many MEK molecules. Each MEK phosphorylates many ERK molecules. A single receptor binding event can activate thousands of ERK molecules within minutes.
+
+The cascade structure means the amplification ratio can be tuned at each step independently — gain control through enzyme kinetics.
+
+<Callout type="info" title="RAS mutations in cancer">
+RAS is mutated in ~25% of all human cancers, making KRAS/NRAS/HRAS mutations the most common oncogenic alterations. Oncogenic RAS mutations (most commonly G12D, G12V) impair GTPase activity, locking RAS in the GTP-bound (active) state and constitutively activating the cascade regardless of growth factors.
+
+The downstream signal: "grow continuously" — regardless of whether external conditions warrant it. For decades, oncogenic RAS was considered "undruggable." The development of KRAS G12C inhibitors (sotorasib, adagrasib) finally broke through in 2021, representing a major advance for lung and colon cancer treatment.
+</Callout>
+
+### Duration Matters: Pulse vs. Sustained Activation
+
+The same cascade can produce different outcomes depending on activation duration. In PC12 cells:
+- **Brief ERK activation** (minutes): cells proliferate
+- **Sustained ERK activation** (hours): cells differentiate into neurons
+
+This is because sustained ERK activates different downstream transcription factors (requiring higher cumulative phosphorylation) than brief activation. Duration is encoded in the kinetics, not just the amplitude.
+
+## The PI3K/AKT/mTOR Pathway: Nutrient and Growth Sensing
+
+Another major cascade, activated by RTKs, GPCRs, and integrins:
+
+```
+RTK activation
+    ↓
+PI3K (PI3-kinase) — lipid kinase
+    ↓  phosphorylates PIP₂ → PIP₃
+PIP₃ recruits PDK1 and AKT to membrane
+    ↓
+AKT (PKB) — serine/threonine kinase
+    ↓  phosphorylates >100 substrates:
+        - BAD (promotes survival, blocks apoptosis)
+        - FOXO TFs → suppress apoptosis/cell cycle arrest genes
+        - TSC1/2 → activates mTORC1
+        ↓
+mTORC1
+    ↓  activates
+        - S6K → protein synthesis
+        - 4E-BP1 → cap-dependent translation
+        - Autophagy suppression
+```
+
+**PTEN** is the phosphatase that converts PIP₃ back to PIP₂, acting as the pathway's "off switch." PTEN is the second most commonly mutated tumor suppressor after TP53 — loss of PTEN constitutively activates PI3K/AKT/mTOR, driving proliferation and survival.
+
+**mTOR** (mechanistic Target Of Rapamycin) integrates nutrient, energy, and growth factor signals to control protein synthesis and cell growth. mTOR inhibitors (rapamycin analogues — rapalogs) are approved for several cancers (renal cell carcinoma, breast cancer, neuroendocrine tumors).
+
+## Crosstalk: Networks, Not Linear Cascades
+
+The term "cascade" implies linearity, but signaling pathways extensively crosstalk:
+
+- ERK phosphorylates and activates mTORC1 (connecting MAPK and PI3K branches)
+- AKT phosphorylates RAF, inhibiting MAPK signaling (negative cross-regulation)
+- mTORC1 activates negative feedback on PI3K through S6K → IRS1 phosphorylation
+
+This creates a **signaling network** with feedback loops, amplifying positive feedback, and balancing inhibitory connections. Linear pathway diagrams are simplifications; the reality is a dense regulatory network.
+
+<Analogy title="Signaling pathways as event buses">
+Think of signaling pathways not as pipelines but as publish/subscribe event buses. Each activated kinase publishes phosphorylation events on specific residues. Multiple downstream proteins subscribe to those events. The same event can trigger different responses in different cell types (depending on which subscribers are expressed), and one subscriber can receive events from multiple upstream kinases.
+
+Crosstalk is inevitable in this architecture: a kinase that subscribes to ERK events also receives input from other sources. The cell's behavior emerges from the full set of active subscriptions at any moment — not from a single linear chain.
+</Analogy>
+
+## Second Messengers: Molecular Relays
+
+Signaling often routes through **second messengers** — small molecules that diffuse rapidly through the cytoplasm, carrying information from membrane-associated receptors to cytoplasmic targets.
+
+### cAMP (cyclic AMP)
+
+- Generated by **adenylyl cyclase** (activated by Gαs-coupled GPCRs)
+- Activates **PKA** (protein kinase A) → phosphorylates CREB, metabolic enzymes, ion channels
+- Degraded by **phosphodiesterases (PDEs)** → hence PDE inhibitors (sildenafil, theophylline) amplify cAMP signaling
+
+### Ca²⁺
+
+- Released from the ER by IP₃ (product of PLCβ/PLCγ activation) or from extracellular space through ion channels
+- Ca²⁺ activates **calmodulin** → activates CaM kinases (CaMK), calcineurin
+- Controls muscle contraction, neurotransmitter release, transcription (NFAT pathway)
+- Buffered rapidly by Ca²⁺-binding proteins → Ca²⁺ signals are transient and can oscillate (Ca²⁺ waves)
+
+### DAG (Diacylglycerol)
+
+- Co-generated with IP₃ by PLCβ/γ
+- Activates **PKC** (protein kinase C) → multiple downstream effects in proliferation, differentiation, and apoptosis
+
+### PIP₃
+
+- The lipid second messenger of the PI3K pathway (as described above)
+- Acts as a membrane anchor/recruiter, bringing PH-domain proteins (AKT, PDK1) to the membrane
+
+## Phosphorylation as the Primary Switching Mechanism
+
+Most signaling cascades ultimately work through **phosphorylation** — addition of a phosphate group to serine, threonine, or tyrosine residues.
+
+Why phosphorylation?
+1. **Fast**: kinase reactions are rapid (ms–s)
+2. **Reversible**: phosphatases remove the mark — easy ON/OFF switching
+3. **Information-rich**: a protein with 10 phosphorylation sites has 2¹⁰ = 1,024 possible states
+4. **Allosteric**: phosphorylation changes protein shape → changes activity, localization, or binding partners
+
+The human genome encodes ~520 kinases (the **kinome**) and ~150 phosphatases. The kinome is a major source of oncogene and drug target discovery — over 70 kinase inhibitors are FDA-approved.
+
+## Signal Termination: The Importance of Turning Off
+
+Signals must be terminated accurately and promptly. Failure to turn off a signal is as harmful as failure to send it — persistent ERK activation drives cancer; persistent NF-κB activation drives chronic inflammation.
+
+Termination mechanisms:
+- **GTPase activity (RAS)**: intrinsic GTPase hydrolyzes GTP → GDP, returning to inactive state. GAPs (GTPase Activating Proteins) accelerate this.
+- **Phosphatases**: dephosphorylate kinases and their substrates. DUSP (Dual Specificity Phosphatases) specifically dephosphorylate and inactivate ERK.
+- **Receptor internalization**: as described in the receptors chapter, GPCR desensitization and internalization terminate signaling.
+- **Ubiquitination and degradation**: signal transducers can be tagged with ubiquitin and sent to the proteasome once no longer needed.
+
+## Signaling in Bioinformatics
+
+Signaling pathways connect to bioinformatics in multiple ways:
+
+**Kinase activity inference**: Because kinases leave phosphorylation signatures on their substrates, phosphoproteomics (MS measurement of phosphopeptides) can infer which kinases are active. Tools like KSEA (Kinase-Substrate Enrichment Analysis) and PhosphoSitePlus enable this.
+
+**Pathway enrichment**: Differentially expressed genes are mapped to pathways (KEGG, Reactome) to determine which signaling programs are dysregulated. This contextualizes gene lists as pathway alterations.
+
+**Drug mechanism**: Most targeted cancer drugs inhibit kinases (imatinib/BCR-ABL, erlotinib/EGFR, vemurafenib/BRAF). Understanding which cascade is targeted explains drug effects and predicts resistance mechanisms.
+
+**Resistance mechanisms**: When ERK is inhibited by a BRAF inhibitor (vemurafenib in BRAF-mutant melanoma), the tumor often develops resistance through PI3K/AKT pathway activation — a bypass route. Network-level thinking about signaling crosstalk is needed to predict and overcome resistance.
+
+The signaling cascade landscape is the cell's decision-making architecture. Understanding it computationally — through phosphoproteomics, kinase activity inference, pathway analysis, and network modeling — is where signaling biology and bioinformatics most directly intersect.

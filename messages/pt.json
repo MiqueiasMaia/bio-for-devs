@@ -1,0 +1,82 @@
+{
+  "nav": {
+    "chapters": "Capítulos",
+    "about": "Sobre",
+    "startReading": "Começar a Ler",
+    "toggleTheme": "Alternar tema",
+    "switchLanguage": "EN"
+  },
+  "hero": {
+    "title": "Bio for Devs",
+    "tagline": "Biologia para quem pensa em código",
+    "description": "Um guia completo de biologia molecular e celular para desenvolvedores de software que entram na bioinformática e biologia computacional — com exemplos de código reais e analogias computacionais em todo o texto.",
+    "cta": "Começar a Ler",
+    "ctaSecondary": "Ver Capítulos",
+    "statParts": "Partes",
+    "statChapters": "Capítulos",
+    "statCodeLabs": "Labs de Código"
+  },
+  "whatIsThis": {
+    "heading": "O que é isso?",
+    "card1Title": "Analogias Computacionais",
+    "card1Description": "Cada conceito biológico é associado a um equivalente em software. DNA é código-fonte. Proteínas são executáveis. A membrana celular é um firewall.",
+    "card2Title": "Exemplos de Código Reais",
+    "card2Description": "Cada parte termina com um capítulo prático usando Biopython, NetworkX, MNE-Python e outras ferramentas de bioinformática.",
+    "card3Title": "Profundidade Progressiva",
+    "card3Description": "Dos fundamentos celulares à neurociência computacional e ML em biologia — estruturado como uma base de código bem arquitetada."
+  },
+  "audience": {
+    "heading": "Para quem é?",
+    "dev": {
+      "title": "Desenvolvedores de Software",
+      "description": "Em transição para biotech, genômica ou healthtech e que precisam de fundamentos em biologia."
+    },
+    "ds": {
+      "title": "Cientistas de Dados",
+      "description": "Trabalhando com conjuntos de dados biológicos e que precisam entender o que os números realmente significam."
+    },
+    "ml": {
+      "title": "Engenheiros de ML",
+      "description": "Construindo modelos em genômica, estruturas de proteínas ou sinais cerebrais e que precisam de contexto do domínio."
+    },
+    "researcher": {
+      "title": "Pesquisadores",
+      "description": "Vindos da biologia e que querem entender profundamente o lado computacional de seu campo."
+    }
+  },
+  "chapters": {
+    "heading": "O Currículo",
+    "readChapter": "Ler capítulo",
+    "minutes": "min de leitura",
+    "parts": {
+      "0": "Por que isso importa",
+      "1": "A Infraestrutura da Vida",
+      "2": "O Código Genético",
+      "3": "Controle e Regulação",
+      "4": "Comunicação e Sinalização",
+      "5": "Virologia e Imunologia",
+      "6": "Variação, Evolução e Doenças",
+      "7": "Neurociência Computacional",
+      "8": "Bioestatística e ML Aplicado à Biologia"
+    }
+  },
+  "footer": {
+    "madeBy": "Feito por",
+    "author": "Miqueias Maia",
+    "tagline": "Biologia para quem pensa em código",
+    "github": "GitHub",
+    "switchLanguage": "EN"
+  },
+  "chapter": {
+    "part": "Parte",
+    "estimatedRead": "min de leitura",
+    "previousChapter": "Anterior",
+    "nextChapter": "Próximo",
+    "tableOfContents": "Nesta página"
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "description": "A página que você está procurando não existe.",
+    "back": "Voltar para o início"
+  }
+}

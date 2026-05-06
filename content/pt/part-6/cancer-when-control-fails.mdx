@@ -1,0 +1,154 @@
+---
+title: "Câncer: Quando o Controle Falha"
+part: 6
+slug: "cancer-when-control-fails"
+description: "O câncer é um processo evolutivo impulsionado por mutações somáticas que desativam os controles de crescimento — entendê-lo computacionalmente requer pensar sobre seleção, dinâmica clonal e regulação em múltiplas camadas."
+tags: ["biologia do câncer", "oncogenes", "supressores de tumor", "hallmarks do câncer"]
+hasCode: false
+estimatedMinutes: 15
+---
+
+O câncer não é uma única doença. É um processo geral que pode ocorrer em virtualmente qualquer tecido: o acúmulo de mutações somáticas que desativam os controles normais de crescimento, permitindo que as células proliferem sem restrição, invadam o tecido circundante e, eventualmente, colonizem órgãos distantes. O mecanismo subjacente — a evolução Darwiniana operando em células somáticas — é universal. As mutações específicas, as vias afetadas e o comportamento clínico variam enormemente entre os tipos de câncer.
+
+Entender a biologia do câncer computacionalmente significa entender as pressões de seleção em tumores, a evolução clonal, o panorama de mutações impulsionadoras e por que os cânceres são tão difíceis de curar. Esses conceitos informam diretamente como você projeta análises de genômica do câncer, interpreta resultados e pensa sobre estratégias terapêuticas.
+
+## O Modelo de Evolução Clonal
+
+O câncer começa com uma única célula. Uma célula adquire uma mutação que confere uma vantagem de crescimento sobre suas vizinhas — proliferação mais rápida, resistência à apoptose ou escape da dependência de fatores de crescimento. Essa célula se divide, produzindo células filhas que herdam a mutação. Mutações subsequentes se acumulam na população em crescimento, e células que adquirem mutações adicionais que promovem o crescimento superam seus pares.
+
+Esta é a evolução Darwiniana operando dentro do corpo, com células somáticas como a unidade de seleção:
+- **Variação hereditária**: mutações somáticas geram variantes
+- **Seleção**: células com vantagens de crescimento proliferam mais rápido
+- **Reprodução diferencial**: clones que se dividem mais rápido se expandem às custas dos mais lentos
+
+<Analogy title="Tumor como uma população em evolução">
+Pense em um tumor como uma população microbiana sob pressão de antibióticos. A maioria das células na população é sensível ao tratamento; um subclone raro tem uma mutação que confere resistência. O tratamento mata as células sensíveis, mas o clone resistente sobrevive e repovoam o tumor. O que parece uma recaída é na verdade o crescimento seletivo de um subclone pré-existente.
+
+Esse framework prevê que a terapia combinada visando múltiplas vias simultaneamente (como no tratamento do HIV) deve reduzir a probabilidade de resistência — e é a base para a quimioterapia combinada e combinações de terapias direcionadas.
+</Analogy>
+
+## Mutações Impulsionadoras vs. Passageiras
+
+Um genoma tumoral pode conter milhares de mutações somáticas. A maioria são **mutações passageiras** — mudanças neutras que se acumularam na linhagem da célula cancerosa, mas não contribuem para o fenótipo do câncer. Elas estão apenas junto para o passeio.
+
+Um pequeno subconjunto são **mutações impulsionadoras** — variantes que fornecem vantagens de crescimento e foram positivamente selecionadas durante a evolução tumoral. Identificar os impulsionadores é o desafio central da genômica do câncer.
+
+Como distinguir impulsionadores de passageiros:
+- **Recorrência**: uma mutação encontrada em muitos tumores independentes do mesmo tipo é provavelmente selecionada, não aleatória
+- **Impacto funcional**: afeta um domínio conhecido por regular a função celular (domínio de quinase, domínio de ligação ao DNA, supressor de tumor)
+- **Posição**: mutações "hotspot" em códons específicos (por exemplo, KRAS G12, BRAF V600, TP53 R175/248/249/273) são fortemente selecionadas
+- **Frequência comparativa**: taxa de mutação excedente em certas posições em relação à taxa de mutação de fundo
+
+**MutSigCV** e **dndscv** são ferramentas estatísticas que identificam genes sob seleção positiva no câncer, comparando a taxa de mutação observada com a taxa de fundo esperada.
+
+## Oncogenes vs. Supressores de Tumor
+
+As mutações impulsionadoras se dividem em duas categorias funcionais com efeitos opostos:
+
+### Oncogenes
+
+**Oncogenes** são mutações de ganho de função em genes que promovem o crescimento celular. A forma normal é chamada de **proto-oncogene** (genes essenciais que regulam o crescimento); a forma mutada e constitutivamente ativa é o oncogene.
+
+Mecanismos de ativação:
+- **Mutação pontual**: KRAS G12D trava KRAS no estado ativo ligado ao GTP
+- **Amplificação gênica**: amplificação de ERBB2 (HER2) no câncer de mama → receptor de fator de crescimento superexpresso
+- **Translocação cromossômica**: fusão BCR-ABL na LMC cria uma tirosina quinase constitutivamente ativa
+- **Mutação de promotor**: mutações no promotor de TERT no melanoma criam novos sítios de ligação de TF → aumentam a expressão da telomerase
+
+**Dominante**: apenas UMA alelo precisa ser mutado para ativar o gene. O alelo mutante produz uma proteína constitutivamente ativa mesmo quando o alelo normal está presente.
+
+### Supressores de Tumor
+
+**Genes supressores de tumor** são mutações de perda de função em genes que normalmente restringem o crescimento celular. Quando ambas as cópias são inativadas, o freio de crescimento é liberado.
+
+**Hipótese dos dois golpes de Knudson** (1971): supressores de tumor requerem inativação de AMBOS os alelos. O primeiro "golpe" pode ser herdado ou somático; o segundo é somático. No retinoblastoma familiar, o primeiro golpe é herdado (germinativo), então apenas um golpe somático é necessário em cada célula → tumores anteriores, bilaterais. Esse modelo foi posteriormente validado molecularmente.
+
+Mecanismos de inativação:
+- **Mutação pontual (nonsense, mudança de quadro, sítio de splice)**: destrói a função proteica
+- **Deleção**: remove a cópia do gene
+- **Metilação do promotor (silenciamento epigenético)**: desliga a transcrição
+- **Perda de heterozigosidade (LOH)**: recombinação mitótica ou deleção remove o alelo tipo selvagem restante
+
+Principais supressores de tumor:
+- **TP53** (~50% de todos os cânceres): fator de transcrição; aciona parada ou apoptose em resposta a danos
+- **RB1** (muitos cânceres): regulador do ciclo celular; mutado → bypass do checkpoint G1/S
+- **PTEN** (~30% dos cânceres): fosfatase; inativação → sinalização constitutiva PI3K/AKT
+- **APC** (câncer colorretal): regulador negativo da sinalização Wnt/β-catenina
+- **BRCA1/2**: reparo de DNA por recombinação homóloga; mutações germinativas → câncer hereditário de mama/ovário
+
+## Os Hallmarks do Câncer
+
+Os **Hallmarks do Câncer de Hanahan e Weinberg** (2000, atualizado em 2011 e 2022) fornecem um framework para pensar sobre as capacidades que uma célula deve adquirir para se tornar maligna:
+
+1. **Sinalização proliferativa sustentada** — mutações oncogênicas de KRAS, EGFR; loops de fator de crescimento autócrino
+2. **Evasão de supressores de crescimento** — inativação da via RB; perda de inibição por contato
+3. **Resistência à morte celular** — superexpressão de BCL-2; inativação de p53; sinais de sobrevivência anti-apoptóticos
+4. **Ativação da imortalidade replicativa** — reativação da telomerase; bypass da senescência replicativa
+5. **Indução de angiogênese** — superexpressão de VEGF; neo-vascularização impulsionada pela hipóxia
+6. **Ativação de invasão e metástase** — perda de E-caderina; expressão de MMP; transição epitelial-mesenquimal
+7. **Reprogramação do metabolismo energético** — Efeito Warburg (glicólise aeróbica)
+8. **Evasão da destruição imune** — regulação positiva de PD-L1; microambiente imunossupressor
+9. **Desbloqueio da plasticidade fenotípica** — desdiferenciação; estados semelhantes a células-tronco (adição de 2022)
+10. **Reprogramação epigenética não mutacional** (adição de 2022)
+11. **Microbiomas polimórficos** (adição de 2022)
+12. **Células senescentes** (adição de 2022)
+
+Nenhum tumor individual tem mutações em todos esses hallmarks, mas todo câncer bem-sucedido abordou o suficiente deles para proliferar, sobreviver e se espalhar.
+
+## Heterogeneidade Tumoral e Evolução Clonal
+
+Um insight fundamental do sequenciamento profundo de tumores: eles não são geneticamente homogêneos. Um tumor primário pode conter dezenas de subclones distintos, cada um com seu próprio perfil de mutação.
+
+**A heterogeneidade tumoral** assume duas formas:
+- **Heterogeneidade espacial**: diferentes regiões do mesmo tumor têm mutações diferentes (alguns clones são mais agressivos; alguns são mais resistentes a medicamentos)
+- **Heterogeneidade temporal**: o tumor evolui com o tempo — o tratamento mata células sensíveis, os clones resistentes se expandem
+
+Isso tem implicações críticas para o tratamento do câncer:
+- Uma biópsia de uma região pode não representar o tumor inteiro (viés de amostragem)
+- Um medicamento que elimina o clone dominante pode permitir que um subclone resistente se expanda
+- A biópsia líquida (DNA tumoral circulante do sangue) pode capturar a heterogeneidade tumoral de forma mais abrangente do que a biópsia tecidual
+
+A perspectiva de **evolução do câncer**, pioneirada por Mel Greaves e Charles Swanton, vê o tratamento do câncer como medicina evolutiva — projetada para prevenir a resistência em vez de apenas matar células.
+
+## O Panorama do Genoma do Câncer
+
+Grandes projetos de sequenciamento do genoma do câncer (TCGA, ICGC, PCAWG) revelaram padrões consistentes:
+
+- **O ônus de mutação varia enormemente**: de <1 mutação somática/Mb (cânceres pediátricos) a >100 mutações/Mb (colorretal microsatelite-instável, melanoma danificado por UV)
+- **Um pequeno conjunto de genes é recorrentemente mutado entre tipos de câncer**: TP53, KRAS, PIK3CA, PTEN, RB1, APC, CDH1, ARID1A, FBXW7
+- **A maioria das mutações impulsionadoras afeta um conjunto limitado de vias de sinalização**: regulação do ciclo celular (CDK4/6-RB), RAS/MAPK, PI3K/AKT/mTOR, p53/apoptose, Wnt/β-catenina, TGF-β, receptores tirosina quinases, regulação da cromatina
+- **Assinaturas mutacionais revelam a etiologia do câncer**: UV no câncer de pele, APOBEC em muitos cânceres, tabaco no câncer de pulmão, álcool no câncer de cabeça/pescoço/fígado
+
+<Callout type="info" title="Análise pan-câncer revelou universais">
+O projeto PCAWG (Análise Pan-Câncer de Genomas Inteiros) analisou 2.658 genomas inteiros de câncer em 38 tipos de tumor. Principais descobertas:
+- O tumor médio tem 4–5 mutações impulsionadoras
+- Mutações impulsionadoras em regiões não codificantes são comuns e frequentemente perdidas pelo sequenciamento de exoma
+- ~5% dos cânceres não têm mutação impulsionadora identificável no genoma codificante de proteínas
+- A vasta maioria do ônus mutacional do câncer consiste em passageiros, não impulsionadores
+
+Isso reforçou a importância do sequenciamento de genoma inteiro (não apenas exoma) para pesquisa do câncer, e elevou o padrão para o que conta como candidato impulsionador.
+</Callout>
+
+## Letalidade Sintética: Explorando as Fraquezas do Câncer
+
+Um dos conceitos translacionais mais importantes: a **letalidade sintética** ocorre quando a combinação de dois defeitos genéticos é letal, enquanto qualquer defeito isolado é tolerado.
+
+No câncer, se o tumor perdeu o gene A (por exemplo, BRCA1), e o gene B é necessário para sobrevivência apenas quando o gene A está ausente, então inibir o gene B matará células tumorais, mas não células normais (que têm BRCA1 intacto).
+
+**Inibidores de PARP** exploram isso em cânceres com mutação BRCA1/2. BRCA1/2 são necessários para reparo de recombinação homóloga de quebras de fita dupla de DNA. Quando BRCA1/2 estão ausentes, as células dependem do reparo de excisão de base mediado por PARP como backup. Os inibidores de PARP (olaparibe, niraparibe, rucaparibe) bloqueiam essa via de backup → o dano ao DNA se acumula → as células cancerosas com mutação BRCA morrem. Células normais com BRCA1/2 intacto não são afetadas.
+
+A abordagem computacional para encontrar letalidades sintéticas: screens de CRISPR em linhagens celulares de câncer (quais genes são essenciais em células cancerosas mas não em células normais?), combinado com análise genômica de quais supressores de tumor estão perdidos em quais cânceres.
+
+## Por Que os Cânceres São Difíceis de Curar
+
+Três razões fundamentais:
+
+1. **Heterogeneidade**: o clone dominante morto pela terapia não é o tumor inteiro. Subclones com mutações diferentes sobrevivem, proliferam e se tornam o novo clone dominante (resistência adquirida).
+
+2. **Evolução**: as células cancerosas mutam rapidamente (especialmente com estresse de replicação e deficiência de MMR). Qualquer medicamento cria uma pressão de seleção que favorece variantes resistentes pré-existentes na população.
+
+3. **Semelhança com células normais**: o câncer surge de células normais por mutações pontuais. Os alvos (proteínas de sinalização de crescimento, reguladores do ciclo celular) frequentemente têm funções essenciais em células normais — limitando quão agressivamente podem ser inibidos sem toxicidade.
+
+A imunoterapia contorna parcialmente o terceiro problema alavancando a capacidade do sistema imune de discriminar (reconhecendo neoantigenos que não existem em células normais), mas os tumores também encontram maneiras de evadir a imunidade.
+
+O objetivo da genômica do câncer é entender a biologia tumoral bem o suficiente para enganar a pressão evolutiva — identificar combinações de vulnerabilidades que o tumor não pode evadir simultaneamente, dadas as restrições de seu panorama de mutações.

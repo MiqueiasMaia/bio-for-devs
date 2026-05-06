@@ -1,0 +1,180 @@
+---
+title: "Ciclo Celular e Apoptose"
+part: 4
+slug: "cell-cycle-and-apoptosis"
+description: "O ciclo celular é o programa que governa a divisão; a apoptose é o protocolo controlado de desligamento. Ambos são essenciais para a vida multicelular — e sua falha define o câncer."
+tags: ["ciclo celular", "apoptose", "biologia do câncer", "CDKs"]
+hasCode: false
+estimatedMinutes: 15
+---
+
+A vida multicelular requer dois programas complementares: as células devem saber quando dividir (e fazê-lo corretamente), e devem saber quando morrer (e fazê-lo de forma limpa). O **ciclo celular** governa o primeiro; a **apoptose** governa o segundo. Ambos são rigidamente regulados, ambos falham no câncer e ambos são grandes alvos de intervenção terapêutica.
+
+## O Ciclo Celular: Quatro Fases
+
+O ciclo celular é a sequência de eventos pelos quais uma célula passa para duplicar seu conteúdo e dividir-se em duas células filhas. Tem quatro fases:
+
+### Fase G1 (Crescimento 1)
+
+A célula cresce em tamanho, sintetiza proteínas e organelas, e responde a sinais de crescimento. Este é o principal ponto de decisão: a célula se compromete com a divisão ou sai do ciclo?
+
+O **checkpoint G1/S** (também chamado de ponto de restrição) é o principal portão de controle. Antes de passá-lo, a célula verifica:
+- Nutrientes suficientes e sinalização de fatores de crescimento
+- Integridade do DNA (sem danos não reparados)
+- Tamanho celular adequado
+
+Uma vez passado o ponto de restrição, a divisão está comprometida mesmo que os fatores de crescimento sejam retirados.
+
+### Fase S (Síntese de DNA)
+
+Todo o genoma é replicado. Cada um dos ~3 bilhões de pares de bases em uma célula humana é copiado. O disparo de origens, a progressão da forquilha de replicação e a ligação de fragmentos de Okazaki ocorrem aqui. Duração: ~8 horas em células humanas.
+
+### Fase G2 (Crescimento 2)
+
+A célula cresce ainda mais e se prepara para a mitose. O **checkpoint G2/M** verifica se a replicação do DNA está completa e sem erros antes de prosseguir com a divisão.
+
+### Fase M (Mitose)
+
+A célula se divide fisicamente. Os cromossomos se condensam, o fuso mitótico se monta, os cromossomos são segregados para polos opostos e a célula se cliva (citocinese). Duração: ~1 hora. Compreende: prófase, prometáfase, metáfase, anáfase, telófase, citocinese.
+
+O **checkpoint de montagem do fuso (SAC)** dentro da fase M verifica que cada cromossomo está adequadamente ligado ao fuso antes que os cromossomos sejam puxados para os polos. Um único centrômero não ligado pode deter toda a célula — prevenindo erros de segregação cromossômica.
+
+## CDKs e Ciclinas: O Relógio Molecular
+
+As transições do ciclo celular são impulsionadas pelas **quinases dependentes de ciclina (CDKs)** — quinases que só estão ativas quando ligadas à sua subunidade regulatória, as **ciclinas**. Os níveis de ciclina oscilam através do ciclo celular; os níveis de CDK são relativamente constantes.
+
+| Complexo CDK-Ciclina | Fase | Substratos-chave |
+|---|---|---|
+| CDK4/6 – Ciclina D | G1 | RB (proteína do retinoblastoma) |
+| CDK2 – Ciclina E | G1 tardio → S | RB, histona H1, fatores de replicação |
+| CDK2 – Ciclina A | Fase S | Proteínas de replicação, SRC |
+| CDK1 – Ciclina A/B | G2 → M | Laminas nucleares, condensinas, proteínas do centrômero |
+
+A atividade oscilante de CDK cria um **relógio do ciclo celular** — uma vez que a alta atividade de CDK é estabelecida, ela tende a ser autorreforçante (feedback positivo), garantindo transições nítidas em vez de desvios graduais.
+
+### O Eixo RB/E2F: O Interruptor do Ponto de Restrição
+
+A **proteína do retinoblastoma (RB)** é um freio central do ciclo celular. Em células quiescentes, RB está hipofosforilada e liga **fatores de transcrição E2F**, impedindo-os de ativar genes da fase S.
+
+Quando células recebem sinais de crescimento → CDK4/6-Ciclina D é ativada → RB é fosforilada → RB libera E2F → E2F ativa genes necessários para a entrada na fase S (Ciclina E, CDK2, enzimas de síntese de DNA, etc.).
+
+Isso cria um **interruptor bistável**: uma vez que a atividade de CDK4/6 aumenta o suficiente para começar a fosforilar RB, o E2F liberado ativa Ciclina E/CDK2, que fosforila ainda mais RB, liberando mais E2F — feedback positivo que empurra a célula além do ponto de restrição de forma irreversível.
+
+RB é mutado ou funcionalmente inativado em virtualmente todos os cânceres — seja por mutação direta (retinoblastoma, câncer de pulmão, etc.), amplificação de CDK4/6 ou perda de CDKN2A (que codifica o inibidor de CDK4/6 p16/INK4a).
+
+<Callout type="info" title="Inibidores de CDK4/6 no tratamento do câncer">
+O eixo RB/CDK4/6 é agora um grande alvo de medicamentos. Três inibidores de CDK4/6 (palbociclibe, ribociclibe, abemaciclibe) são aprovados para câncer de mama receptor hormonal positivo, HER2 negativo. Eles funcionam bloqueando CDK4/6 → prevenindo a fosforilação de RB → mantendo a repressão de E2F → bloqueando a entrada na fase S. Agora são o padrão de tratamento no câncer de mama metastático ER+/HER2-, demonstrando que a compreensão da via do supressor de tumor se traduz diretamente em terapia.
+</Callout>
+
+## Checkpoints: Portões de Controle de Qualidade
+
+Checkpoints são mecanismos de vigilância que interrompem a progressão do ciclo celular quando danos ou erros são detectados:
+
+### Checkpoints de Dano ao DNA
+
+Se o DNA está danificado (quebras de dupla fita, lacunas de fita simples, estagnação da forquilha de replicação):
+- **Quinases ATM/ATR** são ativadas
+- ATM/ATR fosforilam quinases **CHK1/CHK2**
+- CHK1/CHK2 fosforilam fosfatases **CDC25** → direcionando-as para degradação
+- Sem CDC25, os complexos CDK-Ciclina permanecem fosforilados de forma inibitória → parada do ciclo celular
+
+A parada fornece tempo para o reparo do DNA. Se o reparo for bem-sucedido, o checkpoint é aliviado e o ciclo continua. Se o dano for muito grave, a célula entra em apoptose.
+
+### p53: O Guardião do Genoma
+
+**TP53** (codificando p53) é o gene mais frequentemente mutado no câncer humano (~50% de todos os tumores). p53 é um fator de transcrição que responde a diversos estresses celulares:
+- Ativado por ATM/ATR em resposta a danos ao DNA
+- Ativado pela ativação de oncogenes (por meio de ARF)
+- Ativado por hipóxia, estresse ribossômico, estresse oxidativo
+
+p53 ativado impulsiona a expressão de:
+- **CDKN1A** (p21) → inibidor de CDK → parada em G1/S e G2/M
+- **GADD45** → parada em G2/M
+- **BAX, PUMA, NOXA** → proteínas pró-apoptóticas
+- **MDM2** → feedback negativo (MDM2 ubiquitina p53 para degradação)
+
+Quando o dano ao DNA é leve, p53 impulsiona a parada e o reparo. Quando o dano é grave ou persistente, p53 impulsiona a apoptose — eliminando a célula para evitar a propagação do dano.
+
+## Apoptose: Morte Celular Programada
+
+**Apoptose** é um programa de morte celular geneticamente codificado que elimina células sem desencadear inflamação. É essencial para:
+- Desenvolvimento: esculpir dedos matando células interdigitais; eliminar neurônios em excesso
+- Regulação imune: deletar células T autorreativas no timo
+- Controle de qualidade: eliminar células com danos ao DNA ou infectadas por vírus
+
+A apoptose produz morfologia característica: encolhimento celular, condensação da cromatina, fragmentação nuclear, formação de vesículas na membrana e formação de corpos apoptóticos que são fagocitados pelas células vizinhas. Ao contrário da necrose (ruptura celular não controlada), a apoptose é limpa — sem derramamento inflamatório.
+
+### A Via Intrínseca (Mitocondrial)
+
+Ativada por estresse interno: dano ao DNA, retirada de fatores de crescimento, hipóxia, estresse do RE.
+
+```
+Sinal de estresse
+    ↓
+Proteínas BCL-2 pró-apoptóticas ativadas (BAX, BAK, BIM, PUMA, NOXA)
+    ↓  superam BCL-2/BCL-XL anti-apoptóticos
+Permeabilização da membrana externa mitocondrial (MOMP)
+    ↓
+Liberação de citocromo c
+    ↓
+APAF-1 + citocromo c + dATP → Apoptossomo
+    ↓
+Ativação de Caspase-9
+    ↓
+Caspases executoras (Caspase-3, Caspase-7)
+    ↓
+Demolição celular: fragmentação de DNA, clivagem de proteínas, mudanças na membrana
+```
+
+### A Via Extrínseca (Receptor de Morte)
+
+Ativada por sinais de morte externos de células imunes:
+
+```
+Ligante de morte (FasL, TRAIL, TNF) se liga ao receptor de morte (Fas, DR4/5, TNFR1)
+    ↓
+DISC (Complexo de Sinalização de Indução de Morte) se monta
+    ↓
+Ativação de Caspase-8
+    ↓
+Ativação direta de caspase-3 (células Tipo I)
+    OU
+Clivagem de BID → tBID → engaja via intrínseca (células Tipo II)
+```
+
+### Família BCL-2: O Sistema de Controle da Apoptose
+
+A família de proteínas BCL-2 governa a via intrínseca. Os membros se dividem em três grupos:
+
+**Anti-apoptóticos**: BCL-2, BCL-XL, BCL-W, MCL-1, A1 — promovem sobrevivência ligando e inibindo membros pró-apoptóticos
+
+**Pró-apoptóticos com múltiplos domínios**: BAX, BAK — formam poros na membrana mitocondrial quando ativados
+
+**Proteínas BH3-only**: BIM, PUMA, NOXA, BAD, BID — sensores de sinais de estresse; ativam BAX/BAK ou neutralizam proteínas anti-apoptóticas
+
+O equilíbrio entre membros pró- e anti-apoptóticos da família BCL-2 determina se uma célula sobrevive ou sofre apoptose. As células cancerosas frequentemente inclinam esse equilíbrio superexpressando membros anti-apoptóticos (superexpressão de BCL-2 no linfoma folicular via translocação t(14;18)).
+
+**Venetoclax** é um medicamento mimético BH3 que inibe BCL-2 — ele desloca BIM e outras proteínas BH3-only de BCL-2, ativando a apoptose. Aprovado para LLC, LMA e mieloma múltiplo, o venetoclax representa a validação clínica da família BCL-2 como alvo de medicamentos.
+
+## Câncer como Falha do Ciclo Celular e Apoptose
+
+O câncer é, em sua essência, uma doença de progressão descontrolada do ciclo celular e evasão da apoptose. Os **Hallmarks do Câncer** (Hanahan e Weinberg) incluem:
+
+- **Sinalização proliferativa sustentada** — mutações oncogênicas de KRAS, EGFR; autossuficiência de fatores de crescimento
+- **Evasão de supressores de crescimento** — inativação da via de RB; perda da inibição por contato
+- **Resistência à morte celular** — superexpressão de BCL-2; mutação de p53; sinais de sobrevivência anti-apoptóticos
+- **Ativação da imortalidade replicativa** — reativação da telomerase; bypass da senescência
+
+Praticamente todo regulador do ciclo celular que discutimos neste capítulo está mutado, amplificado ou funcionalmente alterado em algum tipo de câncer. A lista de medicamentos direcionados a essas vias cresceu dramaticamente na era da terapia alvo.
+
+## Ciclo Celular em Bioinformática
+
+A análise do ciclo celular aparece frequentemente na biologia computacional:
+
+**Inferência de fase do ciclo celular**: dados de RNA-seq de célula única contêm um sinal do ciclo celular — células em ciclagem expressam genes específicos na fase S (MCM2, RRM2, PCNA) e G2/M (CCNB1, CDC20, BUB1). Ferramentas como Seurat e scran incluem pontuação do ciclo celular para identificar células em ciclagem e regredir efeitos do ciclo celular quando é um fator de confusão na análise.
+
+**Assinaturas de proliferação**: pontuações de expressão gênica de RNA-seq em massa baseadas em genes do ciclo celular (como a via Ki67) predizem taxas de crescimento tumoral e prognóstico.
+
+**Análise de checkpoint**: ChIP-seq para sítios de ligação de p53 revela a resposta transcricional a danos ao DNA em todo o genoma. ATAC-seq mostra como a acessibilidade da cromatina muda à medida que as células entram/saem do ciclo celular.
+
+Entender o ciclo celular no nível mecanístico permite interpretar corretamente esses sinais computacionais — reconhecendo quando mudanças na expressão gênica refletem respostas biológicas genuínas versus efeitos do ciclo celular que precisam ser controlados.

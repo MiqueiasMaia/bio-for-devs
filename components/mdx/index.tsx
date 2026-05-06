@@ -1,0 +1,134 @@
+import CodeBlock, { InlineCode } from "./CodeBlock";
+import Analogy from "./Analogy";
+import InPractice from "./InPractice";
+import Callout from "./Callout";
+import React from "react";
+
+export const mdxComponents = {
+  // Named MDX components
+  Analogy,
+  InPractice,
+  Callout,
+  CodeBlock,
+  // Override HTML elements
+  pre: ({ children, ...props }: React.HTMLAttributes<HTMLPreElement>) => {
+    const child = React.Children.only(children) as React.ReactElement<{
+      className?: string;
+      children?: React.ReactNode;
+    }>;
+    const className = child?.props?.className ?? "";
+    return (
+      <CodeBlock className={className} {...props}>
+        {child?.props?.children}
+      </CodeBlock>
+    );
+  },
+  code: InlineCode,
+  // Styled prose elements
+  h2: ({ children, id, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
+    <h2
+      id={id}
+      className="font-mono text-xl font-bold mt-12 mb-4 pb-3 border-b"
+      style={{
+        color: "var(--color-text-primary)",
+        borderColor: "var(--color-border)",
+        scrollMarginTop: "5rem",
+      }}
+      {...props}
+    >
+      {children}
+    </h2>
+  ),
+  h3: ({ children, id, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
+    <h3
+      id={id}
+      className="font-mono text-base font-bold mt-8 mb-3"
+      style={{ color: "var(--color-accent-green)", scrollMarginTop: "5rem" }}
+      {...props}
+    >
+      {children}
+    </h3>
+  ),
+  h4: ({ children, id, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
+    <h4
+      id={id}
+      className="font-mono text-sm font-bold mt-6 mb-2 uppercase tracking-wider"
+      style={{ color: "var(--color-text-muted)", scrollMarginTop: "5rem" }}
+      {...props}
+    >
+      {children}
+    </h4>
+  ),
+  p: ({ children, ...props }: React.HTMLAttributes<HTMLParagraphElement>) => (
+    <p
+      className="mb-5 leading-[1.8] text-base"
+      style={{ color: "var(--color-text-secondary)" }}
+      {...props}
+    >
+      {children}
+    </p>
+  ),
+  ul: ({ children, ...props }: React.HTMLAttributes<HTMLUListElement>) => (
+    <ul
+      className="mb-5 pl-5 space-y-1.5 list-disc marker:text-accent-green"
+      style={{ color: "var(--color-text-secondary)" }}
+      {...props}
+    >
+      {children}
+    </ul>
+  ),
+  ol: ({ children, ...props }: React.HTMLAttributes<HTMLOListElement>) => (
+    <ol
+      className="mb-5 pl-5 space-y-1.5 list-decimal"
+      style={{ color: "var(--color-text-secondary)" }}
+      {...props}
+    >
+      {children}
+    </ol>
+  ),
+  li: ({ children, ...props }: React.HTMLAttributes<HTMLLIElement>) => (
+    <li className="leading-[1.7]" {...props}>
+      {children}
+    </li>
+  ),
+  blockquote: ({ children, ...props }: React.HTMLAttributes<HTMLQuoteElement>) => (
+    <blockquote
+      className="my-6 border-l-2 pl-5 italic"
+      style={{
+        borderColor: "var(--color-accent-green)",
+        color: "var(--color-text-muted)",
+      }}
+      {...props}
+    >
+      {children}
+    </blockquote>
+  ),
+  strong: ({ children, ...props }: React.HTMLAttributes<HTMLElement>) => (
+    <strong
+      className="font-semibold"
+      style={{ color: "var(--color-text-primary)" }}
+      {...props}
+    >
+      {children}
+    </strong>
+  ),
+  a: ({ children, href, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
+    <a
+      href={href}
+      className="underline underline-offset-2 transition-opacity hover:opacity-80"
+      style={{
+        color: "var(--color-accent-green)",
+        textDecorationColor: "rgba(0,255,157,0.4)",
+      }}
+      {...props}
+    >
+      {children}
+    </a>
+  ),
+  hr: () => (
+    <hr
+      className="my-10 border-0 border-t"
+      style={{ borderColor: "var(--color-border)" }}
+    />
+  ),
+};

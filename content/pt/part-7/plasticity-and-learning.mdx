@@ -1,0 +1,120 @@
+---
+title: "Plasticidade e Aprendizado"
+part: 7
+slug: "plasticity-and-learning"
+description: "A plasticidade sináptica é a base molecular do aprendizado e da memória — do LTP Hebbiano a mecanismos homeostáticos que mantêm as redes estáveis."
+tags: ["plasticidade", "LTP", "aprendizado", "memória", "sináptico"]
+hasCode: false
+estimatedMinutes: 14
+---
+
+Como a experiência muda o cérebro? Como você se lembra de um número de telefone por 30 segundos, mas se lembra do seu primeiro dia de escola por 50 anos? Por que algumas memórias se formam instantaneamente enquanto outras requerem repetição? As respostas estão na **plasticidade sináptica** — a capacidade das conexões sinápticas de mudar sua força com base nos padrões de atividade.
+
+A plasticidade é a ponte mecanística entre a atividade neural e o comportamento aprendido. É também a base molecular para o poder computacional dos circuitos neurais: uma rede de peso fixo só pode implementar funções codificadas em sua fiação inicial; uma rede plástica pode aprender.
+
+## O Postulado de Hebb
+
+Em 1949, Donald Hebb propôs um mecanismo para o aprendizado:
+
+> "Quando um axônio da célula A está perto o suficiente para excitar a célula B e repetida ou persistentemente participa em seu disparo, algum processo de crescimento ou mudança metabólica ocorre em uma ou ambas as células, de modo que a eficiência de A, como uma das células que dispara B, é aumentada."
+
+Em linguagem comum: **"neurônios que disparam juntos, se conectam juntos."**
+
+Esse princípio simples — fortalecer conexões entre neurônios co-ativos — tem sido extraordinariamente produtivo. Ele captura o aprendizado baseado em correlação que fundamenta a memória associativa, o condicionamento clássico e muitos outros paradigmas de aprendizado. E tem uma implementação molecular direta: a **potenciação de longo prazo (LTP)**.
+
+## Potenciação de Longo Prazo (LTP)
+
+A LTP é o aumento sustentado na força sináptica após estimulação de alta frequência — o correlato celular mais bem estudado da memória.
+
+### Indução
+
+O mecanismo canônico de LTP nas sinapses CA3→CA1 do hipocampo:
+
+1. Uma rajada de alta frequência de atividade pré-sináptica libera glutamato
+2. O glutamato se liga aos **receptores AMPA** (abre imediatamente, fornece corrente) e aos **receptores NMDA** (bloqueados em repouso pelo Mg²⁺ no canal)
+3. A despolarização sustentada mediada por AMPA remove o bloqueio de Mg²⁺ dos receptores NMDA
+4. Receptores NMDA abrem → **influxo de Ca²⁺** para a espinha pós-sináptica
+
+O receptor NMDA é o **detector de coincidência**: requer tanto a liberação de glutamato pré-sináptico QUANTO despolarização pós-sináptica suficiente para abrir. Isso implementa a regra de Hebb em nível molecular — a sinapse é fortalecida apenas quando a atividade pré- e pós-sináptica coincide.
+
+### Expressão
+
+O influxo de Ca²⁺ ativa cascatas de sinalização:
+- **CaMKII** (proteína quinase II dependente de calmodulina): fosforila receptores AMPA → condutância aumentada
+- **PKA, PKC**: quinases adicionais que fosforilam proteínas sinápticas
+- Tráfico de receptores AMPA: mais receptores AMPA são inseridos na sinapse a partir de reservas internas → corrente sináptica aumentada
+
+LTP precoce (E-LTP): dura 1–3 horas; depende da fosforilação de proteínas; não requer nova síntese de proteínas.
+
+LTP tardia (L-LTP): dura dias a semanas; requer transcrição gênica e nova síntese de proteínas (via ativação de CREB); mudanças estruturais na sinapse (aumento da espinha, formação de nova espinha).
+
+### LTD: O Lado Oposto
+
+A **depressão de longo prazo (LTD)** enfraquece as sinapses. Nas mesmas sinapses CA1, a estimulação de baixa frequência (1 Hz por 15 min) induz LTD. A diferença molecular: menor influxo de Ca²⁺ (moderado, sustentado vs. alto, transitório) ativa fosfatases (PP1, calcineurina) em vez de quinases → internalização de receptores AMPA → sinapse enfraquecida.
+
+O equilíbrio entre LTP e LTD permite modificação bidirecional: as sinapses podem ser potencializadas ou deprimidas com base nos padrões de atividade.
+
+## Plasticidade Dependente do Tempo dos Spikes (STDP)
+
+Uma forma mais precisa de plasticidade Hebbiana: o tempo relativo dos spikes pré- e pós-sinápticos determina se uma sinapse é potencializada ou deprimida.
+
+- **Se o spike pré-sináptico precede o spike pós-sináptico** (em 0–50 ms): LTP — "A causou o disparo de B"
+- **Se o spike pós-sináptico precede o spike pré-sináptico** (0–50 ms): LTD — "B disparou antes de A; A não causa B"
+
+Essa janela de tempo assimétrica implementa uma regra de aprendizado causal: as sinapses são fortalecidas quando o neurônio pré-sináptico prediz o disparo pós-sináptico, e enfraquecidas quando não prediz.
+
+Acredita-se que a STDP fundamenta o aprendizado de sequências, a codificação preditiva e a precisão temporal das representações neurais. Requer coordenação na escala de milissegundos — sugerindo que o tempo do spike (não apenas a taxa de disparo) carrega informação em alguns circuitos.
+
+## Consolidação da Memória: Da Sinapse ao Sistema
+
+Uma única memória não é armazenada em uma única sinapse. As memórias envolvem padrões distribuídos de pesos sinápticos em circuitos. Como esses padrões de atividade transitórios se tornam memórias duráveis?
+
+### Consolidação Molecular
+
+Imediatamente após o aprendizado: LTP precoce (fosforilação de proteínas, tráfico de receptores)
+
+Horas depois: transcrição gênica e nova síntese de proteínas são necessárias para armazenamento de longo prazo. A memória pode ser interrompida bloqueando a síntese de proteínas imediatamente após o aprendizado — a "janela de consolidação". Principais atores moleculares: CREB (fator de transcrição), BDNF (fator neurotrófico derivado do cérebro), Arc/Arg3.1 (gene de expressão imediata, necessário para LTD e remodelação da espinha).
+
+### Consolidação de Sistemas
+
+O hipocampo é necessário para codificar novas memórias episódicas, mas não para recuperar as antigas. Ao longo de semanas a anos, as memórias são transferidas para o córtex (consolidação de sistemas). O sono desempenha um papel crítico: durante o sono de ondas lentas, os ripples de onda aguda do hipocampo reproduzem memórias recentemente formadas, impulsionando a consolidação cortical.
+
+**Teoria de consolidação padrão**: memória → hipocampo → (ao longo de semanas/meses) → neocórtex. O hipocampo gradualmente se torna dispensável à medida que a representação neocortical se torna suficiente.
+
+**Teoria de múltiplos traços**: memórias contextualmente ricas sempre requerem o hipocampo; apenas abstrações semânticas se tornam totalmente corticais.
+
+## Plasticidade Homeostática: Mantendo Redes Estáveis
+
+A plasticidade Hebbiana é instável por si só. Se as sinapses ativas ficam mais fortes, elas impulsionam mais atividade, o que fortalece ainda mais as sinapses — um loop de feedback positivo levando à atividade descontrolada ou saturação. Como o cérebro mantém função estável apesar da plasticidade contínua?
+
+Mecanismos de **plasticidade homeostática** contra-regulam a atividade para manter uma taxa de disparo alvo:
+
+**Escalonamento sináptico**: inatividade prolongada → todas as sinapses em um neurônio escalam proporcionalmente (mais receptores AMPA). Hiperatividade prolongada → todas as sinapses escalam para baixo. Isso é multiplicativo — preserva os pesos relativos enquanto reescala o total.
+
+**Mudanças de excitabilidade intrínseca**: subatividade crônica → canais de K⁺ reduzidos (aumenta a excitabilidade). Superatividade crônica → canais de K⁺ aumentados (reduz a excitabilidade).
+
+Esses mecanismos homeostáticos operam em escalas de tempo de horas a dias, fornecendo um freio estabilizador lento nas mudanças Hebbianas rápidas. A interação entre plasticidade Hebbiana (desestabilizadora, forma memórias) e homeostática (estabilizadora, mantém função) é um tema importante na neurociência teórica — o "problema de instabilidade Hebbiana".
+
+## Plasticidade Estrutural
+
+Além das mudanças de peso sináptico, o cérebro também muda sua estrutura física:
+
+**Dinâmica da espinha dendrítica**: espinhas aparecem, aumentam, encolhem e desaparecem em resposta à atividade. A LTP está associada ao aumento da espinha; a LTD, ao encolhimento da espinha. Novas espinhas se formam durante o aprendizado. O imageamento in vivo de dois fótons revelou que ~5–10% das espinhas dendríticas são substituídas por mês no córtex adulto.
+
+**Brotamento axonal**: após lesão ou em resposta à atividade sustentada, os axônios podem crescer novos ramos e formar novas sinapses.
+
+**Neurogênese adulta**: no hipocampo (giro dentado) e no bulbo olfatório, novos neurônios nascem na idade adulta em roedores e outros mamíferos. Esses neurônios recém-nascidos inicialmente têm alta excitabilidade e podem ser particularmente importantes para codificar novas memórias. As evidências para a neurogênese adulta significativa no hipocampo humano são debatidas.
+
+## Relevância para a IA
+
+Os mecanismos de plasticidade inspiraram diretamente ou podem melhorar a IA:
+
+**Regras de aprendizado Hebbiano** são usadas em aprendizado não supervisionado e auto-supervisionado — atualizações baseadas em correlação sem dados rotulados.
+
+**STDP** foi implementada em simulações de redes neurais de spikes e chips neuromórficos (Intel Loihi, IBM TrueNorth). Ela fornece aprendizado online e local — atualizações baseadas apenas em sinais pré- e pós-sinápticos em cada sinapse, sem exigir propagação de erro global.
+
+**Esquecimento catastrófico**: redes neurais artificiais treinadas em uma nova tarefa tipicamente esquecem as antigas — elas sobrescrevem os pesos que codificam o aprendizado anterior. O cérebro evita isso por múltiplos mecanismos: sistemas de aprendizado complementares hipocampo-córtex, interneurônios inibitórios que protegem padrões de peso específicos e o processo lento de consolidação cortical. O **aprendizado contínuo** em IA (evitar o esquecimento catastrófico) é uma área de pesquisa ativa, cada vez mais se baseando em princípios neurocientíficos.
+
+**Replay de memória**: algoritmos de aprendizado por reforço que reproduzem experiências passadas para estabilizar o aprendizado (experience replay no DQN) foram inspirados no replay de onda aguda do hipocampo que consolida memórias durante o sono.
+
+A lacuna entre o aprendizado biológico e artificial está diminuindo, em parte porque os pesquisadores de IA estão prestando mais atenção aos princípios que tornaram as redes neurais biológicas tão eficientes no aprendizado estável, contínuo e de baixa energia.
