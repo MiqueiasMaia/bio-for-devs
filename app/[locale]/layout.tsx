@@ -6,18 +6,37 @@ import { routing } from "@/i18n/routing";
 import { ThemeProvider } from "@/lib/theme";
 import LangSetter from "@/components/layout/LangSetter";
 
-export const metadata: Metadata = {
-  title: {
-    default: "Bio for Devs",
-    template: "%s | Bio for Devs",
-  },
-  description:
-    "Biology for people who think in code. A complete guide to molecular and cell biology for software developers entering bioinformatics and computational biology.",
-  openGraph: {
-    type: "website",
-    siteName: "Bio for Devs",
-  },
+const BASE_URL = "https://www.biofor.dev";
+
+const DESCRIPTIONS: Record<string, string> = {
+  en: "A complete guide to molecular and cell biology for software developers — with computational analogies and real code examples throughout.",
+  pt: "Um guia completo de biologia molecular e celular para desenvolvedores de software — com analogias computacionais e exemplos de código reais em todo o texto.",
 };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const description = DESCRIPTIONS[locale] ?? DESCRIPTIONS.en;
+
+  return {
+    description,
+    alternates: {
+      canonical: `${BASE_URL}/${locale}`,
+      languages: {
+        en: `${BASE_URL}/en`,
+        pt: `${BASE_URL}/pt`,
+        "x-default": `${BASE_URL}/en`,
+      },
+    },
+    openGraph: {
+      description,
+      locale: locale === "pt" ? "pt_BR" : "en_US",
+    },
+  };
+}
 
 export default async function LocaleLayout({
   children,

@@ -75,6 +75,22 @@
     "nextChapter": "Next",
     "tableOfContents": "On this page"
   },
+  "about": {
+    "heading": "About",
+    "name": "Miqueias Maia",
+    "role": "PhD Candidate · Professor · Full Stack Developer",
+    "bioHeading": "// background",
+    "bio": "I hold a degree in Information Systems and a Master's in Health Biotechnology, with research focused on the development and validation of medical devices and prototypes. I'm currently pursuing a PhD in Biosciences and Biotechnology at Fiocruz Ceará, in co-tutelle with Instituto Carlos Chagas (Fiocruz Paraná), where I study machine learning and virtual reality applied to neurorehabilitation of post-stroke patients. I also teach undergraduate courses in Systems Analysis and Development at Universidade de Fortaleza.",
+    "whyHeading": "// why this site?",
+    "why": "Bio for Devs was built to help me cross the knowledge gap between software engineering and bioinformatics. The content is structured around Alberts' Molecular Biology of the Cell, reframed through computational analogies — the same approach that helped me navigate cell and molecular biology during my PhD coursework. If you're a developer stepping into biology, this is the resource I wish I'd found.",
+    "stackHeading": "// built with",
+    "stack": "Next.js 16, MDX, Python, pydeseq2, MNE-Python, Biopython.",
+    "contactHeading": "// contact",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "collabHeading": "// collaborations",
+    "collab": "I'm open to academic collaborations involving the topics covered on this site — bioinformatics, computational biology, neuroscience, biostatistics, and ML applied to biology. Feel free to reach out."
+  },
   "notFound": {
     "title": "Page not found",
     "description": "The page you're looking for doesn't exist.",
