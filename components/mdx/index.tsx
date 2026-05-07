@@ -2,6 +2,7 @@ import CodeBlock, { InlineCode } from "./CodeBlock";
 import Analogy from "./Analogy";
 import InPractice from "./InPractice";
 import Callout from "./Callout";
+import Lab from "./Lab";
 import React from "react";
 import { renderGlossaryText } from "@/components/glossary/renderGlossaryText";
 
@@ -12,6 +13,7 @@ export function getMdxComponents(locale: string) {
   InPractice,
   Callout,
   CodeBlock,
+  Lab,
   // Override HTML elements
   pre: ({ children, ...props }: React.HTMLAttributes<HTMLPreElement>) => {
     const child = React.Children.only(children) as React.ReactElement<{

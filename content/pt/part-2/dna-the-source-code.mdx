@@ -115,3 +115,33 @@ No próximo capítulo, vamos dar zoom do genoma completo para os **genes** indiv
 - Número de genes codificantes de proteínas: ~20.000
 - Armazenamento se codificado ingenuamente a 2 bits/base: ~750 MB
 </Callout>
+
+<Lab title="Calculadora de Conteudo GC" code={`# Conteudo GC e uma propriedade fundamental de uma sequencia de DNA.
+# GC alto = mais estabilidade termica (3 ligacoes de hidrogenio vs 2 para A-T).
+
+dna = "ATCGATCGATCGAATTCCGG"
+
+gc = (dna.count("G") + dna.count("C")) / len(dna)
+at = (dna.count("A") + dna.count("T")) / len(dna)
+
+print("Sequencia  :", dna)
+print("Comprimento:", len(dna), "pb")
+print("Conteudo GC:", round(gc * 100, 1), "%")
+print("Conteudo AT:", round(at * 100, 1), "%")
+
+# Tente mudar a sequencia acima e execute novamente.`} />
+
+<Lab title="Complemento Reverso" code={`# Toda fita de DNA tem um complemento antiparalelo.
+# Complemento reverso = ler a fita complementar no sentido 5' para 3'.
+
+def complemento_reverso(seq):
+    comp = {"A": "T", "T": "A", "G": "C", "C": "G"}
+    return "".join(comp[b] for b in reversed(seq))
+
+dna = "ATCGATCG"
+rev_comp = complemento_reverso(dna)
+
+print("Original:           5'-" + dna + "-3'")
+print("Complemento reverso: 5'-" + rev_comp + "-3'")
+print()
+print("Essas duas fitas formam a dupla helice.")`} />

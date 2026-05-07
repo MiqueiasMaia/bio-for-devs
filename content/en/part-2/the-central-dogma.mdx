@@ -121,3 +121,57 @@ The central dogma is most useful as a framework for asking questions:
 - If you're designing a diagnostic test, which layer are you measuring? cfDNA (genomic), circulating RNA (transcriptional), protein biomarkers (proteomics)?
 
 The power of the central dogma is not that it's a complete description — it isn't. The power is that it gives you a map of where to look when something goes wrong, and where to intervene when you want to change what a cell does.
+
+<Lab title="Transcription: DNA to RNA" code={`# Transcription reads the template strand (3' to 5') and produces mRNA (5' to 3').
+# Every T in the template becomes U in the mRNA.
+
+def transcribe(template_strand):
+    mapping = {"A": "U", "T": "A", "G": "C", "C": "G"}
+    return "".join(mapping[b] for b in template_strand)
+
+template = "TACGTAGCTAGCTA"
+mrna = transcribe(template)
+
+print("Template DNA (3' to 5'):", template)
+print("mRNA         (5' to 3'):", mrna)
+print()
+print("The cell never translates DNA directly -- it always goes through mRNA.")`} />
+
+<Lab title="Translation: mRNA to Protein" code={`# Translation reads mRNA in triplets (codons), each encoding one amino acid.
+
+CODON_TABLE = {
+    "AUG": "Met", "UUU": "Phe", "UUC": "Phe", "UUA": "Leu", "UUG": "Leu",
+    "UCU": "Ser", "UCC": "Ser", "UCA": "Ser", "UCG": "Ser",
+    "UAU": "Tyr", "UAC": "Tyr", "UAA": "Stop", "UAG": "Stop", "UGA": "Stop",
+    "UGU": "Cys", "UGC": "Cys", "UGG": "Trp",
+    "CUU": "Leu", "CUC": "Leu", "CUA": "Leu", "CUG": "Leu",
+    "CCU": "Pro", "CCC": "Pro", "CCA": "Pro", "CCG": "Pro",
+    "CAU": "His", "CAC": "His", "CAA": "Gln", "CAG": "Gln",
+    "CGU": "Arg", "CGC": "Arg", "CGA": "Arg", "CGG": "Arg",
+    "AUU": "Ile", "AUC": "Ile", "AUA": "Ile",
+    "ACU": "Thr", "ACC": "Thr", "ACA": "Thr", "ACG": "Thr",
+    "AAU": "Asn", "AAC": "Asn", "AAA": "Lys", "AAG": "Lys",
+    "AGU": "Ser", "AGC": "Ser", "AGA": "Arg", "AGG": "Arg",
+    "GUU": "Val", "GUC": "Val", "GUA": "Val", "GUG": "Val",
+    "GCU": "Ala", "GCC": "Ala", "GCA": "Ala", "GCG": "Ala",
+    "GAU": "Asp", "GAC": "Asp", "GAA": "Glu", "GAG": "Glu",
+    "GGU": "Gly", "GGC": "Gly", "GGA": "Gly", "GGG": "Gly",
+}
+
+def translate(mrna):
+    protein = []
+    for i in range(0, len(mrna) - 2, 3):
+        codon = mrna[i:i+3]
+        aa = CODON_TABLE.get(codon, "?")
+        if aa == "Stop":
+            break
+        protein.append(aa)
+    return protein
+
+mrna = "AUGCCUGAGCUGGAGUAA"
+protein = translate(mrna)
+
+print("mRNA   :", mrna)
+print("Codons :", " | ".join(mrna[i:i+3] for i in range(0, len(mrna), 3)))
+print("Protein:", " - ".join(protein))
+print("Length :", len(protein), "amino acids")`} />

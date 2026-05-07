@@ -133,6 +133,7 @@ export default async function ChapterPage({ params }: Props) {
                 source={content}
                 components={mdxComponents}
                 options={{
+                  blockJS: false,
                   mdxOptions: {
                     remarkPlugins: [remarkGfm],
                     rehypePlugins: [rehypeSlug],

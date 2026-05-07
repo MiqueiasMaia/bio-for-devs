@@ -115,3 +115,33 @@ In the next chapter, we will zoom in from the full genome to individual **genes*
 - Number of protein-coding genes: ~20,000
 - Storage if encoded naively at 2 bits/base: ~750 MB
 </Callout>
+
+<Lab title="GC Content Calculator" code={`# GC content is a fundamental property of a DNA sequence.
+# High GC content = more thermally stable (3 hydrogen bonds vs 2 for A-T).
+
+dna = "ATCGATCGATCGAATTCCGG"
+
+gc = (dna.count("G") + dna.count("C")) / len(dna)
+at = (dna.count("A") + dna.count("T")) / len(dna)
+
+print("Sequence :", dna)
+print("Length   :", len(dna), "bp")
+print("GC content:", round(gc * 100, 1), "%")
+print("AT content:", round(at * 100, 1), "%")
+
+# Try changing the sequence above and re-running.`} />
+
+<Lab title="Reverse Complement" code={`# Every DNA strand has an antiparallel complement.
+# Reverse complement = read the complementary strand 5'->3'.
+
+def reverse_complement(seq):
+    comp = {"A": "T", "T": "A", "G": "C", "C": "G"}
+    return "".join(comp[b] for b in reversed(seq))
+
+dna = "ATCGATCG"
+rev_comp = reverse_complement(dna)
+
+print("Original:           5'-" + dna + "-3'")
+print("Reverse complement: 5'-" + rev_comp + "-3'")
+print()
+print("These two strands form the double helix.")`} />

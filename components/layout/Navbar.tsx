@@ -48,6 +48,13 @@ export default function Navbar() {
             {t("chapters")}
           </Link>
           <Link
+            href="/labs"
+            className="font-mono text-xs uppercase tracking-widest transition-colors hover:opacity-100"
+            style={{ color: "var(--color-text-muted)" }}
+          >
+            {t("labs")}
+          </Link>
+          <Link
             href="/about"
             className="font-mono text-xs uppercase tracking-widest transition-colors"
             style={{ color: "var(--color-text-muted)" }}
@@ -146,6 +153,7 @@ export default function Navbar() {
           <div className="flex flex-col gap-0 px-4 py-2">
             {[
               { href: "/chapters" as const, label: t("chapters") },
+              { href: "/labs" as const, label: t("labs") },
               { href: "/about" as const, label: t("about") },
             ].map((item) => (
               <Link

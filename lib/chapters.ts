@@ -5,6 +5,7 @@ export interface Chapter {
   titlePt: string;
   estimatedMinutes: number;
   hasCode: boolean;
+  hasLab?: boolean;
 }
 
 export interface Part {
@@ -33,12 +34,12 @@ export const CURRICULUM: Part[] = [
   {
     number: 2,
     chapters: [
-      { slug: "dna-the-source-code", number: "2.1", titleEn: "DNA: The Source Code", titlePt: "DNA: o código-fonte", estimatedMinutes: 18, hasCode: false },
+      { slug: "dna-the-source-code", number: "2.1", titleEn: "DNA: The Source Code", titlePt: "DNA: o código-fonte", estimatedMinutes: 18, hasCode: false, hasLab: true },
       { slug: "genes-functions-in-the-source-code", number: "2.2", titleEn: "Genes: Functions in the Source Code", titlePt: "Genes: funções no código-fonte", estimatedMinutes: 14, hasCode: false },
       { slug: "replication-the-git-clone-of-life", number: "2.3", titleEn: "Replication: The git clone of Life", titlePt: "Replicação: o git clone da vida", estimatedMinutes: 12, hasCode: false },
       { slug: "rna-the-bytecode", number: "2.4", titleEn: "RNA: The Bytecode", titlePt: "RNA: o bytecode", estimatedMinutes: 10, hasCode: false },
       { slug: "proteins-the-runtime-executable", number: "2.5", titleEn: "Proteins: The Runtime Executable", titlePt: "Proteínas: o executável em runtime", estimatedMinutes: 16, hasCode: false },
-      { slug: "the-central-dogma", number: "2.6", titleEn: "The Central Dogma", titlePt: "O Dogma Central", estimatedMinutes: 8, hasCode: false },
+      { slug: "the-central-dogma", number: "2.6", titleEn: "The Central Dogma", titlePt: "O Dogma Central", estimatedMinutes: 8, hasCode: false, hasLab: true },
       { slug: "biopython-basics", number: "2.7", titleEn: "In Practice: Biopython Basics", titlePt: "Na Prática: Biopython básico", estimatedMinutes: 25, hasCode: true },
     ],
   },

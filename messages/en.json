@@ -1,10 +1,22 @@
 {
   "nav": {
     "chapters": "Chapters",
+    "labs": "Labs",
     "about": "About",
     "startReading": "Start Reading",
     "toggleTheme": "Toggle theme",
     "switchLanguage": "PT"
+  },
+  "labs": {
+    "eyebrow": "Interactive",
+    "heading": "Code Labs",
+    "description": "Run and modify Python code directly in your browser. No installation required — powered by Pyodide.",
+    "labsCount": "labs",
+    "runtime": "Python · Pyodide",
+    "noInstall": "No install",
+    "part": "Part",
+    "labAvailable": "Interactive lab",
+    "open": "Open"
   },
   "hero": {
     "title": "Bio for Devs",
