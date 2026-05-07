@@ -97,6 +97,18 @@ mTORC1
 
 **mTOR** (mechanistic Target Of Rapamycin) integrates nutrient, energy, and growth factor signals to control protein synthesis and cell growth. mTOR inhibitors (rapamycin analogues — rapalogs) are approved for several cancers (renal cell carcinoma, breast cancer, neuroendocrine tumors).
 
+<Depth title="RAS GTPase cycle: the molecular timer and why it's hard to drug">
+RAS proteins operate as **binary molecular switches** controlled by the GTPase cycle, and the details of this cycle explain both why RAS is so important and why it was considered undruggable for decades.
+
+The cycle: RAS-GDP (inactive) ↔ RAS-GTP (active). The exchange is catalyzed by **GEFs** (Guanine nucleotide Exchange Factors, such as SOS1) which displace GDP and allow GTP to load (GTP is ~10× more abundant than GDP in cells). GTP hydrolysis is catalyzed by the intrinsic GTPase activity of RAS (slow, ~0.02 min⁻¹) accelerated by **GAPs** (GTPase Activating Proteins, such as NF1/neurofibromin) by ~1,000-fold.
+
+Oncogenic mutations at G12 or G13 (glycine 12 or 13) or Q61 (glutamine 61) impair GAP-stimulated GTP hydrolysis. The mechanism: G12 and G13 are adjacent to the catalytic glutamine Q61, and mutations at these positions sterically block the arginine finger of GAP from entering the active site. Without GAP stimulation, RAS stays GTP-bound for minutes rather than milliseconds — constitutive activation.
+
+Why was RAS hard to drug? The GTP-binding pocket has **picomolar affinity** for GTP and is present at millimolar intracellular GTP concentrations. Competing with GTP for this pocket requires molecules with extraordinary affinity, which are not druggable with typical small molecules. There are also few alternative binding pockets on the smooth RAS surface.
+
+The breakthrough: KRAS G12C has a cysteine (unusual — cysteines are chemically reactive) that can be targeted by **covalent irreversible inhibitors**. Sotorasib (AMG 510) and adagrasib lock KRAS G12C in the GDP-bound (inactive) state by forming a covalent bond with C12. This is only possible for the G12C mutation — not G12D or G12V — which is why the approved drugs are mutation-specific.
+</Depth>
+
 ## Crosstalk: Networks, Not Linear Cascades
 
 The term "cascade" implies linearity, but signaling pathways extensively crosstalk:
@@ -162,6 +174,18 @@ Termination mechanisms:
 - **Receptor internalization**: as described in the receptors chapter, GPCR desensitization and internalization terminate signaling.
 - **Ubiquitination and degradation**: signal transducers can be tagged with ubiquitin and sent to the proteasome once no longer needed.
 
+<Depth title="Ultrasensitivity and bistability in kinase cascades">
+A striking property of multi-tier kinase cascades is that they can exhibit **ultrasensitivity** — a response that is much steeper than expected from simple Michaelis-Menten kinetics. A cascade where each tier is operating near saturation (zero-order kinetics) can theoretically produce a response with an effective Hill coefficient of n ≫ 1, switching from near-zero to near-maximum output over a small change in input.
+
+The mechanism, described by Goldbeter and Koshland (1981), is **zero-order ultrasensitivity**: if both the kinase and the phosphatase acting on a substrate are operating near saturation, small changes in kinase:phosphatase ratio produce large changes in phosphorylation state. This occurs because near saturation, an enzyme's rate is insensitive to small changes in substrate — the transition between "mostly dephosphorylated" and "mostly phosphorylated" becomes switch-like.
+
+When a cascade with ultrasensitivity is combined with positive feedback (e.g., ERK phosphorylating SOS, which activates RAS, which activates ERK — a positive feedback loop through EGF receptor signaling), the system can become **bistable**: there are two stable steady states (both low ERK activity and high ERK activity are stable), and the system switches between them in an all-or-none fashion. Once switched "on," the system can remain on even if the stimulus is removed, until a sufficient counterstimulus resets it.
+
+This bistability has been directly demonstrated in frog egg extract experiments and single-cell fluorescence measurements in mammalian cells. Its biological significance: it allows cells to make decisive, irreversible choices (like cell cycle entry, differentiation commitment) rather than proportional responses that would reverse as soon as the stimulus diminishes.
+
+For bioinformatics: when you see a bimodal distribution of signaling gene expression across cells in scRNA-seq, this may reflect a bistable signaling switch operating at the single-cell level, not just population heterogeneity from extrinsic differences between cells.
+</Depth>
+
 ## Signaling in Bioinformatics
 
 Signaling pathways connect to bioinformatics in multiple ways:
@@ -173,5 +197,10 @@ Signaling pathways connect to bioinformatics in multiple ways:
 **Drug mechanism**: Most targeted cancer drugs inhibit kinases (imatinib/BCR-ABL, erlotinib/EGFR, vemurafenib/BRAF). Understanding which cascade is targeted explains drug effects and predicts resistance mechanisms.
 
 **Resistance mechanisms**: When ERK is inhibited by a BRAF inhibitor (vemurafenib in BRAF-mutant melanoma), the tumor often develops resistance through PI3K/AKT pathway activation — a bypass route. Network-level thinking about signaling crosstalk is needed to predict and overcome resistance.
+
+<Decoder
+  bio="Signaling cascades are chains of molecular events that amplify and transmit signals from the cell surface to the nucleus or other effectors. A single activated receptor can trigger thousands of downstream molecules through sequential phosphorylation and activation steps."
+  dev="A signaling cascade is an event-driven microservice architecture with amplification at each layer. The receptor fires one event; kinases are the message brokers that fan it out; each phosphorylation step is a service-to-service call that multiplies the signal. Cross-talk between pathways is the same as inter-service coupling — changes in one cascade can unintentionally activate another. Cancer often involves mutations that make one service emit events regardless of upstream input."
+/>
 
 The signaling cascade landscape is the cell's decision-making architecture. Understanding it computationally — through phosphoproteomics, kinase activity inference, pathway analysis, and network modeling — is where signaling biology and bioinformatics most directly intersect.

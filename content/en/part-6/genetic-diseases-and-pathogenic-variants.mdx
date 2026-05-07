@@ -58,6 +58,16 @@ Mitochondrial diseases affect high-energy tissues: brain, muscle, heart. Example
 
 A complication: **heteroplasmy** — cells may contain a mixture of normal and mutant mtDNA. Disease severity correlates with the proportion of mutant mtDNA, which can vary between tissues and change over time.
 
+<Depth title="Heteroplasmy: why sequencing mitochondrial variants requires special handling">
+Heteroplasmy makes mitochondrial variant analysis fundamentally different from nuclear variant analysis. In a standard germline WGS experiment, you expect variants to be heterozygous (VAF ≈ 0.5) or homozygous (VAF ≈ 1.0). Heteroplasmic mtDNA variants appear at any VAF from near 0 to 1, requiring much higher read depth to detect reliably — standard 30x WGS misses variants below ~10% heteroplasmy. Mitochondrial sequencing studies typically require 500–1000x coverage, and the mtDNA assembles from many more reads than nuclear loci because cells contain hundreds to thousands of mtDNA copies per cell.
+
+Two additional sequencing artifacts compound this difficulty:
+- **NUMTs (nuclear mitochondrial DNA segments)**: fragments of mtDNA that have been copied into the nuclear genome over evolutionary time. At 30x nuclear coverage, aligners may incorrectly map mtDNA reads to NUMT loci, reducing apparent coverage of the true mitochondrial locus. This is why mitochondrial analysis pipelines typically remap reads to a mtDNA-only reference (NC_012920.1) rather than relying on the standard GRCh38 alignment.
+- **Strand-specific damage (oxidative damage)**: mitochondria are the primary source of reactive oxygen species, and mtDNA lacks protective histones. 8-oxoguanine lesions at G sites cause artifactual G→T transversions preferentially on one strand. Strand-bias filtering is therefore critical for calling genuine heteroplasmic variants.
+
+The clinical implication of heteroplasmy dynamics: a variant at 30% heteroplasmy in blood may be at 90% in muscle and 5% in the brain of the same patient, because different tissues rely on mitochondrial oxidative phosphorylation to different degrees. Mitotic segregation during development causes heteroplasmy levels to drift between tissues. This is why the "threshold effect" in mitochondrial disease is tissue-dependent — skeletal muscle and cardiac muscle, which are post-mitotic and metabolically demanding, typically hit pathological thresholds at lower overall heteroplasmy than proliferating tissues.
+</Depth>
+
 ## De Novo Mutations
 
 Not all genetic diseases are inherited. **De novo mutations** — new mutations not present in either parent — arise in the germ cells (egg or sperm) or in the early embryo. They're found by **trio sequencing**: sequencing the patient plus both parents and looking for variants in the patient that aren't in either parent.
@@ -159,3 +169,18 @@ As sequencing becomes routine, the volume of variants of uncertain significance 
 VUS burden creates clinical uncertainty — neither actionable nor dismissible. ClinGen's variant curation working groups are systematically re-evaluating variants across genes to reclassify VUS as evidence accumulates. Machine learning methods (including AlphaMissense, trained on evolutionary and structural data) are improving in silico pathogenicity prediction, reducing the VUS burden computationally.
 
 The long-term trend: more evidence, better algorithms, and larger databases are progressively reclassifying VUS as either pathogenic or benign — making clinical sequencing progressively more interpretable.
+
+<Depth title="How AlphaMissense predicts pathogenicity from protein structure">
+AlphaMissense (DeepMind/Google, 2023) represents a qualitative step forward over earlier tools like SIFT and PolyPhen-2. Where SIFT uses sequence conservation and PolyPhen-2 uses a mix of sequence and limited structural features, AlphaMissense uses the full protein structure context computed by AlphaFold2, combined with evolutionary information from large protein sequence databases.
+
+The model is trained on a combination of ClinVar pathogenic/benign variants and a self-supervised objective: predicting which amino acid is present at each position in a protein family alignment (masked language modeling in the protein sequence domain). This evolutionary pre-training forces the model to learn which amino acid substitutions are compatible with the protein's functional and structural constraints. The downstream pathogenicity classifier is then fine-tuned on labeled ClinVar variants.
+
+A key design choice: AlphaMissense classifies all possible single amino acid substitutions in the entire human proteome (~216 million missense variants in total), providing a precomputed lookup table. In a variant interpretation pipeline, this avoids running a slow tool per-variant — you query a lookup table for the AlphaMissense score.
+
+Practical limitations:
+- **Missense only**: AlphaMissense scores only single amino acid substitutions. Nonsense, frameshift, splice, and in-frame indel variants require other tools.
+- **Protein-level context, not disease context**: the model predicts whether a substitution is tolerated by the protein — not whether it causes a specific disease in a specific inheritance mode. A protein-damaging variant in a gene that has no established disease association is still a VUS.
+- **Calibration varies by protein class**: structural proteins, intrinsically disordered proteins, and multi-pass transmembrane proteins have different distributions of functional constraints that may not be uniformly represented in the training data.
+
+In the ACMG/AMP framework, AlphaMissense scores can contribute computational evidence (PP3 supporting pathogenicity, BP4 supporting benign classification), but cannot on their own elevate a VUS to pathogenic — additional functional, population, or segregation evidence is required.
+</Depth>

@@ -26,6 +26,16 @@ The cerebral cortex — the outermost layer of the brain, responsible for most o
 
 The cortical column is sometimes called the basic computational unit of the cortex — though its precise definition and universality are debated.
 
+<Depth title="Laminar specificity: why layer IV matters for feedforward vs. feedback">
+The laminar structure of the cortex is not just anatomical bookkeeping — it encodes directionality of information flow. The canonical rule: **feedforward connections** (from lower to higher areas in the sensory hierarchy) terminate predominantly in **Layer IV**; **feedback connections** (from higher to lower areas) terminate predominantly in **Layers I and VI**, largely bypassing Layer IV.
+
+This asymmetry has deep computational implications. Layer IV contains stellate cells (a class of excitatory interneuron) that receive thalamic input and propagate it up through the cortical column. Feedforward signals hit Layer IV and propagate upward (to layers II/III) then downward (to layers V/VI). Feedback signals skip Layer IV entirely — they modulate the apical dendrites of pyramidal cells in the superficial and deep layers, which is anatomically far from where those neurons integrate their main drive.
+
+In predictive coding theory (Rao & Ballard, 1999), this distinction is functional: Layer IV neurons encode **prediction errors** (the difference between what is expected and what arrives), while superficial and deep layer neurons carry **predictions** and feedback signals. The laminar segregation is a physical implementation of the error signal pathway.
+
+The practical implication for someone working with cortical data: when you see fMRI BOLD activation in V1 to a visual stimulus, the signal reflects a mixture of feedforward drive (prediction errors from the retina) and feedback modulation (top-down predictions from V2, V4, IT cortex). Disentangling these requires laminar-resolution measurements — something conventional fMRI cannot provide, but laminar fMRI (recently developed at 7T) begins to address.
+</Depth>
+
 ## Brain Areas and Their Functions
 
 The brain is divided into specialized regions, each with characteristic cell types, connectivity patterns, and functions:
@@ -112,6 +122,14 @@ These networks are disrupted in psychiatric disorders: DMN hyperconnectivity in 
 
 **Graph theory of the connectome**: treating brain regions as nodes and functional correlations as edges allows calculation of network metrics — hubs (highly connected regions), clustering coefficients, path lengths. The brain shows "small-world" topology: high local clustering (efficient local processing) and short global path lengths (efficient global integration), similar to other efficient real-world networks.
 
+<Depth title="Small-world topology and network resilience in the brain">
+The brain's small-world network property — formalized by Watts and Strogatz (1998) — balances two competing demands: **local specialization** (nearby nodes are densely connected, forming functional modules) and **global integration** (short path lengths between any two nodes allow rapid communication). Random networks have short paths but no clustering; regular lattices have high clustering but long paths. The brain sits between these extremes.
+
+This topology has a direct consequence for robustness. In a scale-free network (like the internet's physical backbone), targeted removal of highly connected hubs catastrophically disrupts connectivity. The brain's connectome is not strictly scale-free, but it does have **rich-club organization**: the most highly connected hub regions (the default mode network core: mPFC, PCC, angular gyrus; and task-positive hubs: lateral prefrontal, parietal cortex) are preferentially interconnected with each other. Damage to these rich-club nodes has disproportionately large effects on network efficiency — consistent with clinical observations that strokes and traumatic brain injuries in hub regions produce more severe cognitive deficits than equivalent damage in peripheral nodes.
+
+For bioinformatics practitioners applying graph analysis to neural data: the standard graph metrics (clustering coefficient, characteristic path length, betweenness centrality) are directly interpretable in the brain network context, but require careful thresholding. Functional connectivity matrices from fMRI are fully connected (every region has non-zero correlation with every other); binarizing or weighting the graph by some threshold changes which hubs appear. Proportional thresholding (keeping the top X% of connections) is the current best practice for comparing networks across conditions with different overall connectivity.
+</Depth>
+
 ## Why Neural Network Architecture Matters for AI
 
 The hierarchical feedforward architecture of sensory cortex was directly influential on deep convolutional neural networks (CNNs). Hubel and Wiesel's work on V1 simple and complex cells (Nobel 1981) showed that visual processing builds invariant representations by hierarchically pooling and combining simpler features — exactly what ConvNet architectures do.
@@ -122,3 +140,8 @@ Current AI research draws from neuroscience in:
 - **Reinforcement learning**: dopamine signals in the basal ganglia implement something remarkably like temporal difference learning (the Schultz experiments showing dopamine encodes reward prediction errors were pivotal for RL theory)
 
 The dialogue between neuroscience and ML is increasingly two-directional: neural network techniques help analyze neural data, and neuroscientific findings suggest new architectural principles for AI.
+
+<Decoder
+  bio="Biological neural networks are organized into functional regions with distinct connectivity patterns. The cortex uses hierarchical processing; the cerebellum uses error-correction circuits; the hippocampus uses recurrent loops for memory consolidation. Connectivity is shaped by both genetics and experience."
+  dev="Biological neural networks are distributed computing architectures optimized over 500 million years. The cortex is a deep convolutional network with hierarchical feature extraction. The cerebellum is a supervised learning module: it receives error signals and adjusts motor programs. The hippocampus is a temporal key-value store: it indexes episodic memories and replays them during sleep for long-term consolidation. The whole system runs on 20 watts."
+/>

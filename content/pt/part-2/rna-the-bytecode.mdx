@@ -77,6 +77,18 @@ O núcleo estrutural e catalítico dos ribossomos. Constitui ~80% do RNA celular
 ### tRNA (RNA Transportador)
 Pequenos RNAs (~70–90 nucleotídeos) que carregam aminoácidos ao ribossomo. Cada tRNA tem um loop de **anticódon** que faz pares de bases com um códon do mRNA, e uma extremidade 3' CCA que é aminoacilada (carregada com o aminoácido correto) por aminoacil-tRNA sintetases. Há uma sintetase por aminoácido, e elas estão entre as máquinas moleculares mais precisas da célula — taxa de erro ~1 em 10⁴.
 
+<Depth title="Precisão do carregamento de tRNA: como o aminoácido errado é detectado antes de ser incorporado">
+As aminoacil-tRNA sintetases (aaRS) enfrentam um desafio fundamental: elas devem parear o aminoácido correto com o tRNA correto com alta precisão, usando apenas forma e química — nenhuma leitura de sequência está envolvida. A taxa de erro de ~1 em 10⁴ é alcançada por um mecanismo de dois filtros.
+
+O primeiro filtro é o **sítio ativo de síntese**: a enzima liga o aminoácido e o tRNA, e se o aminoácido se encaixa no sítio, ele é ativado e fixado ao tRNA. Esse filtro tem seletividade modesta — aminoácidos similares como isoleucina e valina podem passar.
+
+O segundo filtro é um **sítio ativo de edição** — um bolso completamente separado na mesma enzima. Após o carregamento, o aminoácido é translocado para esse sítio. Se for o aminoácido errado (pequeno demais para se encaixar precisamente no sítio de síntese), o sítio de edição o cliva antes que a tradução ocorra. A IleRS, por exemplo, tem um sítio de edição que hidrolisa especificamente Val-tRNA^Ile: a valina é pequena o suficiente para entrar no sítio de síntese, mas se encaixa no sítio de edição e é removida.
+
+Esse mecanismo de proofreading é chamado de **edição pós-transferência** (quando a correção acontece após o aminoácido estar fixado) vs. **edição pré-transferência** (quando o aminoácido ativado é hidrolisado antes da fixação ao tRNA). A precisão combinada de duas etapas é o que leva a taxa de erro final bem abaixo de 1 em 10³.
+
+Para a bioinformática, isso importa ao interpretar o uso de códons: tRNAs quase-cognatos (anticódons que diferem do códon do mRNA por uma base) ocasionalmente incorporam o aminoácido errado — a frequência é baixa, mas aumenta em condições de estresse, privação de aminoácidos ou estacionamento de ribossomos. Em dados de perfilamento de ribossomo (Ribo-seq), pausas em certos códons podem indicar limitações de disponibilidade de tRNA. A análise de pareamento códon-tRNA também é usada para detectar assinaturas de seleção natural na eficiência traducional.
+</Depth>
+
 ### miRNA (MicroRNA)
 Pequenos (~22 nucleotídeos) RNAs não codificantes que regulam a expressão gênica pós-transcricionalmente. Eles fazem pares de bases (frequentemente imperfeitamente) com sequências na 3' UTR dos mRNAs alvo, recrutando o **complexo RISC** (Complexo de Silenciamento Induzido por RNA) para degradar ou paralisar a tradução do alvo. Cada miRNA pode regular centenas de alvos; cada mRNA pode ser regulado por dezenas de miRNAs.
 
@@ -102,6 +114,24 @@ Ao contrário do DNA, o RNA pode se dobrar em estruturas secundárias e terciár
 
 **Ribozimas** são RNAs catalíticos. O próprio ribossomo — a máquina que sintetiza todas as proteínas — é fundamentalmente uma máquina de RNA. O centro de transferência de peptidil que forma ligações peptídicas é composto de rRNA, não proteína. Isso sustenta a **hipótese do mundo do RNA**: a vida primitiva pode ter dependido do RNA tanto para armazenamento de informação quanto para catálise, antes que o DNA e as proteínas assumissem seus respectivos papéis.
 
+<Depth title="Modificações do RNA (epitranscriptômica): as modificações pós-traducionais do RNA">
+Assim como as proteínas são modificadas após a síntese, as moléculas de RNA carregam dezenas de modificações químicas que alteram sua estabilidade, estrutura, localização e função. Esse é o campo da **epitranscriptômica** — o estudo de modificações reversíveis e reguladas no RNA.
+
+A modificação mais abundante e bem estudada é o **N6-metiladenosina (m6A)** — um grupo metil na posição N6 da adenosina. Em mamíferos, ~0,1–0,4% de todas as adenosinas no mRNA são modificadas com m6A, e essas marcas estão concentradas próximas aos códons de parada, 3' UTRs e éxons internos longos. As marcas m6A são:
+- Escritas por **complexos de metiltransferase** (METTL3/METTL14)
+- Apagadas por **desmetilases** (FTO, ALKBH5)
+- Lidas por **proteínas leitoras** (YTHDF1-3, YTHDC1-2) que interpretam a marca
+
+Dependendo de qual proteína leitora se liga, m6A pode promover degradação do mRNA (YTHDF2), melhorar a tradução (YTHDF1) ou alterar o splicing (YTHDC1). A mesma marca pode ter efeitos funcionais opostos dependendo do contexto celular — um padrão regulatório semelhante ao código de histonas.
+
+Outras modificações notáveis de RNA:
+- **Pseudouridina (Ψ)**: a modificação de mRNA mais comum; altera a decodificação de códons e pode suprimir a ativação imune inata — razão pela qual as vacinas de mRNA sintético usam pseudouridina em vez de uridina para reduzir a imunogenicidade
+- **5-metilcitosina (m5C)**: encontrada no rRNA e alguns mRNAs; influencia a estrutura do RNA e a ligação de proteínas
+- **Inosina (edição A-para-I)**: realizada pelas enzimas ADAR; um A no mRNA é quimicamente convertido em inosina (lido como G pelo ribossomo), efetivamente mudando códons na proteína final sem uma mutação no DNA
+
+O mapeamento de m6A (por m6A-seq ou MeRIP-seq) e a detecção de inosina (comparando sequências genômicas vs. transcriptômicas) são análises bioinformáticas cada vez mais padrão. Mutações em escritores e leitores epitranscriptômicos aparecem no câncer e em doenças metabólicas — variantes do FTO estão entre os hits mais fortes de GWAS para obesidade humana.
+</Depth>
+
 ## Estabilidade e Degradação do RNA
 
 O mRNA é deliberadamente instável — as meia-vidas típicas variam de minutos (para genes rapidamente regulados como genes de resposta imediata precoce) a horas (para genes housekeeping). Essa instabilidade permite que a célula mude rapidamente sua produção de proteínas em resposta a sinais.
@@ -126,3 +156,39 @@ Hoje, a biologia do RNA se intersecta com:
 - Diagnósticos (biópsia líquida via RNA circulante)
 
 O RNA não é um ator secundário no dogma central. É onde a maior parte da regulação realmente acontece.
+
+<Decoder
+  bio="O RNA é um ácido nucleico de fita simples que serve como intermediário entre o DNA e a proteína. O mRNA carrega a mensagem genética; o tRNA traz os aminoácidos; o rRNA forma o ribossomo. O RNA é quimicamente menos estável que o DNA — ele se degrada rapidamente, o que é intencional."
+  dev="O mRNA é um artefato de build de vida curta — compilado a partir do DNA (fonte), executado uma vez pelos ribossomos (runtime), depois coletado pelo garbage collector. Sua instabilidade é uma feature: a célula pode ajustar a produção de proteínas controlando a meia-vida do mRNA. O tRNA é a camada ABI que mapeia códons de 3 caracteres para aminoácidos. O rRNA é a máquina virtual que executa a tradução."
+/>
+
+<Lab title="mRNA e ORFs" code={`# O RNA difere do DNA: U substitui T, e é de fita simples.
+# O mRNA é lido em códons (tripletos) do códon de início AUG até um códon de parada.
+
+def dna_to_mrna(dna_coding_strand):
+    # Transcrição: T -> U, o restante permanece igual
+    return dna_coding_strand.replace("T", "U")
+
+def find_orfs(mrna):
+    # Encontra todas as Janelas de Leitura Aberta (ORFs) começando com AUG
+    orfs = []
+    stop_codons = {"UAA", "UAG", "UGA"}
+    for i in range(len(mrna) - 2):
+        if mrna[i:i+3] == "AUG":
+            for j in range(i, len(mrna) - 2, 3):
+                codon = mrna[j:j+3]
+                if codon in stop_codons:
+                    orfs.append(mrna[i:j+3])
+                    break
+    return orfs
+
+dna = "ATGATCCCGTAGATGGGCTAA"
+mrna = dna_to_mrna(dna)
+orfs = find_orfs(mrna)
+
+print("DNA  :", dna)
+print("mRNA :", mrna)
+print("ORFs encontradas:", orfs if orfs else "nenhuma")
+print()
+print("AUG = códon de início (Met). UAA/UAG/UGA = códons de parada.")
+print("Cada ORF é uma região candidata a codificação de proteína.")`} />

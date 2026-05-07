@@ -49,6 +49,14 @@ TLRs são a família canônica de PRRs — 10 TLRs humanos, cada um reconhecendo
 
 A ativação de TLR desencadeia uma cascata de sinalização (por meio de adaptadores MyD88 ou TRIF) que, em última análise, ativa os fatores de transcrição **NF-κB** e **IRF3/7**, impulsionando a expressão de citocinas pró-inflamatórias e interferons.
 
+<Depth title="Por que os TLRs residem em endossomos, não na superfície celular">
+A compartimentalização dos TLRs não é acidental — ela codifica uma regra lógica sobre onde o DNA próprio termina e o DNA estranho começa. TLR3, TLR7, TLR8 e TLR9 detectam ácidos nucleicos (dsRNA, ssRNA, DNA CpG), mas a célula hospedeira está repleta de seu próprio RNA e DNA. Posicionar esses receptores dentro de endossomos, em vez de na membrana plasmática, é a solução: os TLRs só encontram ácidos nucleicos depois que um fagossomo se funde com um endossomo, o que significa que os ácidos nucleicos vieram de algo que a célula engolfou. Ácidos nucleicos próprios que permanecem no citoplasma ou no núcleo nunca chegam ao lúmen endossomal.
+
+Essa arquitetura tem um modo de falha conhecido: no lúpus eritematoso sistêmico (LES), células em processo de morte liberam material nuclear (DNA, RNA, ribonucleoproteínas) no espaço extracelular. Imunocomplexos contendo esses ácidos nucleicos próprios são captados por células dendríticas plasmocitoides via receptores Fc — e entregues diretamente a endossomos contendo TLR7 e TLR9. O resultado é a ativação persistente de TLR contra autoantígenos, impulsionando a forte assinatura de interferon que caracteriza o lúpus. O filtro baseado em compartimento falha quando ácidos nucleicos próprios são entregues pela rota errada.
+
+Uma segunda camada de discriminação: a via cGAS-STING detecta DNA citoplasmático, que é outro compartimento normalmente vazio. O DNA nuclear está fisicamente segregado por trás do envelope nuclear; o DNA mitocondrial está sequestrado dentro das mitocôndrias. DNA citoplasmático implica infecção viral ou ruptura de uma dessas organelas — ambos são sinais de perigo que merecem resposta. Essa lógica explica por que a ativação de cGAS-STING em células envelhecidas (que têm vazamento crescente de DNA mitocondrial e instabilidade do envelope nuclear) impulsiona inflamação estéril — a "inflammaging".
+</Depth>
+
 ## RIG-I e os Sensores de RNA Citoplasmático
 
 Os TLRs detectam principalmente patógenos extracelulares ou endossomais. Para vírus que replicam no citoplasma, uma família separada de sensores detecta RNA viral citoplasmático:
@@ -123,6 +131,19 @@ A inflamação é essencial para eliminar a infecção, mas deve ser encerrada u
 
 **Tempestade de citocinas** ocorre quando a ativação imune inata se torna autoamplificante e descontrolada: produção massiva de citocinas → dano endotelial generalizado → falência de múltiplos órgãos. Vista na COVID-19 grave, influenza, sepse e terapia com células CAR-T. Tratar a tempestade de citocinas com bloqueadores do receptor de IL-6 (tocilizumabe) ou inibidores de JAK (baricitinibe) foi uma descoberta chave no manejo da COVID-19.
 
+<Depth title="Por que tempestades de citocinas são loops de retroalimentação positiva autoamplificantes">
+A tempestade de citocinas é mais bem compreendida como um sistema de controle de retroalimentação positiva que perdeu seu feedback negativo. Em condições normais, TNF-α, IL-1β e IL-6 amplificam a resposta inflamatória localmente — recrutando mais células imunes e aumentando a permeabilidade vascular para entregá-las. Isso é útil quando a infecção está contida. O sinal de desligamento vem quando o patógeno é eliminado: sem mais PAMPs → sem mais ativação de PRR → o loop amplificador perde sua entrada e se resolve.
+
+A ruptura ocorre quando o loop amplificador supera o clearance do patógeno. IL-6 induz mais IL-6 via sinalização autócrina por STAT3; TNF-α ativa NF-κB que produz mais TNF-α. A síndrome de ativação de macrófagos (MAS), uma variante grave de tempestade de citocinas, envolve macrófagos hiperativados que matam outras células imunes (hemofagocitose), liberando mais citocinas de células em processo de morte e perpetuando o loop. O patógeno pode estar completamente eliminado enquanto a resposta imune continua destruindo tecido — essa é a fisiopatologia da SDRA tardia da COVID-19.
+
+Os alvos farmacológicos usados clinicamente mapeiam diretamente para a estrutura de feedback:
+- **Tocilizumabe** (anti-receptor de IL-6): rompe o loop de amplificação autócrina de IL-6
+- **Baricitinibe** (inibidor de JAK1/2): bloqueia a sinalização downstream de múltiplos receptores de citocinas simultaneamente, suprimindo toda a rede de amplificação em um ponto de estrangulamento
+- **Dexametasona**: um corticosteroide que suprime amplamente NF-κB e AP-1, reduzindo a transcrição de citocinas de forma generalizada
+
+A razão pela qual essas intervenções devem ser cuidadosamente cronometradas: suprimir a imunidade inata muito cedo (enquanto o vírus ainda está se replicando) arrisca disseminação viral descontrolada; muito tarde, e o dano já está feito. A pontuação inflamatória no momento do tratamento determina se a imunossupressão ajuda ou prejudica — razão pela qual ensaios clínicos de tocilizumabe mostraram benefício apenas em pacientes com PCR elevada (indicando inflamação ativa, não infecção precoce).
+</Depth>
+
 ## NF-κB: O Fator de Transcrição Inflamatório Mestre
 
 **NF-κB** é o ativador transcricional central da resposta inflamatória. É ativado por:
@@ -144,5 +165,10 @@ A corrida armamentista evolutiva entre vírus e imunidade inata produziu diversi
 - **Depleção de receptores de reconhecimento de padrão**: proteases em alguns vírus clivam MAVS, cortando a sinalização de interferon na fonte
 - **Produção de moléculas isca**: proteínas virais de ligação a quimiocinas sequestram quimiocinas, bloqueando o recrutamento de células imunes
 - **Regulação negativa de MHC-I**: para evadir células T citotóxicas — mas isso ativa as células NK, levando a uma contra-adaptação
+
+<Decoder
+  bio="O sistema imune inato é a defesa não específica de primeira linha do corpo contra patógenos. Ele reconhece padrões moleculares conservados compartilhados entre classes amplas de micróbios (PAMPs) usando receptores de reconhecimento de padrões (PRRs), desencadeando inflamação e ativando a resposta adaptativa."
+  dev="O sistema imune inato é um WAF (Web Application Firewall) com detecção baseada em assinatura. Os PRRs são regras de regex que correspondem a padrões amplos de ataque (ex.: LPS bacteriano = um cabeçalho malicioso conhecido). Quando um padrão corresponde, ele dispara a resposta inflamatória (mitigação de DDoS: isolar o serviço afetado, inundar a zona com defensores). O sistema inato não tem memória — toda infecção parece igual para ele. Esse é o trabalho do sistema adaptativo."
+/>
 
 Estudar esses mecanismos de evasão revela biologia fundamental da imunidade inata e identifica vulnerabilidades tanto nas defesas virais quanto do hospedeiro. Entender quais proteínas virais são antagonistas de interferon é imediatamente relevante para prever quais cepas podem causar doença mais grave.

@@ -63,6 +63,16 @@ Os capsídeos virais se automontam a partir de cópias repetidas de uma ou pouca
 
 A automontagem a partir de unidades simétricas e repetidas é elegante: o genoma só precisa codificar um pequeno número de sequências de proteínas do capsídeo em vez de uma estrutura de capsídeo única. É o mesmo princípio de construir estruturas 3D complexas a partir de blocos de Lego idênticos.
 
+<Depth title="Como a automontagem do capsídeo incorpora correção de erros">
+A automontagem do capsídeo não é apenas conveniente — ela é inerentemente robusta. Como cada subunidade é idêntica e a montagem é termodinamicamente guiada (as subunidades espontaneamente atingem a configuração de menor energia), o processo é autocorretivo: subunidades posicionadas incorretamente se desprendem e se reencaixam na orientação correta. Não há uma "máquina de montagem" separada — a estrutura final é codificada inteiramente na geometria da interface subunidade-subunidade.
+
+Isso é análogo ao armazenamento endereçável por conteúdo: o estado final é determinado por regras locais, não por um projeto global. Um capsídeo icosaédrico requer que cada subunidade conheça apenas seus vizinhos imediatos, mas a estrutura inteira de 20 faces emerge de forma confiável toda vez.
+
+A desvantagem é a inflexibilidade. A simetria icosaédrica restringe o volume disponível para o genoma. Genomas maiores requerem números de triangulação maiores (mais subunidades por face — o número T na teoria de Caspar-Klug) ou uma arquitetura totalmente diferente. É por isso que os maiores vírus de DNA (herpesvírus com ~150 kb, poxvírus com ~200 kb) usam arquiteturas de capsídeo mais complexas com proteínas de andaime que são removidas após a montagem — uma grua de construção que é descartada quando a estrutura está completa.
+
+A quase-equivalência (Caspar-Klug, 1962) explica como os vírus constroem icosaedros maiores a partir de um único tipo de proteína: subunidades em posições quimicamente equivalentes adotam conformações ligeiramente diferentes ("quase equivalentes" em vez de estritamente equivalentes), permitindo números de triangulação T = 1, 3, 4, 7, ... A teoria previu estruturas de capsídeo antes que a cryo-EM pudesse visualizá-las em resolução atômica.
+</Depth>
+
 ## Envelopados vs. Não Envelopados: Implicações para Transmissão
 
 A presença ou ausência de um envelope lipídico tem grandes consequências:
@@ -92,6 +102,16 @@ A pressão para minimizar o tamanho do genoma impulsiona densidade de codificaç
 - Proteínas multifuncionais: uma proteína serve como componente do capsídeo, replicase e antagonista imune
 
 Essa compactação de codificação é uma das razões pelas quais a análise de genoma viral é particularmente interessante computacionalmente — uma única mutação pode afetar múltiplas proteínas simultaneamente se cair em uma região sobreposta.
+
+<Depth title="Quadros de leitura sobrepostos: como uma sequência codifica duas proteínas">
+Quadros de leitura abertos sobrepostos (ORFs) são raros em genomas celulares, mas comuns em genomas virais compactos. O mesmo trecho de nucleotídeos é lido pelo ribossomo em duas fases diferentes — deslocado em +1 ou +2 bases — produzindo duas sequências de aminoácidos completamente diferentes.
+
+O gene pol do HIV e o frameshift +1 usado para produzir a poliproteína Gag-Pol são um exemplo clássico: os ribossomos traduzem o ORF gag e ocasionalmente deslizam um nucleotídeo para frente em uma sequência escorregadia, produzindo a fusão mais longa Gag-Pol. A razão entre Gag e Gag-Pol é controlada pela eficiência desse frameshift ribossomal programado — tipicamente ~5%, garantindo a estequiometria correta de proteínas estruturais vs. enzimáticas.
+
+Do ponto de vista da anotação, os ORFs sobrepostos são um desafio para os chamadores de genes padrão: ferramentas que preveem ORFs como intervalos não sobrepostos perderão ou atribuirão incorretamente um dos dois produtos. Anotadores de genoma viral dedicados (Prokka com perfis virais, ViPR, VADR para RefSeq) estão cientes dos sítios de frameshift e os anotam explicitamente. Quando você constrói um pipeline para analisar um genoma viral novo, este é um lugar onde ferramentas genéricas dão resultados silenciosamente errados.
+
+O custo evolutivo dos ORFs sobrepostos é alto: uma mutação que beneficia uma proteína pode simultaneamente danificar a outra. Essa restrição explica por que a região sobreposta tende a estar sob seleção purificadora incomumente forte — medida como um dN/dS deprimido em relação às regiões não sobrepostas vizinhas.
+</Depth>
 
 ## Funções das Proteínas Virais
 
@@ -126,5 +146,10 @@ Além de seu papel como patógenos, os vírus são ferramentas essenciais em bio
 **Entrega de CRISPR**: A maioria das terapias clínicas de CRISPR usa vetores virais para entregar o RNA guia e o Cas9. A escolha do vetor determina a eficiência de entrega, a resposta imune e a duração da edição.
 
 **Ferramentas de pesquisa**: Bacteriófagos (vírus que infectam bactérias) são usados para exibição de fagos, triagem de bibliotecas de proteínas e como sistemas modelo. O fago lambda foi um dos primeiros genomas sequenciados e levou diretamente à tecnologia do DNA recombinante.
+
+<Decoder
+  bio="Um vírus é um parasita genético mínimo: um genoma de ácido nucleico (DNA ou RNA) encerrado em um capsídeo proteico, às vezes com um envelope lipídico. Os vírus não conseguem se replicar de forma independente — eles devem sequestrar a maquinaria da célula hospedeira para copiar seu genoma e produzir novas partículas virais."
+  dev="Um vírus é um payload de exploit autorreplicante. Seu genoma é shellcode que, uma vez entregue na célula hospedeira, redireciona os ribossomos da célula (computação), membranas (infraestrutura) e polimerases (sistema de build) para fabricar cópias de si mesmo. O capsídeo é o veículo de entrega — removido após injeção bem-sucedida. Retrovírus (HIV) adicionalmente se integram ao genoma do hospedeiro: persistência via modificação de código-fonte."
+/>
 
 No próximo capítulo, examinaremos como os vírus realmente entram nas células e se replicam — o mecanismo de infecção.

@@ -1,5 +1,7 @@
 import CodeBlock, { InlineCode } from "./CodeBlock";
 import Analogy from "./Analogy";
+import Decoder from "./Decoder";
+import Depth from "./Depth";
 import InPractice from "./InPractice";
 import Callout from "./Callout";
 import Lab from "./Lab";
@@ -10,6 +12,8 @@ export function getMdxComponents(locale: string) {
   return {
   // Named MDX components
   Analogy,
+  Decoder,
+  Depth,
   InPractice,
   Callout,
   CodeBlock,

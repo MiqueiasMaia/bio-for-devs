@@ -20,6 +20,20 @@ Pense nela como o sistema em produção mais antigo da história. Sem downtime p
 
 As células são pequenas. A maioria tem entre 10 e 100 micrômetros (μm) de diâmetro — pequenas demais para ver a olho nu. Um fio de cabelo tem cerca de 70 μm de largura. Você precisaria de um microscópio para ver a maioria das células, e de um microscópio eletrônico para ver claramente suas estruturas internas.
 
+<Depth title="Como a seleção natural age como um loop de otimização contínuo">
+A seleção natural não é um planejador — é um filtro. A cada geração, variações aleatórias (decorrentes de erros na replicação do DNA, recombinação e mutagênicos ambientais) introduzem diversidade em uma população. Indivíduos cujas variantes melhoram a sobrevivência e a reprodução deixam mais descendentes. Ao longo das gerações, variantes benéficas se acumulam e as deletérias são eliminadas.
+
+Do ponto de vista da engenharia, isso é um **algoritmo de hill-climbing distribuído** rodando em uma população massivamente paralela. A paisagem de fitness é a função objetivo. A mutação é o operador de perturbação. A reprodução com herança é a etapa de seleção. Não há gradiente, sem memória de estados passados e sem objetivo — apenas sobrevivência diferencial.
+
+O mecanismo tem várias propriedades importantes que diferem da otimização projetada:
+
+- **Sem rollback**: não há histórico de versões. Cada geração constrói sobre a anterior. Se o ambiente muda, variantes antes benéficas podem se tornar prejudiciais — o sistema não tem como reverter.
+- **Deriva neutra**: a maioria das mutações não é benéfica nem prejudicial. Essas variantes neutras se acumulam por acaso (deriva genética), especialmente em populações pequenas. É por isso que organismos intimamente relacionados podem divergir no nível de sequência mesmo sem pressão seletiva.
+- **A evolvabilidade em si é selecionada**: organismos com mecanismos que produzem mais variação hereditária (por exemplo, reprodução sexual, regiões genômicas mutáveis) podem evoluir mais rapidamente em ambientes em mudança. A maquinaria de reparo do DNA da célula é ajustada para equilibrar a taxa de mutação — muito alta causa extinção, muito baixa impede a adaptação.
+
+É por isso que 3,8 bilhões de anos de seleção produziram maquinaria que supera a engenharia humana em eficiência energética, tolerância a falhas e auto-reparo. Cada célula que você estuda é a saída de trilhões de ciclos de otimização.
+</Depth>
+
 <Callout type="info" title="Referência de escala">
 Uma célula humana típica (10–20 μm) está para um grão de areia (1 mm) assim como um grão de areia está para uma bola de futebol. As estruturas internas de cada célula são proporcionalmente menores ainda — os ribossomos têm apenas ~25 nanômetros de diâmetro.
 </Callout>
@@ -103,6 +117,20 @@ As células não vivem para sempre. Elas se dividem. O **ciclo celular** é o pr
 
 Há múltiplos **checkpoints** no ciclo — portões de qualidade que interrompem a divisão se algo está errado (dano ao DNA, nutrientes insuficientes, replicação incompleta). Quando esses checkpoints falham, você tem divisão celular descontrolada. Isso é câncer. Abordaremos isso na Parte 6.
 
+<Depth title="Checkpoints do ciclo celular: os circuit breakers da divisão celular">
+Cada checkpoint é executado por um conjunto específico de sensores moleculares e efetores. Entendê-los importa para a bioinformática porque os genes de checkpoint estão entre os mais frequentemente mutados no câncer.
+
+**Checkpoint G1/S (o ponto de restrição)**: Este é o portão de decisão mais importante. A célula avalia sinais de crescimento, integridade do DNA e se há recursos suficientes para completar a replicação. O regulador chave é a **proteína Rb** (proteína do retinoblastoma). No estado não fosforilado, Rb se liga e inibe os fatores de transcrição E2F, bloqueando a entrada na fase S. Quando a sinalização de fator de crescimento é suficiente, os complexos **CDK4/6–ciclina D** fosforilam Rb, liberando E2F e permitindo que a célula se comprometa com a divisão. Esse ponto de comprometimento é chamado de ponto de restrição — uma vez ultrapassado, a célula completa o ciclo independentemente dos sinais externos.
+
+**Checkpoint da fase S**: Se as forquilhas de replicação param ou colapsam (por dano ao DNA, depleção de nucleotídeos ou estresse de replicação induzido por oncogenes), a via da **quinase ATR** é ativada e interrompe o disparo das origens. Isso impede a célula de entrar na mitose com cromossomos incompletamente replicados.
+
+**Checkpoint G2/M**: Antes da mitose, as quinases **ATM e ATR** verificam se todos os danos ao DNA foram reparados. Quebras de fita dupla ativam ATM, que fosforila e estabiliza o **p53**. O p53 então ativa transcricionalmente o **p21**, um inibidor de CDK que bloqueia CDK1/ciclina B e impede a entrada na mitose.
+
+**Checkpoint de montagem do fuso (SAC)**: Durante a mitose, o SAC monitora se todos os cromossomos se ligaram corretamente ao fuso mitótico. Cinetócoros não ligados produzem um sinal inibitório (o **complexo de checkpoint mitótico, MCC**) que bloqueia o complexo promotor da anáfase (APC/C) até que a ligação esteja completa. Um único cinetócoro não ligado pode manter a célula inteira na metáfase.
+
+Na genômica do câncer, mutações com perda de função em **TP53** (codificando p53), **RB1** ou **CDKN2A** (codificando p16, que inibe CDK4/6) são encontradas na maioria dos cânceres humanos. Esses são os bugs de software que permitem que as células contornem os portões de qualidade e se repliquem descontroladamente.
+</Depth>
+
 ## Por Que Esta Fundação Importa para a Bioinformática
 
 Quando você trabalha em bioinformática, quase sempre está trabalhando com dados que vieram de células:
@@ -114,3 +142,8 @@ Quando você trabalha em bioinformática, quase sempre está trabalhando com dad
 Entender que essas são **camadas diferentes de um sistema em execução** — não apenas moléculas diferentes — muda como você interpreta os dados. Um gene que está "expresso" não está apenas presente; está sendo ativamente transcrito e traduzido. Uma proteína que está "regulada" está sendo controlada em runtime, não apenas no nível do código-fonte.
 
 A célula não é um saco de moléculas. É um sistema. E como qualquer sistema, você o entende melhor compreendendo sua arquitetura.
+
+<Decoder
+  bio="A célula é uma unidade autossuficiente de vida que absorve matérias-primas, produz energia, replica suas instruções e executa programas especializados — tudo dentro de um limite de membrana que controla o que entra e sai."
+  dev="Pense em uma célula como um microsserviço: contexto delimitado com uma API definida (membrana), estado interno (genoma), loop de eventos (metabolismo) e capacidade de criar novas instâncias (divisão). Ao contrário de um servidor, ela se auto-monta, auto-repara e se auto-termina."
+/>

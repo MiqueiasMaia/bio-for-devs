@@ -29,6 +29,18 @@ The resulting bilayer is:
 - **Thin** — only about 7–10 nanometers thick, thin enough to allow electrical and chemical signaling
 - **Selective** — small nonpolar molecules (O₂, CO₂, lipids) pass freely; ions and large molecules cannot
 
+<Depth title="Membrane asymmetry: the two leaflets are not the same">
+The lipid bilayer has an outer leaflet (facing the extracellular space) and an inner leaflet (facing the cytoplasm), and they are compositionally distinct — a property called **membrane asymmetry**. This asymmetry is actively maintained and carries functional meaning.
+
+In the outer leaflet: **phosphatidylcholine (PC)** and **sphingomyelin** predominate. These lipids have large, stable head groups that interact well with the extracellular environment. Glycolipids — lipids with attached sugar chains — are also found exclusively in the outer leaflet, contributing to the cell's identity coating (the glycocalyx).
+
+In the inner leaflet: **phosphatidylethanolamine (PE)**, **phosphatidylserine (PS)**, and **phosphatidylinositol (PI)** dominate. PS carries a net negative charge and is normally kept inside. Its appearance on the outer leaflet is a well-characterized signal — it's the "eat me" tag that triggers phagocytes to engulf apoptotic (dying) cells. Phosphatidylinositol derivatives (PIP₂, PIP₃) in the inner leaflet are key second messengers in signaling cascades: when PI3-kinase is activated, it phosphorylates PIP₂ to PIP₃, recruiting Akt and other effectors to the membrane.
+
+Asymmetry is maintained by **flippases** (ATP-dependent enzymes that move specific lipids from outer to inner leaflet) and **scramblases** (which equilibrate both leaflets during apoptosis, eliminating asymmetry as a death signal). This active maintenance consumes ATP — maintaining even the passive structure of the membrane has a metabolic cost.
+
+From a bioinformatics perspective, lipidomics data is typically presented as outer/inner leaflet compositions, and tools like LipidMaps annotate lipid classes and their membrane locations. Understanding which lipid is on which side is necessary to interpret phospholipid signaling data correctly.
+</Depth>
+
 ## Membrane Proteins: The Interface Layer
 
 The lipid bilayer alone would make a perfect insulator. What makes the membrane functional is the protein layer embedded within and associated with it.
@@ -86,6 +98,20 @@ Because the Na⁺/K⁺-ATPase pump creates unequal ion distributions — more K�
 
 In a typical resting neuron, this potential is about **−70 mV** (millivolts). When a signal arrives, Na⁺ channels open, Na⁺ rushes in, the potential briefly reverses to +40 mV, and then K⁺ channels restore the resting state. This rapid flip is an **action potential** — the electrical impulse that travels down nerve fibers at up to 120 m/s.
 
+<Depth title="Ion channel gating: how channels switch between open and closed states">
+Ion channels are not simple holes — they're gated switches that open and close in response to specific stimuli. Understanding gating mechanisms explains both normal physiology and why ion channel mutations cause disease.
+
+**Voltage-gated channels** open in response to changes in membrane potential. The voltage sensor is typically a transmembrane segment containing multiple positively charged residues (arginine or lysine). When the membrane depolarizes, electrostatic force moves this segment, causing a conformational change that opens the pore. Voltage-gated Na⁺ channels (encoded by *SCN* genes) and K⁺ channels (encoded by *KCNQ*, *KCNH*, and others) drive the action potential.
+
+**Ligand-gated channels** open when a specific molecule binds — either extracellularly (like ACh binding nicotinic receptors) or intracellularly (like cAMP binding cyclic-nucleotide gated channels in photoreceptors). The binding event causes a conformational shift in the protein that directly opens the pore.
+
+**Mechanosensitive channels** (like Piezo1 and Piezo2) open in response to membrane stretch or deformation. They convert mechanical force into electrical signals — this is how touch receptors in skin and pressure sensors in blood vessels work.
+
+All voltage-gated channels have an additional state beyond open/closed: **inactivation**. After opening, the channel enters a transient inactivated state where it is closed and cannot reopen, even if the voltage stimulus persists. For voltage-gated Na⁺ channels, inactivation happens within milliseconds of opening — it's what terminates the depolarization phase of the action potential and prevents it from being sustained indefinitely.
+
+Mutations in ion channel genes (channelopathies) are the molecular basis of epilepsy, cardiac arrhythmias, and several myopathies. Many anticonvulsants (phenytoin, carbamazepine) and antiarrhythmics work by stabilizing the inactivated state of Na⁺ channels — blocking abnormally repetitive firing without eliminating normal signaling.
+</Depth>
+
 <Callout type="tip" title="The Hodgkin-Huxley model">
 The action potential was mathematically described by Alan Hodgkin and Andrew Huxley in 1952 using a set of differential equations modeling ion channel dynamics — work that earned them the Nobel Prize. Their equations are still used today in computational neuroscience and are among the most successful quantitative biological models ever built. If you ever work with neural simulations, you'll encounter them.
 </Callout>
@@ -111,3 +137,8 @@ When you work with genomic or transcriptomic data, membrane proteins require spe
 - **Channel electrophysiology data** is a distinct data type: time-series current recordings from patch-clamp experiments, requiring signal processing rather than sequence analysis
 
 The membrane is where the cell's logic meets the external world. Almost every clinically relevant cellular response — to drugs, hormones, pathogens, or neighboring cells — begins at the membrane.
+
+<Decoder
+  bio="The cell membrane is a selectively permeable lipid bilayer that controls what molecules enter and exit the cell. Embedded proteins act as channels, pumps, and receptors that manage transport and signal detection."
+  dev="The membrane is a network interface with a stateful firewall. Passive channels are open ports. Active pumps are rate-limited authenticated endpoints. Receptors are event listeners — they bind a specific ligand (message) and trigger an internal callback (signaling cascade). The whole cell communicates through this API layer."
+/>

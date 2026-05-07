@@ -52,6 +52,18 @@ Implicação prática: ao comparar genes homólogos entre espécies, a taxa de s
 
 A análise de dN/dS é usada para identificar proteínas sob seleção positiva (evoluindo rapidamente sob pressão adaptativa) e para testar se códons específicos em um alinhamento estão sob evolução adaptativa.
 
+<Depth title="Por que dN/dS > 1 é raro e o que realmente significa">
+ω > 1 (seleção positiva) é muito mais raro na prática do que as descrições em livros didáticos sugerem — e quando você o vê, requer interpretação cuidadosa. A razão pela qual é raro: um gene onde a maioria das mudanças de aminoácidos são benéficas não persiste por muito tempo com ω > 1. Uma vez que as variantes benéficas são fixadas, a pressão seletiva retorna à purificação. O que dN/dS realmente mede é a **média** em todos os sítios do gene e todos os ramos da filogenia — portanto, um gene que estava sob forte seleção positiva transitoriamente, ou em poucos sítios, terá ω < 1 ao longo de toda a proteína.
+
+É por isso que modelos específicos por sítio (PAML M7/M8, HyPhy FUBAR, MEME) superam as estimativas de ω de um gene inteiro. Eles permitem que ω varie entre as posições de códon, identificando o subconjunto de sítios com ω > 1 contra um fundo de seleção purificadora. A aplicação clássica: proteínas de superfície viral (hemaglutinina da influenza, gp120 do HIV) sob seleção de escape imune. O domínio de ligação ao receptor acumula mudanças de aminoácidos à medida que o sistema imune o reconhece; o núcleo estrutural interno permanece conservado (ω << 1 naquelas posições).
+
+Dois confundidores para monitorar na prática:
+- **Qualidade do alinhamento**: indels em um alinhamento produzem frameshifts no alinhamento de múltiplas sequências que geram sinais artificiais de dN > dS. Sempre filtre por alinhamentos sem gaps e em quadro antes da análise de dN/dS.
+- **Saturação em sítios sinônimos**: em sequências muito divergidas, dS pode saturar (múltiplos impactos por sítio significam que você subestima mudanças sinônimas), fazendo ω parecer artificialmente baixo. As correções de Jukes-Cantor ou Goldman-Yang abordam parcialmente isso, mas divergências muito profundas (por exemplo, comparando vertebrados a invertebrados) tornam a estatística não confiável.
+
+Uma abordagem complementar para detectar seleção em amostras populacionais: teste de McDonald-Kreitman. Ele compara a razão de variantes sinônimas para não sinônimas dentro de uma espécie (polimorfismos, principalmente neutros) para a mesma razão entre espécies (divergência, filtrada pela seleção). Uma proporção maior do que o esperado de divergência não sinônima em relação ao polimorfismo é o hallmark da evolução adaptativa — e este teste é independente de qualquer modelo de taxa de substituição.
+</Depth>
+
 ## Teoria de Coalescência: Olhando para Trás no Tempo
 
 Em vez de perguntar "para onde irá esse alelo?", podemos perguntar "quando todas as cópias desse alelo compartilharam um ancestral comum?" A **teoria de coalescência** modela a genealogia de cópias gênicas retroativamente no tempo.
@@ -143,3 +155,68 @@ Os conceitos evolutivos permeiam a bioinformática:
 - **Reconstrução de sequência ancestral**: inferindo a sequência de uma proteína ancestral para estudar a evolução da função
 
 A conservação filogenética é uma das linhas de evidência mais fortes para a patogenicidade de variantes: um aminoácido perfeitamente conservado em 100 espécies de vertebrados é muito provável de ser funcionalmente importante, e uma variante que o interrompe é provavelmente prejudicial.
+
+<Depth title="Como os escores de conservação são calculados e o que medem">
+PhyloP e GERP são os dois escores de conservação em nível de base mais amplamente utilizados na anotação de variantes — eles aparecem em quase todos os pipelines de anotação de VCF, mas medem coisas ligeiramente diferentes:
+
+**GERP (Perfil de Taxa Evolutiva Genômica)** calcula a taxa de substituição em cada posição através de um alinhamento de múltiplas sequências de ~30–35 mamíferos. A taxa observada é comparada à taxa neutra estimada a partir de sítios sinônimos quatro vezes degenerados (que são aproximadamente neutros). Um escore GERP RS (substituições rejeitadas) > 0 significa que a posição é mais conservada do que o esperado por acaso — substituições que teriam ocorrido sob evolução neutra foram "rejeitadas" pela seleção. GERP RS > 2 é comumente usado como limite para sítios conservados. Escores negativos indicam que a posição evoluiu mais rápido que o neutro (seleção positiva ou falta de restrição).
+
+**PhyloP** usa um modelo filogenético (o pacote PHAST) para calcular um teste de razão de verossimilhança de se a taxa observada de evolução em um sítio é consistente com a taxa neutra através da filogenia de entrada. Escores positivos indicam conservação; escores negativos indicam aceleração. Os escores PhyloP são mais dependentes do modelo do que o GERP, mas podem ser calculados sob modelos de substituição específicos e são sensíveis a padrões de seleção específicos de linhagem.
+
+**PhastCons** difere de ambos: em vez de pontuar bases individuais, ele pontua a probabilidade de que uma base pertença a um elemento conservado (um bloco conservado identificado por um modelo de Markov oculto de dois estados — conservado vs. não conservado). Ele captura o contexto regional.
+
+Notas práticas:
+- Os escores de conservação são treinados em alinhamentos entre espécies principalmente de sequências intrônicas e intergênicas; eles não são calibrados especificamente para regiões codificantes ou regulatórias. Uma posição não codificante conservada com GERP RS = 4 pode ser um elemento regulatório crítico — mas identificar o que ele regula requer evidências adicionais.
+- Na predição de patogenicidade de variantes, os escores de conservação são combinados com outras evidências em modelos de ensemble (REVEL, ClinPred, PrimateAI). Nenhum escore de conservação isolado deve ser a única base para a classificação de patogenicidade.
+- Para análise de genoma viral, as faixas de conservação de mamíferos padrão são inaplicáveis. A análise de conservação viral requer a construção de um alinhamento de múltiplas sequências específico de cepas virais relacionadas, depois calcular escores de conservação naquele alinhamento.
+</Depth>
+
+<Decoder
+  bio="A evolução por seleção natural é o acúmulo de variação hereditária filtrada pelo sucesso reprodutivo diferencial. Mutações geram variação; a seleção retém variantes benéficas; a deriva genética introduz aleatoriedade. A evolução não tem previsão — é uma busca local gulosa sobre paisagens de fitness."
+  dev="A evolução é um gradiente descendente estocástico rodando em paralelo em uma população. Cada organismo é uma solução candidata; reprodução com mutação é o passo de perturbação; fitness é a função de perda. A recombinação sexual é crossover — misturar dois genomas de alto fitness para explorar novas regiões do espaço de solução. A deriva genética é ruído que evita ficar preso em ótimos locais. O algoritmo está rodando há 3,8 bilhões de iterações sem condição de término."
+/>
+
+<Lab title="Algoritmo Genético: Evolução como Otimização" code={`# Evolução como otimização: um algoritmo genético simples.
+# Evoluímos uma população de strings de bases em direção a um alvo.
+
+import random
+random.seed(42)
+
+TARGET = "ATCGATCGTTACG"
+POP_SIZE = 20
+MUTATION_RATE = 0.05
+BASES = "ATCG"
+
+def fitness(seq):
+    return sum(a == b for a, b in zip(seq, TARGET))
+
+def mutate(seq):
+    return "".join(
+        b if random.random() > MUTATION_RATE else random.choice(BASES)
+        for b in seq
+    )
+
+def crossover(a, b):
+    point = random.randint(1, len(a) - 1)
+    return a[:point] + b[point:]
+
+population = ["".join(random.choice(BASES) for _ in TARGET) for _ in range(POP_SIZE)]
+
+for generation in range(50):
+    population.sort(key=fitness, reverse=True)
+    best = population[0]
+    if fitness(best) == len(TARGET):
+        print(f"Geração {generation:3}: RESOLVIDO -> {best}")
+        break
+    if generation % 10 == 0:
+        print(f"Geração {generation:3}: melhor={best}  fitness={fitness(best)}/{len(TARGET)}")
+    survivors = population[:POP_SIZE // 2]
+    offspring = [mutate(crossover(random.choice(survivors), random.choice(survivors)))
+                 for _ in range(POP_SIZE // 2)]
+    population = survivors + offspring
+else:
+    print(f"Geração final: {population[0]}  fitness={fitness(population[0])}/{len(TARGET)}")
+
+print()
+print("Cada geração: mutar + selecionar. Igual à seleção natural.")
+print("Alvo:", TARGET)`} />

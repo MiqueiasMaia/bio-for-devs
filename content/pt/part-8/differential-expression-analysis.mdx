@@ -71,6 +71,18 @@ O DESeq2 ajusta uma curva: dispersão como função da expressão média (a "ten
 
 Esse encolhimento é uma forma de regularização — exatamente o mesmo princípio que a regressão Ridge. Reduz a variância na estimativa ao custo de introduzir algum viés, mas o efeito líquido no desempenho do teste é fortemente positivo.
 
+<Depth title="Por que o encolhimento da dispersão é o insight central no DESeq2 e edgeR">
+O problema fundamental com a estimativa de dispersão por gene a partir de n=3 replicatas é a variância: a variância intra-grupo de um gene é estimada a partir de apenas 2 graus de liberdade. Essa estimativa é altamente incerta — poderia facilmente ser 2× muito alta ou 2× muito baixa apenas por amostragem. Quando você constrói um teste estatístico em cima de uma estimativa de variância incerta, obtém inflação: alguns genes com tamanhos de efeito verdadeiramente modestos serão sinalizados como significativos porque sua variância aconteceu de ser subestimada.
+
+O encolhimento empírico Bayesiano no DESeq2 e edgeR resolve isso tratando a dispersão por gene como proveniente de uma **distribuição prior** estimada de todos os genes no experimento. A lógica: em 20.000 genes, você observa que genes com contagem média ~50 tipicamente têm dispersão na faixa [0,05, 0,3], com a maioria caindo próximo de 0,1. Um gene cuja estimativa de dispersão por gene é 2,0 (longe do prior) provavelmente é um outlier devido ao ruído de amostragem, não biologia real. O encolhimento puxa sua estimativa em direção à média do prior.
+
+Matematicamente, isso é uma **posterior empírica Bayesiana**: a estimativa final de dispersão é uma combinação ponderada dos próprios dados do gene e do prior. O peso dado ao prior aumenta à medida que a estimativa por gene é menos confiável (menos replicatas, menor contagem). Essa ponderação adaptativa é a parte "empírica" — o prior é ajustado a partir dos próprios dados, não especificado antecipadamente.
+
+A consequência prática é marcante: em uma simulação com n=3, o encolhimento empírico Bayesiano reduz a taxa de falsos positivos em aproximadamente 5–10× em comparação com o uso de estimativas de dispersão por gene sem encolhimento. O ganho de poder também é substancial — o encolhimento em direção ao prior realmente aumenta o poder para genes onde a variância por gene foi superestimada.
+
+Uma sutileza que vale a pena saber: o DESeq2 realiza o encolhimento da dispersão em espaço logarítmico, ajustando a tendência média-dispersão em um gráfico log-log. Isso é apropriado porque a dispersão varia em várias ordens de magnitude entre os genes — um modelo linear seria mal especificado. A curva de tendência resultante (visível em `plotDispEsts()`) deve seguir a nuvem de estimativas por gene do canto superior esquerdo (alta contagem, baixa dispersão) para o inferior direito... se sua curva for plana ou invertida, algo está errado com os dados de entrada.
+</Depth>
+
 ## Fluxo de Trabalho do DESeq2
 
 ```
@@ -208,3 +220,15 @@ Para padrões periódicos (ritmos circadianos), `RAIN` e `JTK_CYCLE` usam testes
 **Filtragem de baixa contagem manual**: a filtragem independente do DESeq2 é automática, mas filtrar manualmente antes da análise (por exemplo, manter apenas genes com CPM > 1 em pelo menos 3 amostras) garante que você analise genes com evidências de expressão em pelo menos algumas amostras.
 
 **A interpretação biológica requer contexto**: 500 genes diferencialmente expressos é o início, não a resposta. Próximos passos: enriquecimento de vias, análise de rede, validação dos principais candidatos, integração com outros tipos de dados (ATAC-seq para elementos regulatórios, expressão de proteínas para confirmação funcional).
+
+<Depth title="A etapa de filtragem independente e por que remover genes de baixa contagem melhora o poder">
+A filtragem independente do DESeq2 é uma das características mais contraintuitivas para os novatos: remover genes da consideração — antes mesmo de testar — realmente aumenta o poder estatístico. A lógica está enraizada no framework de correção de testes múltiplos.
+
+Quando você aplica Benjamini-Hochberg a q=0,05 em m testes, o p-valor limiar que se qualifica como significativo é aproximadamente p_max ≈ 0,05 × k / m, onde k é o número real de descobertas. Cada hipótese nula adicional (gene de baixa contagem com zero poder para ser detectado) adicionada ao pool de testes requer que o limiar se torne mais rigoroso para manter o controle de FDR. Ao incluir 3.000 genes essencialmente não testáveis (contagem média < 1), você está consumindo orçamento de correção sem contribuir com verdadeiros positivos — o que significa que os genes testáveis restantes devem superar uma barra mais alta.
+
+A qualificação "independente" é crítica para a validade estatística. O critério de filtro — contagem média — deve ser **independente da estatística de teste sob a hipótese nula**. A contagem média não está correlacionada com se um gene é diferencialmente expresso quando o efeito verdadeiro é zero (um gene com contagem = 5 em todas as amostras tem baixa contagem média, mas definitoriamente não é diferencialmente expresso). Essa propriedade de independência garante que a filtragem não envolva viés na distribuição de p-valores dos testes restantes — não é o mesmo que selecionar genes com p-valores "interessantes" e então testar apenas esses.
+
+Isso contrasta com a filtragem por variância ou fold change (que correlacionam com a estatística de teste sob a nula) e, portanto, inflam o erro tipo I se aplicada antes do teste. Sempre filtre pela contagem média ou pela amplitude de expressão (fração de amostras com expressão detectável), nunca por fold change ou variância, se quiser que a filtragem seja estatisticamente válida.
+
+Na prática: o DESeq2 seleciona automaticamente o limiar de contagem média que maximiza o número de rejeições. Você pode examinar esse limiar (impresso no resumo dos resultados) e pode substituí-lo via `filterThreshold`. Para conjuntos de dados com muito poucas replicatas, aumentar o limiar (mantendo apenas genes com contagem média > 10) frequentemente aumenta substancialmente o número de genes significativos ao apertar a correção.
+</Depth>

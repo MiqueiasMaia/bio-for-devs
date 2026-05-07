@@ -41,6 +41,18 @@ Amplitude do sinal: 10–100 μV. Conteúdo de frequência: principalmente 0,1�
 
 **O que o EEG mede?** Principalmente as correntes pós-sinápticas síncronas (não os spikes) de grandes conjuntos corticais. Os potenciais de ação são muito breves e assíncronos para produzir sinais detectáveis no couro cabeludo. Fontes profundas (hipocampo, tronco cerebral) são difíceis de detectar porque o sinal se atenua com a distância e é borrado pelo crânio (que é um condutor elétrico ruim).
 
+<Depth title="Condução de volume e o problema do eletrodo de referência no EEG">
+Cada canal de EEG registra uma diferença de voltagem **entre** um eletrodo ativo e um eletrodo de referência. A escolha da referência não é neutra — ela determina qual estrutura você vê nos dados. Esquemas comuns de referência:
+
+- **Mastóides ligados**: média de dois eletrodos atrás das orelhas. Aproximadamente neutro para estudos de assimetria hemisférica, mas os mastóides captura alguns sinais neurais do córtex temporal e músculos.
+- **Referência média**: subtrair a média de todos os sinais de eletrodos. Funciona bem para arrays densos (64+ canais) onde a média espacial aproxima zero potencial. Falha para arrays esparsos — se um hemisfério tem um sinal grande, subtrair a média contamina todos os canais.
+- **Laplaciano (CSD)**: computa a segunda derivada espacial do potencial do couro cabeludo, agindo como um filtro passa-alta espacial. Enfatiza fontes locais e superficiais; elimina em grande parte os sinais conduzidos por volume de fontes distantes. Útil para BCIs de imagem motora onde você quer localizar sinais lateralizados do córtex motor.
+
+A **condução de volume** é a propagação de correntes elétricas através de tecido condutor. Como a cabeça é um condutor de volume (embora inomogêneo — cérebro, LCR, crânio, couro cabeludo têm condutividades diferentes), qualquer fonte neural cria um potencial espacialmente espalhado em todos os eletrodos simultaneamente. Um foco de convulsão no lobo temporal direito produz potenciais mensuráveis em cada eletrodo do couro cabeludo, diminuindo com a distância. Isso significa que os canais de EEG não são independentes — eles compartilham quantidades substanciais de sinal comum. A Análise de Componentes Independentes (ICA) explora essa estrutura: ela encontra filtros espaciais (componentes) que maximizam a independência estatística, desmisturando efetivamente os sinais de fontes superpostos.
+
+Para praticantes de processamento de sinais: o problema de condução de volume é por que você nunca deve interpretar canais de EEG individualmente sem análise de fontes. O sinal "frontal" no canal Fp1 contém contribuições de fontes frontais, temporais e occipitais simultaneamente. Métodos de localização de fontes (LORETA, beamforming) modelam o problema direto (como as fontes projetam para os eletrodos) e o invertem — computacionalmente caro, mas necessário para qualquer afirmação espacial sobre geradores neurais.
+</Depth>
+
 ### Bandas de Frequência do EEG
 
 A estrutura oscilatória do EEG carrega informação interpretável:
@@ -122,6 +134,16 @@ Cada modalidade produz dados com propriedades características que determinam an
 | **Comparações múltiplas** | ~64–256 canais | ~50.000 voxels | ~500–5000 neurônios |
 
 O problema de comparações múltiplas é grave em dados cerebrais: testar 50.000 voxels ou 5000 neurônios com p < 0,05 produz ~2500 ou ~250 falsos positivos por acaso. Correções (FWE, FDR, teste de permutação) são essenciais.
+
+<Depth title="Não-estacionaridade em séries temporais neurais: por que a análise em janelas importa">
+Os sinais neurais são **não-estacionários** — suas propriedades estatísticas (média, variância, composição espectral) mudam ao longo do tempo. O estado oscilatório do cérebro muda com atenção, sonolência, engajamento na tarefa e dinâmicas geradas internamente. Isso cria uma incompatibilidade fundamental com métodos de análise espectral (FFT, densidade espectral de potência) que assumem estacionaridade durante a janela de análise.
+
+A Transformada de Fourier de Tempo Curto (STFT) aborda isso computando espectros em janelas sobrepostas (por exemplo, janelas de 1 segundo, avançando a cada 500 ms). A **representação tempo-frequência** resultante (espectrograma) mostra como o conteúdo de frequência evolui ao longo do tempo. A escolha do comprimento da janela envolve um trade-off tempo-frequência: janelas longas fornecem alta resolução de frequência, mas baixa resolução temporal; janelas curtas resolvem o tempo, mas borram as frequências.
+
+A **análise de wavelet** (especificamente a wavelet de Morlet) resolve esse trade-off de forma adaptativa: em altas frequências, a wavelet é estreita no tempo (boa resolução temporal, resolução de frequência moderada); em baixas frequências, ela é mais larga (melhor resolução de frequência, resolução temporal moderada). Isso corresponde às propriedades do sinal cerebral: as oscilações gama (~40 Hz) precisam de resolução temporal para rastrear modulações rápidas; as oscilações delta (~2 Hz) precisam de resolução de frequência para se distinguir do teta.
+
+O problema de estacionaridade também afeta a análise de conectividade. Quando você computa a correlação entre dois canais de EEG ao longo de 10 minutos de gravação, está assumindo que a correlação é estável durante todo o período. Na prática, a conectividade flutua em uma escala de tempo de segundos a minutos — particularmente em dados de estado de repouso onde a rede de modo padrão e as redes task-positive se anticorrelam, mas não em todos os momentos. Os métodos de **conectividade funcional dinâmica** usam correlações de janelas deslizantes ou modelos de Markov ocultos para rastrear essas flutuações, mas sua interpretação estatística é complicada pelo fato de que janelas de dados neurais não são observações independentes.
+</Depth>
 
 ## Aplicações Clínicas
 

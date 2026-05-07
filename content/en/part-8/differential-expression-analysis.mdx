@@ -71,6 +71,18 @@ DESeq2 fits a curve: dispersion as a function of mean expression (the "dispersio
 
 This shrinkage is a form of regularization — exactly the same principle as Ridge regression. It reduces variance in the estimate at the cost of introducing some bias, but the net effect on test performance is strongly positive.
 
+<Depth title="Why dispersion shrinkage is the key insight in DESeq2 and edgeR">
+The fundamental problem with per-gene dispersion estimation from n=3 replicates is variance: a gene's within-group variance is estimated from only 2 degrees of freedom. This estimate is highly uncertain — it could easily be 2× too high or 2× too low by sampling alone. When you build a statistical test on top of an uncertain variance estimate, you get inflation: some genes with truly modest effect sizes will be flagged as significant because their variance happened to be underestimated.
+
+The empirical Bayes shrinkage in DESeq2 and edgeR solves this by treating the per-gene dispersion as drawn from a **prior distribution** estimated from all genes in the experiment. The logic: across 20,000 genes, you observe that genes with mean count ~50 typically have dispersion in the range [0.05, 0.3], with most falling near 0.1. A gene whose per-gene dispersion estimate is 2.0 (far from the prior) is likely an outlier due to sampling noise, not true biology. The shrinkage pulls its estimate toward the prior mean.
+
+Mathematically, this is an **empirical Bayes posterior**: the final dispersion estimate is a weighted combination of the gene's own data and the prior. The weight given to the prior increases as the per-gene estimate is less reliable (fewer replicates, lower count). This adaptive weighting is the "empirical" part — the prior is fit from the data itself, not specified in advance.
+
+The practical consequence is stark: in a simulation with n=3, empirical Bayes shrinkage reduces the false positive rate by roughly 5–10× compared to using per-gene dispersion estimates without shrinkage. The power gain is also substantial — shrinkage toward the prior actually increases power for genes where the per-gene variance was overestimated.
+
+A subtlety worth knowing: DESeq2 performs dispersion shrinkage in log space, fitting the mean-dispersion trend on a log-log plot. This is appropriate because dispersion varies over several orders of magnitude across genes — a linear model would be poorly specified. The resulting trend curve (visible in `plotDispEsts()`) should follow the cloud of per-gene estimates from upper-left (high-count, low-dispersion) to lower-right... if your curve is flat or inverted, something is wrong with the input data.
+</Depth>
+
 ## DESeq2 Workflow
 
 ```
@@ -208,3 +220,15 @@ For periodic patterns (circadian rhythms), `RAIN` and `JTK_CYCLE` use non-parame
 **Surpassing the low-count filter manually**: DESeq2's independent filtering is automatic, but manually filtering before analysis (e.g., keeping only genes with CPM > 1 in at least 3 samples) ensures you analyze genes with evidence of expression in at least some samples.
 
 **Biological interpretation requires context**: 500 differentially expressed genes is the start, not the answer. Next steps: pathway enrichment, network analysis, validation of top candidates, integration with other data types (ATAC-seq for regulatory elements, protein expression for functional confirmation).
+
+<Depth title="The independent filtering step and why removing low-count genes improves power">
+DESeq2's independent filtering is one of the more counterintuitive features for newcomers: removing genes from consideration — before even testing — actually increases statistical power. The logic is rooted in the multiple testing correction framework.
+
+When you apply Benjamini-Hochberg at q=0.05 over m tests, the threshold p-value that qualifies as significant is approximately p_max ≈ 0.05 × k / m, where k is the actual number of findings. Every additional null hypothesis (low-count gene with zero power to be detected) added to the testing pool requires the threshold to shift more stringent to maintain FDR control. By including 3,000 essentially untestable genes (mean count < 1), you are consuming correction budget without contributing any true positives — meaning the remaining testable genes must clear a higher bar.
+
+The "independent" qualification is critical for statistical validity. The filter criterion — mean count — must be **independent of the test statistic under the null hypothesis**. Mean count is not correlated with whether a gene is differentially expressed when the true effect is zero (a gene with count = 5 in all samples has low mean count but is not differentially expressed by definition). This independence property guarantees that filtering does not bias the p-value distribution of the remaining tests — it is not the same as selecting genes with "interesting" p-values and then testing only those.
+
+This contrasts with filtering on variance or fold change (which DO correlate with the test statistic under the null) and therefore inflate type I error if applied before testing. Always filter on mean count or on expression breadth (fraction of samples with detectable expression), never on fold change or variance, if you want the filtering to be statistically valid.
+
+In practice: DESeq2 automatically selects the mean count threshold that maximizes the number of rejections. You can examine this threshold (printed in the results summary) and can override it via `filterThreshold`. For datasets with very few replicates, raising the threshold further (keeping only genes with mean count > 10) often substantially increases the number of significant genes by tightening the correction.
+</Depth>

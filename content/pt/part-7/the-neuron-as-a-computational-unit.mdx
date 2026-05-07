@@ -77,6 +77,16 @@ dn/dt = α_n(V)(1-n) - β_n(V)n   [portão de ativação do K]
 
 Onde m, h, n são variáveis de porta (probabilidades de a porta estar aberta), e as funções α/β são constantes de taxa dependentes de voltagem determinadas empiricamente. Isso foi um marco na biologia quantitativa — um modelo matemático que previu com precisão o comportamento biológico a partir de princípios físicos.
 
+<Depth title="Por que o modelo Hodgkin-Huxley é uma lição de engenharia de software">
+O modelo HH é um sistema de EDOs acopladas onde cada variável realimenta as outras — exatamente a estrutura de um loop de eventos reativo. As variáveis de porta m, h, n não são flags binários; são **probabilidades contínuas** que evoluem de acordo com cinéticas dependentes de voltagem. Isso torna o neurônio um sistema dinâmico com comportamento rico e dependente de histórico que não pode ser capturado por uma simples função de limiar.
+
+Cada variável de porta tem duas constantes de taxa: α (taxa de abertura) e β (taxa de fechamento), ambas funções do potencial de membrana V. Essas foram ajustadas empiricamente a dados de voltage-clamp do axônio gigante de lula — Hodgkin e Huxley literalmente mediram a velocidade de abertura e fechamento dos canais em dezenas de níveis de voltagem e ajustaram curvas paramétricas. As funções α(V) e β(V) resultantes parecem arbitrárias, mas codificam biofísica real.
+
+Um detalhe crítico: o termo m³h para a condutância de Na⁺ significa que **três portões de ativação independentes E um portão de inativação** devem estar no estado correto simultaneamente para que o Na⁺ flua. Essa dependência cúbica cria o limiar abrupto: ligeiramente abaixo do limiar, a probabilidade de todos os três portões de ativação estarem abertos simultaneamente é muito pequena. Ligeiramente acima do limiar, essa probabilidade explode de forma não linear. Isso não é metafórico — os canais iônicos são máquinas moleculares estocásticas, e as equações macroscópicas do HH emergem da média sobre muitos desses canais estocásticos.
+
+O modelo HH continua sendo o padrão ouro para simulação de neurônio único. Modelos mais simples (integra-e-dispara, Izhikevich) são usados quando se quer milhares de neurônios em vez de precisão biofísica. O trade-off é sempre o mesmo que você enfrenta no software: fidelidade versus custo computacional.
+</Depth>
+
 ## Transmissão Sináptica: Comunicação Entre Neurônios
 
 Os neurônios se comunicam nas **sinapses** — junções especializadas entre o terminal pré-sináptico (botão axonal) e a membrana pós-sináptica (dendrito ou soma).
@@ -122,6 +132,16 @@ Neurônios reais realizam computações mais sofisticadas do que o simples integ
 
 **Circuitos inibitórios**: interneurônios locais (neurônios inibitórios) moldam a resposta de neurônios excitatórios. A inibição feedforward (estimulação → neurônio excitatório E interneurônio inibitório → neurônio inibitório suprime o excitatório) cria janelas temporais precisas para integração. A inibição feedback limita a taxa de disparo e cria dinâmicas oscilatórias.
 
+<Depth title="Spikes dendríticos e o neurônio único como rede profunda">
+A afirmação de que "um único neurônio é apenas uma soma ponderada mais limiar" foi derrubada experimentalmente nos anos 1990–2000. Neurônios piramidais no córtex têm dendritos de 500–1000 μm de comprimento, repletos de canais dependentes de voltagem de Na⁺, Ca²⁺ e NMDA. Esses canais permitem **spiklets dendríticos locais** — potenciais regenerativos que amplificam entradas chegando a um ramo específico sem necessariamente se propagar para o soma.
+
+A implicação funcional é clara: um único neurônio piramidal pode implementar **operações não lineares específicas de entrada** ao longo de sua árvore dendrítica. Entradas no ramo A e no ramo B não são simplesmente somadas antes de chegar ao soma; cada ramo realiza sua própria computação local. O trabalho teórico de Poirazi e colaboradores (2003) mostrou que um neurônio piramidal com dendritos ativos é computacionalmente equivalente a uma rede neural de duas camadas — não um perceptron de camada única.
+
+Trabalhos mais recentes de Gidon et al. (2020) demonstraram que ramos dendríticos individuais em neurônios corticais humanos podem produzir spikes graduados mediados por cálcio que implementam lógica XOR isoladamente. Essa é uma capacidade que requer pelo menos uma camada oculta em uma rede artificial, mas ocorre dentro de um único compartimento de um único neurônio biológico.
+
+Para a comunidade de conectômica e ML, isso tem uma implicação direta: diagramas de fiação sozinhos (quem se conecta a quem) são insuficientes para prever a computação neural. A distribuição subcelular de entradas na árvore dendrítica — quais ramos recebem quais entradas — determina qual computação ocorre. Isso é uma forma de **memória codificada em geometria espacial** que não tem análogo óbvio em arquiteturas padrão de redes neurais artificiais.
+</Depth>
+
 ## Tipos de Neurônios
 
 O sistema nervoso contém centenas de tipos celulares distintos. Distinções-chave:
@@ -142,3 +162,8 @@ Entender neurônios reais explica tanto por que as redes neurais artificiais fun
 - A biologia usa representações esparsas (poucos neurônios ativos em qualquer momento); ANNs são tipicamente densas
 
 Essas diferenças motivam o trabalho contínuo em computação neuromórfica e regras de aprendizado biologicamente plausíveis — e explicam por que o cérebro permanece uma prova de existência computacionalmente interessante de abordagens muito diferentes para a inteligência de máquina.
+
+<Decoder
+  bio="Um neurônio integra milhares de entradas sinápticas — excitatórias e inibitórias — e dispara um potencial de ação quando a entrada somada ultrapassa um limiar. Os neurônios se comunicam através da sinapse: neurotransmissores liberados do terminal axonal ligam receptores no dendrito do próximo neurônio."
+  dev="Um neurônio é um integrador com vazamento com um gatilho de limiar — o perceptron biológico. Entradas excitatórias são pesos positivos, entradas inibitórias são pesos negativos. O potencial de membrana é a soma ponderada em execução; o limiar do potencial de ação é a função de ativação. A plasticidade sináptica (aprendizado hebbiano) ajusta os pesos com base na co-ativação — o passo biológico de retropropagação. Um único neurônio é trivial; ~86 bilhões deles formam uma rede que escreve poesia e resolve equações diferenciais."
+/>

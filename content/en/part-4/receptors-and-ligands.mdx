@@ -80,6 +80,16 @@ Nuclear receptors include: estrogen receptor (ER), androgen receptor (AR), gluco
 
 ER is the target of tamoxifen and aromatase inhibitors in breast cancer. AR is the target of enzalutamide in prostate cancer. GR is the target of glucocorticoids (dexamethasone) in inflammation. Nuclear receptors are among the most tractable drug targets because the ligand-binding domain is well-defined.
 
+<Depth title="GPCR structural biology and why the 7TM fold enables such ligand diversity">
+GPCRs are structurally remarkable: ~800 evolutionarily related proteins that use a conserved 7-helix transmembrane bundle to detect ligands ranging from a single photon (rhodopsin) to large glycoprotein hormones (TSH receptor, FSH receptor) to lipids (S1P receptors) to odorant molecules (olfactory receptors). How can one fold accommodate such diversity?
+
+The answer lies in what varies versus what is conserved. The **transmembrane helices** and **intracellular loops** (the G protein-coupling surface) are highly conserved — every GPCR uses roughly the same mechanism to activate its G protein. What varies enormously is the **extracellular surface**: the extracellular loops and the N-terminal domain. Small molecule ligands (biogenic amines, lipids) bind within the transmembrane bundle between the helices. Large ligands (glycoprotein hormones, chemokines) interact primarily with the extracellular domains and just touch the top of the transmembrane domain to trigger activation.
+
+The conformational change upon ligand binding is a subtle rotation and translation of transmembrane helix 6 (~3–4 Å movement at the cytoplasmic face), which opens a cavity that accommodates the Gα subunit. This was directly imaged in 2011 (Rasmussen et al., Nature) — the first crystal structure of an active GPCR in complex with a G protein. The structure confirmed a decades-old biochemical model and enabled structure-based drug design.
+
+**GPCR bias** — the observation that different agonists can preferentially activate G protein signaling vs. β-arrestin signaling from the same receptor — has become therapeutically important. Biased agonists at the µ-opioid receptor that activate G protein (analgesia) but not β-arrestin (respiratory depression, constipation) were a major goal of pain drug development, though clinical data on whether bias translates to a therapeutic window have been mixed.
+</Depth>
+
 ## Receptor Kinetics and Dose-Response
 
 The quantitative relationship between ligand concentration and receptor response follows **saturation binding** kinetics:
@@ -112,6 +122,20 @@ Receptors don't remain active indefinitely. After sustained ligand exposure:
 
 This is the molecular basis of **drug tolerance**: prolonged receptor stimulation by a drug leads to desensitization and downregulation, requiring higher doses for the same effect. It underlies tolerance to opioids, benzodiazepines, and many other drugs.
 
+<Depth title="Receptor cooperativity and Hill coefficient: decoding the dose-response curve shape">
+The simple hyperbolic dose-response curve `Fraction occupied = [L] / (Kd + [L])` assumes independent binding of ligand to equivalent receptor sites. Real receptors often deviate from this — either showing **cooperativity** (one binding event changes the affinity of subsequent binding) or **heterogeneous receptor populations**.
+
+The **Hill equation** generalizes the dose-response curve: `Fraction occupied = [L]^n / (K^n + [L]^n)`, where `n` is the Hill coefficient.
+
+- `n = 1`: independent binding (simple hyperbola)
+- `n > 1`: **positive cooperativity** — binding of the first ligand molecule increases affinity for subsequent ones. The dose-response curve is sigmoidal (steeper than hyperbolic). Classic example: hemoglobin binding O₂ (n ≈ 2.8 in the physiological range)
+- `n < 1`: **negative cooperativity** — first binding decreases subsequent affinity. Rare but seen in some insulin receptor binding kinetics
+
+Cooperativity matters for signaling because it creates **ultrasensitivity** — a steeper response threshold. A system with n = 2 switches from 10% to 90% activation over a 9-fold change in ligand concentration, versus an 81-fold change for n = 1. This ultrasensitivity is used in switch-like cellular decisions (e.g., the cooperative activation of the SAC spindle assembly checkpoint, MAP kinase activation cascades).
+
+In drug development, the Hill coefficient is practically important: a flat dose-response curve (n < 1) means the drug effect increases slowly with dose (wide therapeutic window but potentially weak efficacy), while a steep curve (n > 1) means a narrow concentration range separates ineffectiveness from full effect — requiring careful dose control.
+</Depth>
+
 ## Receptor Expression in Bioinformatics
 
 Receptor biology intersects bioinformatics at several points:
@@ -123,5 +147,10 @@ Receptor biology intersects bioinformatics at several points:
 **Ligand-receptor interaction analysis**: tools like CellChat, NicheNet, and LIANA infer cell-cell communication from single-cell data by identifying which cells express complementary ligands and receptors. This reveals how cells in a tumor microenvironment or developing tissue communicate.
 
 **GPCR databases**: GPCRdb provides structural, pharmacological, and sequence data for all GPCRs. The Drugbank and ChEMBL databases link receptors to known drugs and pharmacological activities.
+
+<Decoder
+  bio="Receptors are membrane proteins that bind specific ligands with high selectivity, triggering conformational changes that initiate intracellular signaling. The receptor-ligand interaction is governed by binding affinity — the tighter the fit, the lower the concentration needed to activate the receptor."
+  dev="A receptor is a typed event listener with an authentication layer. The ligand is the only message with the right key; everything else is ignored. Binding affinity is the signal-to-noise ratio: high affinity means the receptor fires at low ligand concentrations (sensitive), low affinity requires flooding the receptor (blunt). Receptor downregulation after sustained activation is automatic rate limiting — the system desensitizes to prevent runaway signaling."
+/>
 
 The receptor-ligand interaction landscape is dense with clinically relevant biology — understanding it provides the mechanistic foundation for interpreting drug effects, cell type behaviors, and intercellular communication in complex tissues.

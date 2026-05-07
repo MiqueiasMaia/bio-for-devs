@@ -32,6 +32,16 @@ Duas soluções principais:
 
 FDR em q=0,05 significa que 5% dos seus resultados chamados de significativos são esperados como falsos positivos. Isso é apropriado para análise exploratória onde você quer encontrar sinais reais para acompanhamento, ao custo de alguns falsos positivos.
 
+<Depth title="Como o procedimento Benjamini-Hochberg realmente funciona — e quando ele falha">
+O procedimento BH é elegantemente simples: ordene seus m p-valores em ordem crescente, encontre o maior rank k tal que p(k) ≤ k × q / m, e declare os testes 1 a k significativos. A garantia é que o FDR **esperado** ≤ q quando as estatísticas de teste são independentes ou têm dependência de regressão positiva (PRDS), o que cobre a maioria dos cenários biológicos.
+
+A palavra-chave é "esperado". Em um único experimento com 200 genes significativos a q=0,05, você espera que 10 sejam falsos positivos — mas poderia facilmente ter 0 ou 30. O FDR é uma propriedade do comportamento de longo prazo do procedimento, não uma declaração sobre qualquer experimento individual. Esta é uma diferença conceitual crítica em relação aos intervalos de confiança, que têm uma garantia frequentista por aplicação.
+
+O BH falha sob **correlação negativa entre testes**, que pode ocorrer quando o pool de hipóteses nulas é dominado por testes correlacionados (por exemplo, testar SNPs correlacionados no mesmo bloco LD em muitos indivíduos). Nesse caso, o procedimento Benjamini-Yekutieli (BY) é a alternativa conservadora: substitua q/m por q / (m × Σ1/i), o que é muito mais conservador. Na prática, a maioria das análises de genômica usa BH e aceita o comportamento levemente liberal sob correlação como uma aproximação tolerável.
+
+Um problema mais sutil: o BH assume que os p-valores sob a nula são uniformemente distribuídos em [0, 1]. Se sua estatística de teste tiver a distribuição errada (por exemplo, você usou um teste t em dados de contagem, ou não levou em conta a superdispersão), os p-valores nulos não serão uniformes — alguns serão anti-conservadores (acumulam próximos a 0) e você terá FDR inflado além de q. Sempre verifique seu histograma de p-valores: um teste bem calibrado deve mostrar uma distribuição plana para p-valores não significativos com enriquecimento próximo a 0 para verdadeiros positivos. Um pico próximo a 1 indica testes excessivamente conservadores; qualquer distribuição não plana no corpo indica descalibração.
+</Depth>
+
 <Callout type="info" title="Por que o FDR importa tanto">
 Em uma análise de expressão diferencial do DESeq2 com 20.000 genes, aplicar Bonferroni exigiria p < 2,5×10⁻⁶ para ser significativo. Isso pode deixar você com zero achados mesmo quando centenas de genes realmente mudam.
 
@@ -80,6 +90,18 @@ Os testes estatísticos assumem que as observações são independentes. Os dado
 **Efeitos de lote**: amostras processadas em laboratórios diferentes, em dias diferentes, ou com lotes de reagentes diferentes se agruparão por lote em vez de biologia. Ferramentas de correção de efeito de lote (ComBat, limma::removeBatchEffect) ou matrizes de design que incluem o lote como covariável são essenciais.
 
 **Replicatas técnicas vs. biológicas**: sequenciar a mesma biblioteca de RNA duas vezes (replicata técnica) fornece dados altamente correlacionados — não duas observações independentes. Apenas replicatas biológicas (diferentes pacientes, diferentes animais, diferentes poços de células) fornecem observações verdadeiramente independentes. Um estudo com 10 replicatas técnicas e nenhuma replicata biológica tem n=1, independentemente da profundidade de sequenciamento.
+
+<Depth title="Pseudoreplicação: o pecado estatístico mais comum na biologia">
+A pseudoreplicação ocorre quando observações estatisticamente não independentes são tratadas como independentes, inflando o tamanho aparente da amostra. É generalizada na biologia e foi citada como um dos principais contribuintes para a crise de replicação.
+
+O caso canônico: um pesquisador cultiva células em 3 poços por condição e mede a expressão gênica. Ele tem 3 replicatas biológicas — adequado para um estudo piloto. Mas então ele divide cada poço e mede 10 subamostras por poço. Relatar "n=30 por condição" trata as 30 medições como independentes quando elas compartilham toda a variabilidade biológica dos 3 poços. O verdadeiro n ainda é 3; as medições extras reduzem o ruído técnico dentro dos poços, mas não adicionam informação biológica independente.
+
+A análise correta usa um **modelo de efeitos mistos** ou uma abordagem de dois estágios: calcular a média dentro dos poços primeiro (dando n=3 por condição), depois testar as médias no nível dos poços. O modelo misto atinge o mesmo resultado de forma mais flexível modelando explicitamente o poço como um efeito aleatório.
+
+A pseudoreplicação é especialmente insidiosa em experimentos com animais: imagear 10 neurônios por camundongo em 5 camundongos e tratar neurônios como a unidade de análise dá n=50 — mas se você se importa com a população de camundongos, a unidade é o camundongo (n=5). As medições no nível do neurônio estimam a variabilidade dentro do camundongo, não a variabilidade entre camundongos. Para muitas perguntas (este medicamento altera a atividade neural?), o camundongo é a unidade correta; para perguntas sobre variabilidade de codificação neural, o nível do neurônio é apropriado. Errar isso muda tanto o denominador da sua estatística t quanto a pergunta biológica que você está realmente respondendo.
+
+Uma heurística útil: pergunte "se eu fosse replicar este experimento com um conjunto completamente novo de animais/pacientes/culturas, o que eu precisaria adicionar para ter uma nova observação independente?" A resposta define a unidade de replicação.
+</Depth>
 
 ## Variáveis de Confusão
 

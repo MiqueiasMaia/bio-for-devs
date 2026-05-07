@@ -70,6 +70,19 @@ An antibody is a Y-shaped glycoprotein with:
 
 The variable domains contain **CDRs (Complementarity Determining Regions)** — hypervariable loops that directly contact the antigen. CDR3 is the most diverse; in B cells, it's the site of somatic hypermutation.
 
+<Depth title="How somatic hypermutation and affinity maturation generate high-affinity antibodies">
+Affinity maturation is a Darwinian process running in miniature inside the germinal center — a microstructure that forms in lymph node follicles within days of antigen exposure. The mechanics work as follows:
+
+Activation-induced cytidine deaminase (AID) converts cytosine to uracil in the variable regions of rearranged immunoglobulin genes. DNA repair machinery processes these lesions, but with deliberately low fidelity — introducing point mutations at a rate ~10⁶-fold higher than the background genomic mutation rate. This targeted hypermutation is confined to the V(D)J region and does not spread to the constant domains or the rest of the genome.
+
+The resulting B cell variants compete for access to follicular dendritic cells (FDCs), which display intact antigen at low concentration. B cells that have acquired mutations increasing antigen-binding affinity capture more antigen from FDCs and receive stronger survival signals; B cells with reduced affinity die by apoptosis. Multiple rounds of mutation and selection over 1–3 weeks increase antibody affinity by 3–4 orders of magnitude relative to the initial BCR.
+
+Three computational implications:
+- **BCR-seq in germinal centers** captures the evolutionary trajectory: sequences sorted by their CDR3 hamming distance from inferred germline reveal the mutation landscape and which positions are under positive selection.
+- **AID off-target activity** in germinal center B cells is a known driver of B cell lymphomas (diffuse large B cell lymphoma, Burkitt lymphoma) — AID can deaminate off-target loci including oncogenes like MYC and BCL6.
+- **Antibody engineering** pipelines (display technologies like phage display or yeast display) deliberately mimic this process in vitro — random mutagenesis of CDRs followed by selection against target antigen — to generate therapeutic antibodies with affinities beyond what natural evolution achieves.
+</Depth>
+
 **Antibody classes (isotypes)**:
 | Class | Location/Function |
 |---|---|
@@ -120,6 +133,16 @@ T cell activation requires a "second signal" beyond TCR binding. This co-stimula
 
 **Immune checkpoint inhibitors**: Blocking CTLA-4 (ipilimumab) or PD-1/PD-L1 (nivolumab, pembrolizumab, atezolizumab) releases these brakes, allowing exhausted tumor-infiltrating T cells to attack the tumor. This has produced durable remissions in metastatic melanoma, lung cancer, and many other cancers. Pembrolizumab is now approved in >20 different cancer types.
 
+<Depth title="T cell exhaustion: why tumor-infiltrating T cells stop killing">
+T cell exhaustion is a distinct transcriptional state — not just anergy or activation failure — that develops when T cells receive persistent antigen stimulation without resolution. In chronic viral infection (HIV, HCV) and in solid tumors, antigen-specific T cells progressively lose effector function in a stepwise manner: first cytokine production (IL-2, then TNF-α, then IFN-γ) is lost, then cytotoxic capacity, and finally proliferative capacity.
+
+Exhausted T cells are defined by the co-expression of multiple inhibitory receptors — PD-1, LAG-3, TIM-3, TIGIT — and by a distinct transcription factor program dominated by TOX. TOX is induced by chronic TCR signaling and epigenetically locks in the exhausted state: it drives chromatin remodeling that silences effector genes and opens exhaustion-associated loci. This epigenetic remodeling is the reason why PD-1 blockade has limited efficacy in deeply exhausted cells — the chromatin is closed, and transcription factors can't access the effector gene loci even with the PD-1 brake released.
+
+This is why combination checkpoint blockade (anti-PD-1 + anti-CTLA-4) outperforms monotherapy in some cancer types: they target different mechanisms and different T cell populations. CTLA-4 blockade acts in the lymph node, expanding the pool of activated T cells entering tumors; PD-1 blockade acts in the tumor microenvironment, reinvigorating cells that are partially exhausted. Cells that are terminally exhausted respond to neither.
+
+Understanding the exhaustion landscape from single-cell RNA-seq data is now standard in cancer immunotherapy research — distinguishing progenitor exhausted cells (which respond to checkpoint blockade) from terminally exhausted cells (which do not) predicts treatment response. Tools like Seurat's trajectory analysis and RNA velocity can trace the exhaustion differentiation trajectory from single-cell data.
+</Depth>
+
 ## TCR and BCR Sequencing in Bioinformatics
 
 The variable regions of TCRs and BCRs are directly sequenceable by high-throughput sequencing (**TCR-seq**, **BCR-seq** or **immunoSEQ**). This produces a **clonotype repertoire** — a list of all unique receptors in a sample and their frequencies.
@@ -138,5 +161,10 @@ Tools: MiXCR (alignment and clonotype assembly), IMGT/V-QUEST (germline assignme
 2. Predict which mutations produce novel peptides
 3. Predict which peptides bind the patient's HLA alleles (using NetMHCpan)
 4. Identify neoantigen-reactive T cells via TCR-seq or functional assays
+
+<Decoder
+  bio="The adaptive immune system generates highly specific responses against particular antigens using B cells (antibody production) and T cells (direct killing, coordination). It forms immunological memory after first exposure — subsequent encounters with the same antigen trigger a faster, stronger response."
+  dev="The adaptive immune system is a self-learning intrusion detection system with persistent threat intelligence. B cells are the certificate authority: they generate unique antibodies (cryptographic keys) that bind one specific antigen. T cells are the incident response team: killers hunt infected cells, helpers coordinate the response. Memory B and T cells are the threat database: first encounter builds the model, subsequent encounters execute the pre-trained response in hours instead of weeks."
+/>
 
 This computational pipeline connects genomics to immunotherapy: knowing which mutations the patient's immune system is likely to recognize guides personalized cancer vaccine design.

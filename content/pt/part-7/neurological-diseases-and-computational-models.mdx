@@ -56,6 +56,16 @@ Uma descoberta computacional fundamental: a depleção de dopamina na DP causa s
 
 As oscilações beta na DP são mensuráveis a partir de potenciais de campo local registrados através de eletrodos DBS — permitindo **DBS adaptativa** (estimulação de malha fechada disparada quando o poder beta excede um limiar), que fornece melhor controle dos sintomas com menos estimulação.
 
+<Depth title="Por que as oscilações beta patológicas perturbam o movimento na doença de Parkinson">
+A ligação entre sincronia beta e bradicinesia na DP não é meramente correlacional — ela reflete um mecanismo de circuito específico. Nos gânglios basais saudáveis, a via direta (estriado → GPi → tálamo → córtex motor) facilita o movimento desinibindo o tálamo, enquanto a via indireta (estriado → GPe → STN → GPi) suprime movimentos concorrentes. A dopamina da substância negra polariza esse equilíbrio em direção à facilitação do movimento, potencializando os neurônios espinhosos médios da via direta e depotencializando os da via indireta.
+
+Quando a dopamina é perdida, a via indireta fica hiperativa. O STN (núcleo subtalâmico) recebe excitação excessiva do GPe e começa a disparar em rajadas sincronizadas com o GPe na banda beta. Esse loop patológico STN-GPe gera a oscilação de 13–30 Hz que se propaga para o GPi e o córtex motor. A oscilação sincronizada age como um sinal de "espera": os neurônios do córtex motor bloqueados ao ritmo beta não conseguem sair do estado sincronizado para iniciar o movimento, produzindo a lentidão característica.
+
+O insight mecanístico prediz a abordagem terapêutica: qualquer coisa que quebre o loop STN-GPe deve reduzir o beta e melhorar a função motora. A DBS faz exatamente isso — a estimulação de alta frequência (130+ Hz) do STN sobrecarrega e interrompe o estado oscilatório sincronizado, agindo efetivamente como um "marca-passo" que impede o arrastamento ao ritmo beta patológico. A L-DOPA faz o mesmo restaurando a modulação dopaminérgica do equilíbrio da via direta/indireta.
+
+A DBS adaptativa vai um passo além: em vez de estimular continuamente a 130 Hz (o que desperdiça bateria e pode estimular quando o beta já está baixo), ela monitora o poder beta do LFP em tempo real a partir do eletrodo de DBS e entrega estimulação apenas quando o poder beta excede um limiar. Ensaios clínicos mostram controle comparável ou melhor dos sintomas motores com 50–60% da dosagem de estimulação da DBS convencional — estendendo a vida da bateria e reduzindo os efeitos colaterais da superestimulação.
+</Depth>
+
 ### Modelos Computacionais dos Gânglios Basais
 
 O circuito dos gânglios basais foi extensivamente modelado:
@@ -138,6 +148,22 @@ Em todas as condições neurológicas, aparece o mesmo desafio computacional: ex
 - Viabilidade clínica (EEG wearable, monitoramento em casa)
 
 **Fenótipo digital**: smartphones e wearables geram dados comportamentais contínuos (fala, marcha, sono, interação social) que codificam o estado neurológico. O monitoramento passivo sem visitas clínicas permite o rastreamento longitudinal em escala — atualmente sendo validado em Parkinson's, Alzheimer's e condições psiquiátricas.
+
+<Depth title="Biomarcadores digitais de dados passivos de smartphone: sinais e fatores de confusão">
+O apelo do fenótipo digital é convincente: se um smartphone já está registrando dados de acelerômetro, rastros de GPS, padrões de digitação no teclado e voz quando o usuário fala, então esses fluxos contêm informações sobre função motora, cognição espacial, linguagem e afeto — todos os domínios afetados por doenças neurológicas. Sem necessidade de visita clínica; contínuo, longitudinal, com validade ecológica.
+
+A realidade prática é mais complexa. Considere a análise de marcha a partir de um acelerômetro de telefone: o sinal depende de onde o telefone é carregado (bolso, mão, bolsa), velocidade de caminhada, terreno, sapatos e como o usuário se move. Um paciente com Parkinson que caminha 200 passos por dia (devido à mobilidade reduzida) fornece muito menos dados do que um controle que caminha 8.000 passos — e a própria distribuição de dados é confundida pela gravidade da doença. Modelos de aprendizado de máquina treinados para classificar doença vs. controle aprenderão esse confundidor e generalizarão mal para novos pacientes.
+
+A análise de voz é igualmente confundida. Hipofonia (volume vocal reduzido) e fala monótona são características genuínas da DP, mas se correlacionam com idade, sexo, sotaque e as condições específicas de gravação (sala silenciosa vs. ruído de fundo). Modelos treinados em um contexto clínico falharam repetidamente em generalizar para outras coortes ou configurações domésticas.
+
+A abordagem tecnicamente honesta para o fenótipo digital requer:
+
+- **Análises dentro do sujeito** em vez de designs caso-controle transversais, usando cada participante como seu próprio controle. Isso remove confundidores entre sujeitos ao custo de exigir dados longitudinais.
+- **Modelagem explícita de confundidores**: incluir idade, sexo, modelo de dispositivo e condições de gravação como covariáveis ou testar o desempenho entre estratos.
+- **Pré-registro do pipeline de análise** antes de desbloquear o resultado clínico — a natureza de alta dimensão dos dados de smartphone torna a seleção de características post-hoc essencialmente ilimitada.
+
+Apesar desses desafios, a vantagem de escala é real: um ensaio clínico com 200 pacientes e avaliações trimestrais tem 800 pontos de dados em 2 anos. A mesma coorte com monitoramento passivo diário de smartphone tem ~146.000 pontos de dados. O desafio é estatístico, não conceitual — e o campo está desenvolvendo métodos apropriados.
+</Depth>
 
 **Terapias de malha fechada**: a convergência de sensoriamento e estimulação permite terapias que se adaptam em tempo real ao estado neural. DBS com estimulação adaptativa acionada por beta para DP é o exemplo clínico mais avançado. A estimulação de corrente alternada transcraniana (tACS) em frequências gama está sendo investigada para Alzheimer's (visando déficits de gama a 40 Hz). O campo está avançando de programações fixas para intervenções de malha fechada guiadas por biomarcadores.
 

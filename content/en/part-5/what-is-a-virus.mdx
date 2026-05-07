@@ -63,6 +63,16 @@ Viral capsids self-assemble from repeated copies of one or a few proteins. Two f
 
 Self-assembly from symmetric, repeated units is elegant: the genome only needs to encode a small number of capsid protein sequences rather than a unique capsid structure. It's the same principle as building complex 3D structures from identical Lego bricks.
 
+<Depth title="How capsid self-assembly encodes error correction">
+Capsid self-assembly is not merely convenient — it's inherently robust. Because each subunit is identical and the assembly is thermodynamically driven (subunits spontaneously reach the lowest-energy configuration), the process is self-correcting: incorrectly positioned subunits fall off and reattach in the right orientation. There is no separate "assembly machine" — the final structure is encoded entirely in the geometry of the subunit-subunit interface.
+
+This is analogous to content-addressable storage: the final state is determined by local rules, not by a global blueprint. An icosahedral capsid requires that each subunit know only its immediate neighbors, yet the entire 20-faced structure emerges reliably every time.
+
+The tradeoff is inflexibility. Icosahedral symmetry constrains the volume available for the genome. Larger genomes require either larger triangulation numbers (more subunits per face — the T-number in Caspar-Klug theory) or a different architecture entirely. This is why the largest DNA viruses (herpesviruses at ~150 kb, poxviruses at ~200 kb) use more complex capsid architectures with scaffolding proteins that are removed after assembly — a construction crane that is discarded once the structure is complete.
+
+Quasi-equivalence (Caspar-Klug, 1962) explains how viruses build larger icosahedra from a single protein type: subunits in chemically equivalent positions adopt slightly different conformations ("quasi-equivalent" rather than strictly equivalent), allowing triangulation numbers T = 1, 3, 4, 7, ... The theory predicted capsid structures before cryo-EM could visualize them at atomic resolution.
+</Depth>
+
 ## Enveloped vs. Non-Enveloped: Implications for Transmission
 
 The presence or absence of a lipid envelope has major consequences:
@@ -92,6 +102,16 @@ The pressure to minimize genome size drives extreme coding density in small viru
 - Multifunctional proteins: one protein serves as capsid component, replicase, and immune antagonist
 
 This coding compactness is one reason viral genome analysis is particularly interesting computationally — a single mutation can affect multiple proteins simultaneously if it falls in an overlapping region.
+
+<Depth title="Overlapping reading frames: how one sequence encodes two proteins">
+Overlapping reading frames (ORFs) are rare in cellular genomes but common in compact viral genomes. The same stretch of nucleotides is read by the ribosome in two different phases — shifted by +1 or +2 bases — producing two entirely different amino acid sequences.
+
+HIV's pol gene and the +1 frameshift used to produce Gag-Pol polyprotein are a classic example: ribosomes translate the gag ORF and occasionally slip forward one nucleotide at a slippery sequence, producing the longer Gag-Pol fusion. The ratio of Gag to Gag-Pol is controlled by the efficiency of this programmed ribosomal frameshifting — typically ~5%, ensuring the correct stoichiometry of structural vs. enzymatic proteins.
+
+From an annotation perspective, overlapping ORFs are a challenge for standard gene callers: tools that predict ORFs as non-overlapping intervals will miss or misattribute one of the two products. Dedicated viral genome annotators (Prokka with viral profiles, ViPR, VADR for RefSeq) are aware of frameshift sites and annotate them explicitly. When you build a pipeline to analyze a novel viral genome, this is one place where generic tools give silently wrong results.
+
+The evolutionary cost of overlapping ORFs is steep: a mutation that benefits one protein may simultaneously damage the other. This constraint explains why the overlapping region tends to be under unusually strong purifying selection — measured as a depressed dN/dS relative to surrounding non-overlapping regions.
+</Depth>
 
 ## Viral Protein Functions
 
@@ -126,5 +146,10 @@ Beyond their role as pathogens, viruses are essential tools in molecular biology
 **CRISPR delivery**: Most clinical CRISPR therapies use viral vectors to deliver the guide RNA and Cas9. Vector choice determines delivery efficiency, immune response, and editing duration.
 
 **Research tools**: Bacteriophages (viruses that infect bacteria) are used for phage display, protein library screening, and as model systems. Lambda phage was one of the first genomes sequenced and led directly to recombinant DNA technology.
+
+<Decoder
+  bio="A virus is a minimal genetic parasite: a nucleic acid genome (DNA or RNA) enclosed in a protein capsid, sometimes with a lipid envelope. Viruses cannot replicate independently — they must hijack host cell machinery to copy their genome and produce new viral particles."
+  dev="A virus is a self-replicating exploit payload. Its genome is shellcode that, once delivered into the host cell, redirects the cell's ribosomes (compute), membranes (infrastructure), and polymerases (build system) to manufacture copies of itself. The capsid is the delivery vehicle — stripped off after successful injection. Retroviruses (HIV) additionally integrate into the host genome: persistence via source code modification."
+/>
 
 In the next chapter, we'll examine how viruses actually get into cells and replicate — the infection mechanism.

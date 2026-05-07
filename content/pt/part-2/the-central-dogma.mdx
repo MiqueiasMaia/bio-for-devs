@@ -28,6 +28,11 @@ Esses são os dois passos que todo biólogo molecular aprende primeiro, e eles s
 
 A lógica é direta: o DNA é o armazenamento estável e hereditário. É precioso — erros são permanentes. Então a célula não expõe o DNA diretamente à maquinaria de tradução. Em vez disso, ela faz uma cópia de trabalho temporária (mRNA) e traduz isso. O mRNA pode ser ajustado, destruído ou regulado sem tocar na fonte.
 
+<Decoder
+  bio="DNA → RNA → Proteína. A célula nunca executa o DNA diretamente. Ela transcreve uma cópia de trabalho (mRNA), que os ribossomos então traduzem em proteínas que fazem o trabalho real."
+  dev="Código-fonte → artefato de build → processo em execução. DNA é o repositório. mRNA é o binário compilado. Proteína é o processo rodando. Você nunca executa a partir da fonte — você builda, faz deploy do artefato e o descarta quando termina."
+/>
+
 <Analogy title="Dogma central como política de branch master somente leitura">
 O dogma central aplica uma política somente leitura na fonte da verdade. O DNA é a branch master — você não executa diretamente a partir dela. Você faz checkout de uma cópia de trabalho (mRNA), constrói a partir dela, e deixa o artefato de build (proteína) fazer o trabalho real. Se um build é ruim, você deleta o artefato. A branch master permanece intacta.
 
@@ -67,6 +72,18 @@ No laboratório, a transcriptase reversa é essencial para RNA-seq: como os sequ
 **Vírus de RNA** (influenza, SARS-CoV-2, poliomielite) replicam seus genomas usando RNA polimerases dependentes de RNA (RdRp). Nenhuma dessas enzimas existe em células humanas normais — é por isso que os inibidores de RdRp (como o remdesivir) são antivirais seletivos.
 
 A ausência de um mecanismo intrínseco de proofreading na maioria das RdRps significa que os vírus de RNA mutam rapidamente — ordens de magnitude mais rápido do que organismos de base DNA. Essa alta taxa de mutação permite rápida evolução viral e evasão imunológica, mas também produz muitas variantes defeituosas.
+
+<Depth title="Retrovírus, retrovírus endógenos e como o RNA entrou no genoma humano">
+A transcrição reversa teve um impacto profundo na arquitetura do genoma humano — muito além das infecções retrovirais ativas. Cerca de 8% do genoma humano consiste em **elementos retrovirais endógenos (ERVs)**: sequências de integrações retrovirais antigas que ocorreram em células germinativas há milhões de anos e foram então herdadas como qualquer outro elemento genético.
+
+A maioria dos ERVs está transcricionalmente silenciada por metilação do DNA e modificações de histonas. Muitos estão truncados ou mutados além da funcionalidade. Mas um subconjunto é expresso e foi cooptado para funções do hospedeiro:
+
+- **Sincitinas** (ERVW-1, ERVFRD-1) são proteínas de envelope derivadas de ERV que medeiam a fusão celular na placenta, formando a camada de sincitiotrofoblasto que separa o sangue materno e fetal. Essa é uma estrutura humana que depende de um gene viral antigo — recrutado independentemente em múltiplas linhagens de mamíferos.
+- Certos promotores e enhancers derivados de ERV impulsionam a expressão gênica específica de tecido, particularmente na placenta e no embrião precoce.
+- As sequências de ERV fornecem material para a disseminação de novos elementos regulatórios: elas contêm sequências promotoras e de sítio de splicing que podem ser exaptadas para novas funções do hospedeiro.
+
+Para praticantes de bioinformática: ERVs criam desafios para a análise genômica. Elementos repetitivos tornam o alinhamento de reads ambíguo — reads curtas de regiões de ERV podem mapear para múltiplas localizações, ou para o locus de ERV errado. A maioria dos pipelines de RNA-seq por padrão atribui reads com mapeamento múltiplo de forma inadequada. Ao estudar transcriptomas embrionários precoces (onde ERVs são frequentemente expressos) ou atividade de retrotransposons em câncer (onde a hipometilação global os reativa), ferramentas especializadas como anotação do RepeatMasker, TEtranscripts ou SalmonTE são necessárias para lidar com esses elementos corretamente.
+</Depth>
 
 ### Príons: Proteína → Proteína (Estrutural)
 

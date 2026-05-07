@@ -89,6 +89,16 @@ Marcas individuais raramente determinam o resultado sozinhas. A combinação de 
 
 **Leitores** reconhecem modificações e recrutam maquinaria efetora: bromodomínios leem acetilação; cromodomínios leem metilação; PHD fingers leem vários estados de histonas.
 
+<Depth title="Como a DNMT1 copia padrões de metilação durante a replicação do DNA">
+Toda vez que uma célula se divide, seus 6 bilhões de pares de bases são replicados e o padrão de metilação deve ser restaurado na nova fita. Isso é realizado pela **DNMT1** atuando como uma metiltransferase de manutenção, com fidelidade notavelmente alta (~99,9% por sítio por ciclo de replicação).
+
+O mecanismo: imediatamente após a passagem da forquilha de replicação, a nova fita está desmetilada enquanto a fita molde retém suas marcas de metil. Este DNA **hemi-metilado** é reconhecido pela **UHRF1** (uma ligase de ubiquitina E3 que contém um domínio SRA). UHRF1 se liga aos CpGs hemi-metilados e recruta DNMT1 para a forquilha de replicação por meio de interação com PCNA (o grampo deslizante).
+
+DNMT1 então metila o CpG na nova fita, restaurando o padrão de metilação simétrico. A eficiência é alta o suficiente para que os padrões de metilação sejam mitoticamente hereditários — mas não perfeita, razão pela qual os padrões de metilação gradualmente se desviam com a idade celular, contribuindo para o sinal do relógio epigenético.
+
+As metiltransferases de novo **DNMT3A** e **DNMT3B** estabelecem nova metilação durante o desenvolvimento. Elas funcionam em complexo com **DNMT3L**, um paralogo cataliticamente inativo que estimula sua atividade reconhecendo as caudas de H3K4 não metiladas — significando que a metilação de novo é preferencialmente direcionada a regiões onde H3K4 não está metilado (ou seja, não promotores ativos). Isso é parte de como os códigos epigenético e de histonas são coordenados.
+</Depth>
+
 ## ATAC-seq: Mapeando a Acessibilidade da Cromatina
 
 **ATAC-seq** (Assay for Transposase-Accessible Chromatin using sequencing) usa uma transposase (Tn5) que preferentemente insere cassetes de sequenciamento em DNA aberto e acessível (sem nucleossomo). O sequenciamento desses fragmentos mapeia a cromatina acessível em todo o genoma.
@@ -99,11 +109,28 @@ A saída é um perfil de picos ao longo do genoma onde a cromatina está aberta 
 
 O ATAC-seq de célula única (scATAC-seq) mapeia a acessibilidade por célula individual, revelando heterogeneidade no estado regulatório.
 
+<Depth title="O estado de cromatina bivalente: genes em espera em células-tronco">
+As células-tronco embrionárias (ESCs) precisam estar prontas para ativar qualquer gene do desenvolvimento rapidamente ao receber o sinal de diferenciação correto. Elas alcançam isso por meio de um estado de cromatina chamado **bivalência**: genes reguladores chave do desenvolvimento simultaneamente carregam tanto a marca ativadora H3K4me3 quanto a marca repressiva H3K27me3 em seus promotores.
+
+Esses genes bivalentes estão transcricionalmente silenciados mas "em espera" — mantidos em estado de baixa atividade que pode ser rapidamente resolvido em qualquer direção. Quando uma célula-tronco se diferencia em direção a uma linhagem específica:
+- Genes apropriados da linhagem perdem H3K27me3 (a repressão Polycomb é removida) → tornam-se totalmente ativos (H3K4me3 sozinho)
+- Genes de linhagens concorrentes ganham H3K27me3 adicional, perdem H3K4me3 → tornam-se estavelmente silenciados
+
+O modelo de bivalência foi estabelecido por estudos de ChIP-seq em ESCs de camundongo e é conservado em células pluripotentes humanas. Cerca de 2.000–3.000 genes do desenvolvimento são bivalentes em ESCs, representando um potencial de desenvolvimento pré-configurado codificado no estado da cromatina.
+
+Uma nota prática para análise de scRNA-seq: genes bivalentes são expressos de forma baixa, mas não ausente, em células-tronco. Se você estiver analisando iPSCs ou células-tronco primárias e ver expressão baixa e ruidosa de TFs de desenvolvimento (GATA1, NKX2-5, Neurog2, etc.), isso provavelmente reflete cromatina bivalente, não ruído aleatório ou contaminação. As células estão preparadas, não comprometidas.
+</Depth>
+
 ## Imprinting Genômico
 
 O **imprinting** é um fenômeno epigenético onde genes específicos são expressos monoalelicamente — apenas a cópia paterna ou apenas a cópia materna. O allele silenciado é marcado por metilação do DNA e modificações de histonas estabelecidas durante a gametogênese.
 
 Genes impressos incluem IGF2 (fator de crescimento expresso apenas paternalmente) e H19 (lncRNA expresso apenas maternalmente). Distúrbios de imprinting causam síndromes como Prader-Willi e Angelman — fenótipos distintos de deleções na mesma região cromossômica 15q, dependendo de qual alelo parental é deletado.
+
+<Decoder
+  bio="A epigenética refere-se a alterações hereditárias na expressão gênica que não envolvem mudanças na sequência de DNA. A metilação do DNA silencia genes; as modificações de histonas compactam ou abrem a cromatina. Essas marcas podem persistir através da divisão celular e, em alguns casos, através de gerações."
+  dev="Marcas epigenéticas são configurações de runtime que persistem através de forks de processo. A metilação do DNA é um comentário que sobrevive à replicação — o código permanece no genoma, mas o flag diz 'não executar'. As modificações de histonas são permissões de sistema de arquivos no genoma: acetilação = leitura/execução, metilação = sem acesso. Mesmo código-fonte, comportamento de runtime diferente, hereditário através de gerações."
+/>
 
 ## Epigenética na Bioinformática
 

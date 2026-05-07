@@ -30,6 +30,18 @@ Think of each origin of replication as initiating a `git clone --depth=1` on a d
 
 Origins in eukaryotes are recognized by a protein complex called the **Origin Recognition Complex (ORC)**, which recruits additional factors to load the helicase — the enzyme that unwinds DNA. This loading happens during G1 phase (before DNA synthesis begins). The actual firing of origins (when synthesis starts) is controlled by cell cycle kinases that ensure origins don't fire twice in the same cell cycle.
 
+<Depth title="Replication timing and its relationship to genome organization">
+Not all origins fire at the same time during S phase. The genome is divided into **replication timing domains** — megabase-scale regions that replicate in a consistent early-to-late order. Early-replicating regions are generally gene-dense, transcriptionally active, and associated with open chromatin (euchromatin). Late-replicating regions are gene-poor, transcriptionally silent, and packed in condensed chromatin (heterochromatin).
+
+This timing is functionally important:
+
+- **Mutation rate is higher in late-replicating regions.** The nucleotide pool is depleted later in S phase, increasing misincorporation. Repair machinery is less active in condensed chromatin. As a result, late-replicating heterochromatic regions accumulate mutations at higher rates across many cancer types — a well-documented pattern in cancer genome studies.
+- **Replication timing correlates with 3D genome organization.** Regions that replicate at similar times tend to be in physical contact in the nucleus, organized into the same topologically associating domain (TAD). This spatial organization is now measurable by Hi-C and related techniques. Changes in replication timing are often coupled to changes in 3D genome organization during differentiation.
+- **Origins are not randomly distributed.** In mammals, replication origins tend to cluster near promoters of actively transcribed genes and CpG islands. This means that in rapidly proliferating cancer cells under replication stress, the regions near active genes are particularly vulnerable to replication fork stalling and double-strand break formation — contributing to structural rearrangements near oncogenes.
+
+Replication timing data (Repli-seq) is available for many cell types from the ENCODE and Roadmap Epigenomics projects. When interpreting mutation patterns in cancer genomes or understanding structural variant breakpoints, overlaying these data with replication timing can reveal mechanistic explanations.
+</Depth>
+
 ## The Replication Fork: An Assembly Line
 
 At each active origin, two replication forks move in opposite directions. At each fork, a coordinated set of enzymes copies both strands simultaneously:
@@ -81,6 +93,16 @@ Here's an unavoidable consequence of the lagging strand mechanism: the very end 
 
 **Telomerase** is a reverse transcriptase that extends telomeres by synthesizing new repeats. It carries its own RNA template (`AAUCCC`, complementary to the telomere repeat). Telomerase is active in germ cells, stem cells, and ~90% of cancer cells — cancer maintains telomere length to enable indefinite proliferation. Telomerase inhibitors are an active area of cancer drug development.
 
+<Depth title="Telomere structure, shelterin, and why short telomeres look like DNA damage">
+A bare chromosome end — double-stranded DNA ending abruptly — looks exactly like a double-strand break to the cell's damage sensors. If left unprotected, it would trigger DNA damage checkpoints, attempt repair by joining chromosome ends together (end-to-end fusions), and drive genomic instability. Telomeres avoid this by folding into a protective structure and recruiting a dedicated protective complex.
+
+The `TTAGGG` repeat creates a single-stranded 3' overhang (G-overhang) at the chromosome end. This overhang can fold back and invade the double-stranded portion of the telomere, forming a **T-loop** — a structure that hides the chromosome end from damage sensors.
+
+The **shelterin complex** (six proteins: TRF1, TRF2, POT1, TPP1, TIN2, RAP1) coats the telomere and actively suppresses the DNA damage response. TRF2, in particular, stabilizes the T-loop and prevents activation of ATM kinase at telomere ends. When shelterin is depleted or when telomeres become critically short, T-loops can no longer form, ATM is activated, and the cell enters crisis — end-to-end fusions, breakage-fusion-bridge cycles, and massive genomic instability.
+
+In cancer genomics, **telomere length** is measurable from whole-genome sequencing data using tools like TelomereHunter or TELSEQ. Short telomeres in a tumor relative to matched normal tissue indicate that the tumor has passed through crisis — a characteristic of highly genomically unstable tumors. The alternative lengthening of telomeres (ALT) pathway — used by ~10% of cancers that activate a recombination-based mechanism instead of telomerase — produces a distinct molecular signature detectable in sequencing data.
+</Depth>
+
 ## Proofreading and Repair: Multiple Error-Correction Layers
 
 The final error rate of ~1/10⁹ comes from multiple independent layers:
@@ -117,3 +139,36 @@ If DNA is damaged, the **S phase checkpoint** halts replication until damage is 
 Aberrant S phase entry — replicating DNA without proper licensing and checkpoint control — is one of the early events in oncogenesis. **Oncogene-induced replication stress** is a key mechanism driving genome instability in early cancer.
 
 The replication machinery is thus not just a copying mechanism — it is deeply integrated with the cell's quality control, damage sensing, and division control systems.
+
+<Decoder
+  bio="DNA replication unwinds the double helix, uses each strand as a template to synthesize a complementary new strand, and produces two identical daughter molecules. Proofreading reduces the error rate to ~1 in 10 billion bases."
+  dev="Replication is a distributed git clone with built-in integrity checking. The helicase is the decompressor, DNA polymerase is the write process (5'→3' only — like a stream that can only append), the leading strand is sequential write, the lagging strand is chunked (Okazaki fragments = batched writes later joined). Error rate after proofreading: 1e-10 — better than most checksums."
+/>
+
+<Lab title="Simulating DNA Replication" code={`# DNA replication: each strand serves as a template for a new complementary strand.
+# The result is two identical double-stranded molecules.
+
+def replicate(dna):
+    complement = {"A": "T", "T": "A", "G": "C", "C": "G"}
+    strand1 = dna
+    strand2 = "".join(complement[b] for b in dna)
+    new_strand1 = "".join(complement[b] for b in strand2)  # template = strand2
+    new_strand2 = "".join(complement[b] for b in strand1)  # template = strand1
+    return (strand1, new_strand1), (strand2, new_strand2)
+
+original = "ATCGATCGTTACG"
+daughter1, daughter2 = replicate(original)
+
+print("Original double helix:")
+print("  5'-" + daughter1[0] + "-3'")
+print("  3'-" + daughter1[1][::-1] + "-5'")
+print()
+print("Daughter molecule 1 (identical to original):")
+print("  5'-" + daughter1[0] + "-3'")
+print("  3'-" + daughter1[1][::-1] + "-5'")
+print()
+print("Daughter molecule 2 (identical to original):")
+print("  5'-" + daughter2[1] + "-3'")
+print("  3'-" + daughter2[0][::-1] + "-5'")
+print()
+print("Both daughters identical:", daughter1[0] == daughter2[1])`} />

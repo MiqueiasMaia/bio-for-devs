@@ -65,6 +65,20 @@ O AlphaFold 2 (2021) é provavelmente o avanço científico mais significativo p
 
 A percepção-chave: **a informação co-evolutiva é informação estrutural**. Se dois resíduos estão em contato em 3D, as mutações em um resíduo são compensadas por mutações no outro ao longo da evolução. O padrão de mutações compensatórias no MSA codifica contatos 3D.
 
+<Depth title="Como a co-evolução no MSA codifica contatos 3D matematicamente">
+A abordagem ingênua para detectar pares co-evolutivos é a **informação mútua (MI)**: mede o quanto conhecer o aminoácido na posição i reduz a incerteza sobre a posição j ao longo do MSA. A MI é rápida, mas prejudicada pela transitividade — se i contata j e j contata k, a MI entre i e k é artificialmente inflada mesmo que eles nunca se toquem.
+
+A **Análise de Acoplamento Direto (DCA)** resolve isso com um modelo estatístico global. Ela ajusta um modelo de Potts de máxima entropia ao MSA: uma distribuição de probabilidade sobre sequências que reproduz as frequências observadas de aminoácidos em sítios únicos e em pares. Os parâmetros de acoplamento J(i,j) nesse modelo representam dependências estatísticas diretas, não transitivas. Inverter a matriz de covariância empírica (a abordagem da "matriz de precisão" usada no plmDCA e EVcouplings) produz o mesmo resultado de forma mais eficiente.
+
+Os pares DCA mais bem classificados — ordenados por uma pontuação da norma de Frobenius sobre a matriz de acoplamento 20×20 em cada par (i,j) — são fortes preditores de contatos entre resíduos. Empiricamente, os L/5 principais pares DCA (onde L é o comprimento da sequência) contêm aproximadamente 70–80% dos contatos verdadeiros em famílias proteicas bem amostradas. Isso já estava sendo usado para dobrar proteínas a partir de sequência antes do AlphaFold, e o processamento de MSA do AlphaFold é uma generalização aprendível e diferenciável da mesma ideia.
+
+Ferramentas principais:
+- **EVcouplings** (Hopf et al.): pipeline de DCA com servidor web; também calcula acoplamentos evolutivos para modelagem de epistasia
+- **CCMpred**: DCA acelerado por GPU usando maximização de pseudo-verossimilhança
+- **plmDCA**: variante de pseudo-verossimilhança; escala melhor do que DCA de campo médio para MSAs grandes
+- **Evoformer do AlphaFold**: substitui a DCA feita à mão por atenção aprendida ao longo do eixo de profundidade do MSA — essencialmente aprendendo quais padrões co-evolutivos confiar dado todo o restante da informação na rede
+</Depth>
+
 O Banco de Dados AlphaFold agora contém estruturas previstas para >200 milhões de proteínas. Na prática:
 - Procure qualquer proteína UniProt → obtenha uma predição de estrutura em segundos
 - As pontuações de confiança por resíduo (pLDDT) indicam confiabilidade (&gt; 70 = confiável; &lt; 50 = desordenado ou incerto)
@@ -165,6 +179,21 @@ O poder desse paradigma: uma vez que um modelo é treinado, você pode prever o 
 - **Interpretação de variante**: prever o efeito funcional de qualquer variante observada
 
 **Evolução dirigida in silico**: usar o modelo sequência-para-função como função objetivo; otimizar com gradiente descendente ou algoritmos evolutivos para encontrar sequências com atividade prevista máxima. AlphaFold + modelos de linguagem de proteínas permitiram o design de novas enzimas e proteínas que funcionam na validação de bancada.
+
+<Depth title="Mutagênese de saturação in silico e divisões por cromossomo">
+A **mutagênese de saturação in silico (ISM)** consiste em executar um modelo sequência-para-função treinado em cada possível substituição de nucleotídeo único (ou aminoácido) em cada posição da entrada. Para uma entrada de DNA de 1 kb com 4 nucleotídeos possíveis, isso equivale a cerca de 3.000 avaliações do modelo por sequência. O resultado é uma matriz de efeito posição-por-mutação — efetivamente um experimento de varredura mutacional profunda (DMS) previsto sem tocar em um laboratório.
+
+A ISM é usada para:
+- Mapear quais posições em um elemento regulatório são funcionalmente críticas
+- Identificar variantes causais putativamente em loci GWAS (pontuar todas as variantes em desequilíbrio de ligação e encontrar aquelas com o maior efeito regulatório previsto)
+- Validar que um modelo está aprendendo motivos conhecidos (mapas de ISM devem recuperar motivos de ligação de TF quando focados em modelos regulatórios)
+
+**O problema de vazamento de dados para modelos genômicos** é sutil. Divisões aleatórias de treino/teste em intervalos genômicos são inválidas porque regiões genômicas próximas são correlacionadas: compartilham conteúdo GC local, densidade de elementos repetitivos, ambiente de cromatina e até sobreposição parcial de sequência na janela de codificação one-hot. Um modelo pode alcançar AUC de teste alta memorizando o contexto regional em vez de aprender regras específicas de sequência.
+
+**Divisões baseadas em cromossomo** são a correção padrão: separar cromossomos inteiros para validação e teste. A divisão recomendada para modelos de genoma humano é treinar nos cromossomos 1–19 (ou 1–18), validar no chr20 (ou chr19) e testar no chr21–22 + chrX. Isso garante que não haja sobreposição posicional entre as partições e força o modelo a generalizar para regiões genômicas que nunca foram vistas.
+
+Para modelos de proteínas, a prática análoga é o **agrupamento por identidade de sequência** — agrupar todas as sequências a 30% de identidade (usando MMseqs2 `--min-seq-id 0.3`), depois dividir os clusters em treino/val/teste. Nenhuma proteína no conjunto de teste compartilha um cluster com qualquer proteína de treinamento. Sem isso, modelos treinados em sequências intimamente relacionadas alcançam pontuações de benchmark infladas que colapsam quando implantados em famílias genuinamente novas.
+</Depth>
 
 ## Considerações de Treinamento para Aprendizado Profundo Biológico
 

@@ -50,6 +50,18 @@ Each chromosome is a separate source file. The human genome has 23 pairs of chro
 
 RNA is single-stranded and shorter-lived. It's the **working copy** — transcribed from DNA, used temporarily, then degraded. Different types of RNA serve different roles: mRNA carries the message to ribosomes, tRNA brings the right amino acid during translation, rRNA is part of the ribosome itself. We'll cover this in depth in Part 2.
 
+<Depth title="Why DNA uses thymine while RNA uses uracil">
+At first glance, swapping T for U in RNA looks arbitrary. It isn't — there's a direct molecular reason tied to stability and error correction.
+
+Cytosine (C) spontaneously deaminates — it loses an amino group and becomes uracil at a measurable rate (~100 times per cell per day in human cells at body temperature). If DNA used uracil directly, there would be no way to distinguish a legitimately incorporated uracil from one that arose by cytosine deamination. The repair machinery would have no reliable signal.
+
+The solution: DNA uses thymine — which is methylated uracil (5-methyluracil). When C deaminates in DNA, the resulting U is recognized as foreign and excised by **uracil-DNA glycosylase (UDG)**. The cell can then restore the correct C using the complementary strand as a template. This repair pathway depends entirely on T being the "normal" base in DNA, so U always signals an error.
+
+RNA doesn't need this protection because it's a short-lived working copy, not a long-term archive. Using uracil saves the cell the cost of synthesizing and maintaining thymine in an extra set of molecules. The tradeoff is acceptable: if an RNA molecule has a C→U deamination event, the molecule is quickly degraded and replaced.
+
+This also explains why RNA is structurally less stable than DNA: the 2'-OH group on ribose (absent in deoxyribose) makes RNA susceptible to hydrolysis. Again, by design — you want the working copy to degrade. Stability would be a bug, not a feature, for a transient message.
+</Depth>
+
 ## Proteins: The Executables
 
 If DNA is source code, **proteins** are the compiled executables. They do almost everything in the cell: catalyze reactions, provide structure, transmit signals, regulate gene expression, transport molecules across membranes, and defend against pathogens.
@@ -109,6 +121,21 @@ Two types of chemical bonds define how molecules interact in biology:
 
 The magic of non-covalent interactions is their **reversibility**. Two proteins can bind tightly enough to function together, then release each other without damage. This is how all molecular recognition works — enzymes binding substrates, proteins binding DNA, antibodies binding antigens. It's the biological equivalent of **mutable state**: specific, temporary binding that can be switched on or off.
 
+<Depth title="How binding affinity is quantified: Kd and its practical implications">
+The strength of a non-covalent interaction is described by its **dissociation constant, Kd** — the concentration of ligand at which 50% of the binding sites are occupied at equilibrium. A low Kd means tight binding; a high Kd means weak binding.
+
+For reference:
+- Antibody-antigen interactions: Kd ~ 10⁻⁹ to 10⁻¹¹ M (nM to pM range) — very tight
+- Enzyme-substrate interactions: Kd ~ 10⁻⁴ to 10⁻⁷ M (μM to mM range) — moderate, designed for rapid turnover
+- Transcription factor-DNA binding: Kd ~ 10⁻⁸ to 10⁻¹⁰ M — tight enough to be specific, loose enough to be regulated
+
+The relationship between Kd and free energy is: ΔG° = RT·ln(Kd). Each 10-fold decrease in Kd corresponds to ~1.4 kcal/mol tighter binding at 37°C. This is why a single hydrogen bond or hydrophobic contact can meaningfully shift whether a drug works.
+
+In drug discovery, this matters enormously. A drug with Kd = 1 nM occupies its target at picomolar plasma concentrations; one with Kd = 10 μM requires a thousand-fold higher dose. The difference comes down to how many non-covalent contacts the drug makes with its target's binding pocket — which is why structure-based drug design (optimizing contacts using the protein's 3D structure) is so powerful.
+
+**IC₅₀** (the concentration that inhibits 50% of activity) is related to Kd but also depends on substrate concentrations and assay conditions — which is why converting IC₅₀ to Kd requires the Cheng-Prusoff equation. Conflating the two is a common bioinformatics pitfall when interpreting binding data from different experimental systems.
+</Depth>
+
 <Analogy title="Bond Types as Storage Classes">
 Covalent bonds are like data written to disk — persistent, high-energy to write and erase, stable across conditions.
 
@@ -143,3 +170,8 @@ These four types interact through specific, defined interfaces. DNA is read by p
 When a mutation changes a DNA sequence, it can change the protein sequence, which changes the protein shape, which changes which other molecules it can bind, which changes cell behavior. This is a type error propagating through the system — and depending on where it happens and what it changes, the consequences range from silent (synonymous mutation) to catastrophic (loss of a tumor suppressor).
 
 Understanding the molecules is understanding the type system. Once you have that, the code starts to make sense.
+
+<Decoder
+  bio="The four classes of biomolecules — nucleic acids, proteins, lipids, and carbohydrates — are the building materials of all living systems. Each class has a distinct structure that dictates its function."
+  dev="Four data types, each with a different use: DNA/RNA are storage (strings), proteins are executable code (functions and structures), lipids are infrastructure (membranes, insulation), carbohydrates are fuel and cache (energy storage, signaling). The whole system runs on four types."
+/>

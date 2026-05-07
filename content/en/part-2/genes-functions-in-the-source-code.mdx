@@ -71,6 +71,20 @@ Within the intron, a **branch point** sequence (~20–50 bp upstream of the 3' s
 
 Mutations in splice sites are a major class of pathogenic variants. A single nucleotide change at the `GT` or `AG` can cause exon skipping (the exon gets included in the intron and removed), intron retention (the intron ends up in the mRNA), or cryptic splice site activation (a nearby sequence that looks like a splice site gets used instead). All of these alter or destroy the protein product.
 
+<Depth title="How the spliceosome works and why it matters for variant interpretation">
+The spliceosome is not a static structure — it assembles fresh on each intron from five snRNA-protein complexes (snRNPs) called U1, U2, U4, U5, and U6, each containing a small nuclear RNA that base-pairs with sequences in the pre-mRNA.
+
+The reaction proceeds in two transesterification steps:
+1. The 2'-OH of the branch point adenosine attacks the 5' splice site, cleaving the exon-intron junction and forming a lariat intermediate — the intron loops back on itself.
+2. The 3'-OH of the freed exon attacks the 3' splice site, joining the two exons and releasing the lariat intron, which is then debranched and degraded.
+
+**Why this matters for variant interpretation**: most variant annotation tools flag 5' and 3' splice site dinucleotides (`GT`, `AG`) but miss **branch point mutations** and **deep intronic variants** that activate cryptic exons. Approximately 10–15% of disease-causing variants affect splicing but are not at canonical splice sites — they disrupt splicing regulatory elements like **exonic splicing enhancers (ESEs)** or **intronic splicing silencers (ISS)**.
+
+SpliceAI (a deep learning model from Illumina) and CADD-Splice predict the effect of any variant on splicing with reasonable accuracy, including non-canonical positions. When analyzing a variant in or near an exon that has unclear functional impact at the protein level, always check its predicted effect on splicing — a synonymous coding variant or a "benign" intronic SNP that disrupts an ESE can be just as damaging as a missense mutation.
+
+**Alternative splicing** is the mechanism by which a single gene can produce multiple protein isoforms — different combinations of exons joined into different mRNAs. The human genome encodes ~20,000 protein-coding genes but produces >100,000 distinct protein isoforms. Almost all multi-exon human genes undergo alternative splicing, and many splicing patterns are tissue-specific. Isoform-aware RNA-seq tools (like Salmon, RSEM, or kallisto) are necessary to quantify which isoform is expressed, not just whether the gene is expressed.
+</Depth>
+
 ### The Coding Sequence (CDS) and Open Reading Frame
 
 The **coding sequence (CDS)** is the portion of the mature mRNA that gets translated into protein. It begins with a start codon (`AUG`, encoding methionine) and ends with a stop codon (`UAA`, `UAG`, or `UGA`).
@@ -94,6 +108,20 @@ The code is:
 - **Comma-free** — no delimiters between codons; the reading frame is established by the start codon
 
 The degeneracy is not random. Synonymous codons (encoding the same amino acid) often differ only in the third position — the "wobble" position. This makes the code more robust to point mutations: a change in the third codon position often doesn't change the amino acid.
+
+<Depth title="Codon usage bias and its downstream effects on expression">
+All synonymous codons are not equal in practice — different organisms (and even different tissues within the same organism) prefer certain codons over others. This is **codon usage bias**, and it has real consequences for how quickly and accurately a protein is made.
+
+The preference arises from matching between codon frequency and tRNA abundance. If a codon is rare (few matching tRNAs available), the ribosome pauses at that position — slower elongation, more chance for misincorporation or premature termination. Highly expressed proteins are overwhelmingly encoded by frequent codons; rare codons appear more often in lowly expressed or tightly regulated genes.
+
+Practical implications:
+
+- **Protein expression in heterologous systems**: when expressing a human protein in *E. coli*, codons that are common in humans may be rare in *E. coli*, causing low yield or truncated products. **Codon optimization** — rewriting the sequence with host-preferred codons while keeping the amino acid sequence unchanged — can improve yield 10–100 fold. This is standard practice in biotechnology and mRNA vaccine manufacturing.
+- **Evolutionary signals**: synonymous mutations that shift rare codons to common ones are not always neutral. Selection on codon usage has been observed in highly expressed genes across organisms, and codon usage can influence co-translational folding (since slower ribosome pausing gives domains time to fold before the next domain emerges).
+- **Variant interpretation**: a synonymous variant in a codon position that switches from a common to a rare codon should not be automatically dismissed as benign. If the affected codon is in a highly expressed gene or near a functionally important domain, it may affect protein levels or folding.
+
+Tools like the Codon Adaptation Index (CAI) quantify how well a sequence's codon usage matches its host organism. If you're designing a synthetic gene or interpreting expression data, knowing the CAI of the construct or transcript is informative.
+</Depth>
 
 ## Pseudogenes and Gene Families
 
@@ -130,3 +158,34 @@ Almost every bioinformatics analysis involves gene boundaries at some level:
 - **CRISPR design**: guides near a splice site can disrupt splicing even if they don't hit the coding sequence directly.
 
 The gene is not just a label or a name. It's a precise, structured unit with regulatory logic, internal organization, and defined outputs. Treating it as a simple position on a chromosome misses most of the biology.
+
+<Decoder
+  bio="A gene is a discrete segment of DNA that encodes a functional product — usually a protein, sometimes an RNA. Genes include not just the coding sequence but regulatory regions (promoter, enhancers) that control when and where expression occurs."
+  dev="A gene is a function definition with its own configuration: the promoter is the function signature and access modifier, enhancers are feature flags that change expression in specific contexts, the coding sequence is the function body, and introns are inline comments stripped before execution. The genome is a codebase of ~20,000 such functions."
+/>
+
+<Lab title="Gene Structure Parser" code={`# A simplified model of gene structure.
+# Real genes have promoters, exons (coding), and introns (non-coding).
+
+gene = "TATAAA--EXON1--GTAAGT--INTRON--AGGTCC--EXON2--TAA"
+
+def extract_exons(gene_str):
+    parts = gene_str.split("--")
+    exons = [p for p in parts if p.startswith("EXON")]
+    return exons
+
+def count_elements(gene_str):
+    parts = gene_str.split("--")
+    exons = [p for p in parts if p.startswith("EXON")]
+    introns = [p for p in parts if p.startswith("INTRON")]
+    return len(exons), len(introns)
+
+exons = extract_exons(gene)
+n_exons, n_introns = count_elements(gene)
+
+print("Gene structure:", gene)
+print("Exons found   :", exons)
+print("Exon count    :", n_exons)
+print("Intron count  :", n_introns)
+print()
+print("Introns are stripped before translation -- like removing comments before compiling.")`} />

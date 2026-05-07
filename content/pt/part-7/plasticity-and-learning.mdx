@@ -65,6 +65,16 @@ Essa janela de tempo assimétrica implementa uma regra de aprendizado causal: as
 
 Acredita-se que a STDP fundamenta o aprendizado de sequências, a codificação preditiva e a precisão temporal das representações neurais. Requer coordenação na escala de milissegundos — sugerindo que o tempo do spike (não apenas a taxa de disparo) carrega informação em alguns circuitos.
 
+<Depth title="A janela assimétrica da STDP e o que ela computa">
+A regra de aprendizado STDP é mais nuançada do que "pré antes de pós = LTP". A janela de aprendizado tem uma forma específica que varia por tipo de sinapse e região cerebral. Na regra canônica do hipocampo CA1: a janela de potenciação decai exponencialmente com uma constante de tempo de ~20 ms no lado pré-antes-de-pós; a janela de depressão tem uma constante de tempo semelhante no lado pós-antes-de-pré. A janela é **assimétrica em magnitude** — a LTP requer timing preciso (a janela pré-antes-de-pós é estreita e forte), enquanto a LTD é mais tolerante.
+
+Por que essa assimetria importa computacionalmente? A janela STDP implementa uma versão de **atribuição de crédito temporal**: se o neurônio A disparou logo antes do neurônio B, então A pode ter causado o disparo de B. A regra fortalece essa sinapse causal. A janela de 20 ms não é arbitrária — ela corresponde à escala de tempo em que um potencial pós-sináptico excitatório (PPSE) individual decai, de modo que um spike pré-sináptico chegando logo antes do soma disparar aterrissa durante a contribuição de pico do PPSE para disparar o spike de saída.
+
+O mecanismo biológico da assimetria envolve **potenciais de ação backpropagantes (bAPs)**. Quando o cone de implantação axonal dispara, o potencial de ação se propaga não apenas para frente (pelo axônio) mas também para trás (para cima na árvore dendrítica). Esse bAP chega a uma sinapse ~1–5 ms após o disparo do soma. Se um PPSE pré-sináptico (de um spike pré-sináptico recente) está presente quando o bAP chega à espinha dendrítica, a condição de coincidência do receptor NMDA é satisfeita, e o Ca²⁺ flui → LTP. Esta é a implementação molecular da detecção "pré antes de pós" — o bAP age como um sinal retrógrado dizendo "o neurônio acabou de disparar".
+
+Para pesquisadores de IA: a STDP é uma regra de aprendizado local e online sem sinal de erro global. Ela pode aprender sequências temporais e relações causais, mas não pode fazer a mesma atribuição de crédito ao longo de horizontes temporais longos que a retropropagação permite. Este é o trade-off central na pesquisa de aprendizado biologicamente plausível — e por que as redes neurais de spikes permanecem mais difíceis de treinar do que ANNs padrão em tarefas complexas.
+</Depth>
+
 ## Consolidação da Memória: Da Sinapse ao Sistema
 
 Uma única memória não é armazenada em uma única sinapse. As memórias envolvem padrões distribuídos de pesos sinápticos em circuitos. Como esses padrões de atividade transitórios se tornam memórias duráveis?
@@ -95,6 +105,16 @@ Mecanismos de **plasticidade homeostática** contra-regulam a atividade para man
 
 Esses mecanismos homeostáticos operam em escalas de tempo de horas a dias, fornecendo um freio estabilizador lento nas mudanças Hebbianas rápidas. A interação entre plasticidade Hebbiana (desestabilizadora, forma memórias) e homeostática (estabilizadora, mantém função) é um tema importante na neurociência teórica — o "problema de instabilidade Hebbiana".
 
+<Depth title="Escalonamento sináptico: a normalização multiplicativa usada pelo cérebro">
+O escalonamento sináptico é um mecanismo homeostático particularmente elegante por sua natureza **multiplicativa** em vez de aditiva. Quando um neurônio é cronicamente silenciado (por exemplo, por bloqueio farmacológico da atividade), ele não adiciona uma quantidade fixa a cada sinapse; em vez disso, multiplica todos os pesos sinápticos por um fator comum. Isso preserva as forças relativas — o padrão de quem impulsiona quem — enquanto restaura o nível geral de excitabilidade.
+
+O mediador molecular é principalmente o **TNF-alfa** (fator de necrose tumoral), uma citocina liberada por astrócitos em resposta à atividade reduzida. O TNF-alfa desencadeia a inserção de receptores AMPA nas sinapses — uma descoberta contraintuitiva de que uma molécula de sinalização imune é um regulador central de plasticidade. Essa descoberta (Stellwagen & Malenka, 2006) foi um dos primeiros indícios de que a glia são participantes computacionais ativos, não apenas células de suporte.
+
+A escala de tempo importa: o escalonamento sináptico opera ao longo de **horas a dias**, muito mais lento do que a LTP/LTD Hebbiana (minutos). Essa separação temporal permite que o aprendizado Hebbiano rápido crie novos traços de memória sem desencadear imediatamente a apagamento homeostático. A compensação homeostática lenta traz as taxas de disparo de volta a um ponto de operação estável sem sobrescrever as diferenças de peso sináptico relativas que codificam memórias.
+
+Do ponto de vista de sistemas, o escalonamento sináptico resolve o problema de controle de ganho: como manter uma rede em um intervalo de operação dinamicamente útil em uma ampla faixa de níveis de entrada? O cérebro usa um loop de feedback com controle integral — o integrador é o acúmulo lento de receptores AMPA. Mecanismos análogos em sistemas de engenharia incluem o controle automático de ganho (AGC) em receptores de rádio e a normalização de camadas em redes neurais — ambos normalizam a magnitude dos sinais enquanto preservam sua estrutura relativa.
+</Depth>
+
 ## Plasticidade Estrutural
 
 Além das mudanças de peso sináptico, o cérebro também muda sua estrutura física:
@@ -118,3 +138,8 @@ Os mecanismos de plasticidade inspiraram diretamente ou podem melhorar a IA:
 **Replay de memória**: algoritmos de aprendizado por reforço que reproduzem experiências passadas para estabilizar o aprendizado (experience replay no DQN) foram inspirados no replay de onda aguda do hipocampo que consolida memórias durante o sono.
 
 A lacuna entre o aprendizado biológico e artificial está diminuindo, em parte porque os pesquisadores de IA estão prestando mais atenção aos princípios que tornaram as redes neurais biológicas tão eficientes no aprendizado estável, contínuo e de baixa energia.
+
+<Decoder
+  bio="A plasticidade sináptica é a capacidade das sinapses de se fortalecer ou enfraquecer com base em padrões de atividade. A potenciação de longo prazo (LTP) fortalece conexões entre neurônios co-ativos; a depressão de longo prazo (LTD) as enfraquece. Esse é o mecanismo celular subjacente ao aprendizado e à memória."
+  dev="A plasticidade sináptica é aprendizado online com regras de atualização hebbianas: neurônios que disparam juntos, se conectam juntos. LTP é descida de gradiente — a sinapse aumenta seu peso quando os neurônios pré e pós-sinápticos estão ativos simultaneamente. LTD é o passo de gradiente reverso — atividade não correlacionada enfraquece a conexão. O cérebro realiza essa regra de atualização em ~100 trilhões de sinapses em tempo real, sem retropropagar um sinal de erro global. Regras locais, inteligência global."
+/>

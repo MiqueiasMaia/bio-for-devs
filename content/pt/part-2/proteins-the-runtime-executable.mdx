@@ -58,6 +58,18 @@ As proteínas são construídas a partir de 20 aminoácidos canônicos, cada um 
 
 A sequência de aminoácidos — a **estrutura primária** — contém todas as informações necessárias para dobrar na forma 3D correta. Esse é o dogma de Anfinsen, estabelecido em 1961: a estrutura nativa de uma proteína é o mínimo termodinâmico para aquela sequência. Nenhuma instrução de montagem é necessária além da própria sequência.
 
+<Depth title="Chaperonas moleculares: o problema do dobramento assistido e por que importa">
+O dogma de Anfinsen está correto em princípio — a sequência determina a estrutura — mas no ambiente lotado da célula, as proteínas nem sempre se dobram corretamente por conta própria. O citoplasma está repleto de macromoléculas em concentrações de ~300–400 mg/mL. Um polipeptídeo recém-sintetizado e parcialmente dobrado expõe superfícies hidrofóbicas que normalmente acabariam no núcleo — e nesse ambiente lotado, essas superfícies tendem a se agregar com outras superfícies hidrofóbicas expostas em proteínas vizinhas.
+
+As **chaperonas moleculares** resolvem esse problema. Elas se ligam a regiões hidrofóbicas expostas em proteínas não dobradas ou parcialmente dobradas, evitam agregação prematura ou incorreta, e criam um ambiente protegido para o dobramento ser concluído. As famílias principais:
+
+- **Chaperonas Hsp70** (incluindo BiP no RE): ligam sequências hidrofóbicas curtas em polipeptídeos não dobrados em um ciclo dependente de ATP. Elas se associam com ribossomos para capturar cadeias recém-sintetizadas co-traducionalmente.
+- **Hsp90**: um dímero que auxilia a maturação final de um conjunto específico de proteínas clientes, incluindo muitas oncoproteínas (HER2, EGFR, CDK4). Inibidores de Hsp90 estão sendo desenvolvidos como fármacos contra o câncer precisamente porque células cancerosas dependem fortemente de Hsp90 para manter a estabilidade de oncoproteínas superexpressas ou mutadas.
+- **GroEL/GroES (Hsp60/Hsp10 em eucariontes)**: um complexo em forma de barril que encapsula completamente uma proteína substrato, fornecendo uma câmara isolada e hidrofílica para o dobramento. A proteína é liberada após a hidrólise de ATP; se não estiver corretamente dobrada, pode se religar para outra rodada.
+
+Quando as chaperonas são sobrecarregadas — por choque térmico, acúmulo de proteínas mal dobradas ou mutações de doenças — a **resposta à proteína não dobrada (UPR)** é ativada no RE, que temporariamente interrompe a tradução, regula positivamente as chaperonas e desencadeia apoptose se o desequilíbrio for irrecuperável. O estresse do RE e a desregulação da UPR são centrais para a patogênese de doenças incluindo diabetes tipo 2, neurodegeneração e mieloma múltiplo.
+</Depth>
+
 ## Dobramento de Proteínas: Compilação de Sequência para Estrutura
 
 À medida que a cadeia polipeptídica emerge do ribossomo, ela começa a se dobrar. O dobramento é dirigido pela termodinâmica — a proteína busca sua conformação de energia livre mínima — mas não amostra todas as configurações possíveis (isso levaria mais do que a idade do universo). Em vez disso, o dobramento prossegue por um **funil de dobramento**: uma paisagem de conformações onde a energia diminui em direção ao estado nativo, guiando a cadeia eficientemente.
@@ -133,6 +145,21 @@ As proteínas não vivem para sempre. A célula tem duas vias principais de degr
 
 Ambas as vias são rigidamente reguladas. Disfunção em qualquer uma contribui para neurodegeneração (doenças de agregação proteica como Parkinson, Alzheimer), câncer (estabilização inapropriada de oncoproteínas) e envelhecimento.
 
+<Depth title="O código da ubiquitina: como uma tag de 76 aminoácidos codifica instruções diversas">
+A ubiquitina não é apenas um sinal de destruição — é uma proteína pequena que pode ser conjugada a proteínas-alvo em muitas configurações, cada uma codificando uma instrução celular diferente. Entender o código da ubiquitina é importante porque ele é subjacente a praticamente todo o turnover regulado de proteínas, respostas a danos ao DNA e vias de sinalização.
+
+A ubiquitina é fixada às proteínas-alvo por meio de uma cascata enzimática: E1 (enzima ativadora de ubiquitina) → E2 (enzima conjugadora de ubiquitina) → E3 (ubiquitina ligase). A especificidade para qual proteína é ubiquitinada vem inteiramente da ligase E3 — há ~600 ligases E3 em humanos, cada uma com suas próprias preferências de substrato. Isso torna as ligases E3 alvos terapêuticos atraentes: inibir uma E3 específica deve afetar apenas suas proteínas substrato.
+
+A ubiquitina pode ser fixada como:
+- **Monoubiquitina**: em histonas (H2A, H2B), a monoubiquitinação sinaliza dano ao DNA, regula a transcrição e o reparo do DNA
+- **Cadeias ligadas por K48**: o sinal canônico de degradação proteassômica — cadeias ligadas pela lisina 48 da ubiquitina são reconhecidas pelos receptores do proteassomo e direcionam o substrato para degradação
+- **Cadeias ligadas por K63**: sinal não degradativo; marca proteínas para classificação endossomal, tolerância a danos ao DNA (PCNA) ou sinalização de NF-κB
+- **Cadeias ligadas por K11**: regulação do ciclo celular; o complexo APC/C usa cadeias K11 para marcar reguladores mitóticos para degradação
+- **Cadeias ligadas por M1 (lineares)**: montadas pelo complexo LUBAC; ativa a sinalização de NF-κB
+
+A **tecnologia PROTAC** explora o sistema de ubiquitina para a descoberta de fármacos. As Quimeras Direcionadas à Proteólise são moléculas bifuncionais que ligam um ligante para uma proteína-alvo a um recrutador de uma ligase E3, aproximando-os e causando a ubiquitinação e degradação do alvo. PROTACs podem degradar proteínas "não drogáveis" (aquelas sem bolsos de ligação convencionais) porque não precisam inibir a atividade do alvo — apenas precisam se ligar a ele transitoriamente. Isso abriu uma nova categoria de fármacos contra o câncer.
+</Depth>
+
 ## Por Que as Proteínas São Centrais para a Bioinformática
 
 Quase tudo em bioinformática se relaciona em última análise com proteínas:
@@ -144,3 +171,44 @@ Quase tudo em bioinformática se relaciona em última análise com proteínas:
 A proteômica — medição por espectrometria de massa de abundâncias e modificações de proteínas — está se tornando cada vez mais importante junto com a transcriptômica. Ao contrário do mRNA, as proteínas são diretamente funcionais; a correlação entre abundância de mRNA e abundância de proteínas é apenas moderada (~0,4–0,6 Pearson r na maioria dos estudos). As razões incluem eficiência de tradução diferencial, estabilidade variável das proteínas e regulação por PTM.
 
 Conhecer a proteína — sua sequência, estrutura, modificações, parceiros de ligação e estabilidade — é conhecer o que a célula está realmente fazendo agora.
+
+<Decoder
+  bio="As proteínas são polímeros lineares de aminoácidos que se dobram em estruturas tridimensionais. Sua função — enzima, transportador, receptor, componente estrutural — é inteiramente determinada por sua forma. Uma única mudança de aminoácido pode abolir ou alterar completamente a função."
+  dev="Uma proteína é um binário compilado e linkado. A sequência de aminoácidos é o código de máquina, o dobramento 3D é o executável carregado em memória. Modificações pós-traducionais (fosforilação, glicosilação) são patches em runtime — alteram o comportamento sem recompilar. Uma mutação missense é um flip de único byte que pode travar o processo ou corromper o estado silenciosamente."
+/>
+
+<Lab title="Composição de Aminoácidos" code={`# As proteínas são cadeias de aminoácidos.
+# Cada aminoácido tem propriedades químicas distintas que determinam o dobramento da proteína.
+
+PROPERTIES = {
+    "A": "hidrofóbico", "V": "hidrofóbico", "I": "hidrofóbico",
+    "L": "hidrofóbico", "F": "hidrofóbico", "W": "hidrofóbico",
+    "G": "hidrofóbico", "P": "hidrofóbico", "M": "hidrofóbico",
+    "S": "polar", "T": "polar", "C": "polar", "Y": "polar",
+    "N": "polar", "Q": "polar",
+    "D": "carregado(-)", "E": "carregado(-)",
+    "K": "carregado(+)", "R": "carregado(+)", "H": "carregado(+)",
+}
+
+def profile(seq):
+    counts = {}
+    for aa in seq.upper():
+        prop = PROPERTIES.get(aa, "desconhecido")
+        counts[prop] = counts.get(prop, 0) + 1
+    return counts
+
+# Um peptídeo curto da cadeia B da insulina
+insulin_b_chain = "FVNQHLCGSHLVEALYLVCGERGFFYTPKT"
+
+result = profile(insulin_b_chain)
+total = len(insulin_b_chain)
+
+print("Peptídeo:", insulin_b_chain)
+print("Tamanho :", total, "aminoácidos")
+print()
+for prop, count in sorted(result.items()):
+    bar = "#" * count
+    print(f"  {prop:16}: {bar} ({count})")
+print()
+print("Resíduos hidrofóbicos se dobram para dentro, longe da água.")
+print("Resíduos carregados ficam voltados para fora, permitindo solubilidade e interações.")`} />

@@ -58,6 +58,16 @@ As doenças mitocondriais afetam tecidos de alta energia: cérebro, músculo, co
 
 Uma complicação: **heteroplasmia** — as células podem conter uma mistura de mtDNA normal e mutante. A gravidade da doença se correlaciona com a proporção de mtDNA mutante, que pode variar entre tecidos e mudar ao longo do tempo.
 
+<Depth title="Heteroplasmia: por que o sequenciamento de variantes mitocondriais requer tratamento especial">
+A heteroplasmia torna a análise de variantes mitocondriais fundamentalmente diferente da análise de variantes nucleares. Em um experimento padrão de WGS germinativo, você espera que as variantes sejam heterozigotas (VAF ≈ 0,5) ou homozigotas (VAF ≈ 1,0). Variantes heteroplasmáticas de mtDNA aparecem em qualquer VAF de quase 0 a 1, exigindo profundidade de leitura muito maior para detecção confiável — WGS padrão de 30x perde variantes abaixo de ~10% de heteroplasmia. Estudos de sequenciamento mitocondrial tipicamente requerem 500–1000x de cobertura, e o mtDNA se monta a partir de muito mais leituras do que loci nucleares porque as células contêm centenas a milhares de cópias de mtDNA por célula.
+
+Dois artefatos de sequenciamento adicionais complicam isso:
+- **NUMTs (segmentos nucleares de DNA mitocondrial)**: fragmentos de mtDNA que foram copiados para o genoma nuclear ao longo do tempo evolutivo. Na cobertura nuclear de 30x, os alinhadores podem mapear incorretamente leituras de mtDNA para loci NUMT, reduzindo a cobertura aparente do locus mitocondrial verdadeiro. É por isso que os pipelines de análise mitocondrial tipicamente remapeiam leituras para uma referência apenas de mtDNA (NC_012920.1) em vez de depender do alinhamento padrão do GRCh38.
+- **Dano específico de fita (dano oxidativo)**: as mitocôndrias são a principal fonte de espécies reativas de oxigênio, e o mtDNA carece de histonas protetoras. Lesões de 8-oxoguanina em sítios G causam transversões G→T artificiais preferencialmente em uma fita. A filtragem de viés de fita é, portanto, crítica para chamar variantes heteroplasmáticas genuínas.
+
+A implicação clínica da dinâmica de heteroplasmia: uma variante com 30% de heteroplasmia no sangue pode estar a 90% no músculo e a 5% no cérebro do mesmo paciente, porque diferentes tecidos dependem da fosforilação oxidativa mitocondrial em diferentes graus. A segregação mitótica durante o desenvolvimento faz os níveis de heteroplasmia derivar entre tecidos. É por isso que o "efeito limiar" na doença mitocondrial é dependente do tecido — músculo esquelético e músculo cardíaco, que são pós-mitóticos e metabolicamente exigentes, tipicamente atingem limiares patológicos com menor heteroplasmia geral do que tecidos em proliferação.
+</Depth>
+
 ## Mutações De Novo
 
 Nem todas as doenças genéticas são herdadas. **Mutações de novo** — novas mutações não presentes em nenhum dos pais — surgem nas células germinativas (óvulo ou espermatozóide) ou no embrião precoce. Elas são encontradas pelo **sequenciamento de trio**: sequenciar o paciente e ambos os pais e procurar variantes no paciente que não estão em nenhum dos pais.
@@ -159,3 +169,18 @@ O **CPIC (Consórcio de Implementação de Farmacogenômica Clínica)** publica 
 O ônus de VUS cria incerteza clínica — nem acionável nem descartável. Os grupos de curadoria de variantes do ClinGen estão sistematicamente reavaliando variantes em genes para reclassificar VUS à medida que as evidências se acumulam. Métodos de aprendizado de máquina (incluindo AlphaMissense, treinado em dados evolutivos e estruturais) estão melhorando a predição de patogenicidade in silico, reduzindo o ônus de VUS computacionalmente.
 
 A tendência de longo prazo: mais evidências, algoritmos melhores e bancos de dados maiores estão progressivamente reclassificando VUS como patogênicos ou benignos — tornando o sequenciamento clínico progressivamente mais interpretável.
+
+<Depth title="Como o AlphaMissense prediz patogenicidade a partir da estrutura proteica">
+O AlphaMissense (DeepMind/Google, 2023) representa um avanço qualitativo em relação a ferramentas anteriores como SIFT e PolyPhen-2. Onde o SIFT usa conservação de sequência e o PolyPhen-2 usa uma mistura de sequência e características estruturais limitadas, o AlphaMissense usa o contexto completo de estrutura proteica calculado pelo AlphaFold2, combinado com informações evolutivas de grandes bancos de dados de sequências proteicas.
+
+O modelo é treinado em uma combinação de variantes patogênicas/benignas do ClinVar e um objetivo autossupervisionado: prever qual aminoácido está presente em cada posição em um alinhamento de família proteica (modelagem de linguagem mascarada no domínio de sequências proteicas). Esse pré-treinamento evolutivo força o modelo a aprender quais substituições de aminoácidos são compatíveis com as restrições funcionais e estruturais da proteína. O classificador de patogenicidade downstream é então ajustado em variantes rotuladas do ClinVar.
+
+Uma escolha de design importante: o AlphaMissense classifica todas as possíveis substituições de aminoácido único em todo o proteoma humano (~216 milhões de variantes missense no total), fornecendo uma tabela de consulta pré-computada. Em um pipeline de interpretação de variantes, isso evita executar uma ferramenta lenta por variante — você consulta uma tabela de consulta para o escore AlphaMissense.
+
+Limitações práticas:
+- **Somente missense**: o AlphaMissense pontua apenas substituições de aminoácido único. Variantes nonsense, frameshift, splice e indels em quadro requerem outras ferramentas.
+- **Contexto de nível proteico, não de doença**: o modelo prevê se uma substituição é tolerada pela proteína — não se causa uma doença específica em um modo de herança específico. Uma variante prejudicial à proteína em um gene sem associação de doença estabelecida ainda é um VUS.
+- **A calibração varia por classe de proteína**: proteínas estruturais, proteínas intrinsecamente desordenadas e proteínas transmembranares multi-passagem têm distribuições diferentes de restrições funcionais que podem não estar uniformemente representadas nos dados de treinamento.
+
+No framework ACMG/AMP, os escores AlphaMissense podem contribuir com evidências computacionais (PP3 suportando patogenicidade, BP4 suportando classificação benigna), mas não podem por si só elevar um VUS a patogênico — evidências funcionais, populacionais ou de segregação adicionais são necessárias.
+</Depth>

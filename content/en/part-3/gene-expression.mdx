@@ -36,6 +36,20 @@ The key insight: TFs are themselves proteins encoded by genes. The regulatory sy
 
 The human genome encodes approximately **1,600 transcription factors** — roughly 8% of all protein-coding genes. Many TFs function in combinations: the **combinatorial code** of TFs present determines the gene expression profile. A liver-specific gene might require the simultaneous binding of HNF4α, FOXA2, and C/EBPα to its enhancer. Individually, none of them is sufficient.
 
+<Depth title="How TF binding specificity works at the molecular level">
+Each TF contains a **DNA-binding domain** that makes sequence-specific contacts with the major groove of the double helix. The specificity comes from hydrogen bonds between amino acid side chains and nucleotide bases — contacts that differ by just a few atoms between a recognized and a non-recognized sequence.
+
+A TF's **position weight matrix (PWM)** encodes this preference probabilistically: each position in the binding motif has a probability distribution over A/C/G/T. A PWM for SP1 might say "position 4 is almost always G, position 5 is 85% C, position 6 is equally A or G." The binding energy is the sum over all positions.
+
+The problem is that PWM specificity is limited: most motifs are 8–12 bp, theoretically specific to one site per ~60 kb of genome — but the human genome has far more binding sites than predicted. This is because:
+
+- **Cooperative binding** reduces the required individual affinity. Two TFs that each bind weakly can co-occupy adjacent sites stably because they interact with each other (cooperative energy).
+- **Chromatin context** filters the search space: a TF only "sees" nucleosome-free DNA. What looks like 10,000 binding motifs in the genome is actually ~500 accessible ones in a given cell type.
+- **Pioneer TFs** (FOXA1, PU.1, Oct4) are exceptions — they can bind nucleosome-wrapped DNA and open it, enabling other TFs to follow. They're the vanguard that rewires chromatin state during cell fate transitions.
+
+Understanding TF binding at this resolution matters for interpreting ChIP-seq data: a ChIP-seq peak is not just "TF X binds here" — it reflects the intersection of sequence affinity, chromatin accessibility, and cooperative interactions with other factors present in that cell type.
+</Depth>
+
 ## Promoter Architecture
 
 A gene's promoter is not a simple on/off switch. It's a regulatory element with multiple functional modules:
@@ -110,6 +124,29 @@ Statistical tools (DESeq2, edgeR, limma) model count data using negative binomia
 
 A gene with |LFC| > 1 and adj. p < 0.05 is typically considered differentially expressed, though thresholds vary by context.
 
+<Depth title="Why RNA-seq counts follow a negative binomial distribution">
+Raw counts from RNA-seq are integers — you can't have 3.7 reads mapping to a gene. The natural distribution for count data is the **Poisson distribution**, where variance equals mean. But RNA-seq data consistently shows **overdispersion**: the variance is much larger than the mean, especially for lowly expressed genes.
+
+The reason is **biological variability between samples**. Even if you sequence the same cell type under the same condition twice, individual cells have intrinsic variation in transcript levels. This extra variance — on top of the Poisson sampling noise — is what the negative binomial captures. The negative binomial distribution adds a **dispersion parameter** that models how much extra-Poisson variability exists for each gene.
+
+DESeq2 estimates this dispersion per gene, but since individual genes often have few replicates, it also uses **shrinkage**: genes with similar mean expression are pooled to share dispersion information. This shrinkage is why DESeq2 works reasonably well even with three replicates per condition — it borrows statistical strength across the genome.
+
+A practical implication: **never use a t-test on raw RNA-seq counts**. The assumptions are violated. Even log-transformed counts violate normality for low-count genes. Use tools that model count data directly (DESeq2, edgeR) or at minimum use a variance-stabilizing transformation before applying normal-distribution-based tests.
+</Depth>
+
+<Depth title="How enhancers find their target genes across megabase distances">
+The 3D genome folding problem is one of the most technically interesting open questions in genomics. An enhancer and its target gene may be hundreds of kilobases apart in linear sequence yet physically adjacent in the nucleus because the intervening chromatin loops out. This loop is not random — it is maintained by **cohesin** (a ring-shaped protein complex that extrudes chromatin loops) and anchored at **CTCF** binding sites (a TF that acts as a loop anchor/insulator).
+
+Chromosomes are organized into **topologically associating domains (TADs)** — self-interacting regions typically 200 kb–2 Mb in size, separated by CTCF-anchored boundaries. Enhancers and genes within the same TAD interact preferentially; cross-TAD interactions are suppressed by boundary elements.
+
+This architecture has direct disease relevance. TAD boundary deletions can bring an enhancer into contact with a gene it doesn't normally regulate — a class of mutation called **enhancer hijacking**, observed in several developmental disorders and cancers (e.g., HMGA2 overexpression in lipomas caused by chromosome rearrangements that move it under a strong enhancer).
+
+From a bioinformatics standpoint, identifying enhancer-gene pairs requires:
+- **Hi-C or Micro-C**: genome-wide chromatin contact mapping at increasingly fine resolution
+- **H3K27ac HiChIP or PLAC-seq**: contact mapping specifically from active enhancer anchors
+- **ABC model** (Activity-By-Contact): a simple multiplicative model — predicts regulatory effect as the product of enhancer activity (H3K27ac signal) and contact frequency (Hi-C), which outperforms sequence-only methods on empirical benchmarks
+</Depth>
+
 ## Cell-Type-Specific Expression
 
 Not all cells express all genes equally. The combinatorial TF code creates **cell-type-specific expression programs**:
@@ -141,6 +178,11 @@ The idea: given a ranked list of genes (e.g., ranked by fold change), is a prede
 Tools: GSEA (original), fgsea (fast), ClusterProfiler. Gene sets come from MSigDB, KEGG, Reactome, GO (Gene Ontology).
 
 GSEA transforms "500 individual genes changed" into "mTOR signaling, oxidative phosphorylation, and cell cycle were the most affected pathways" — a much more interpretable biological statement.
+
+<Decoder
+  bio="Gene expression is the process by which information encoded in a gene is used to produce a functional product. Different cell types express different subsets of the ~20,000 human genes, producing radically different proteomes from the same genome."
+  dev="Gene expression is feature flagging at the molecular level. Every cell has the full codebase but only runs certain modules. Transcription factors are the runtime configuration that determines which genes are loaded. Chromatin state is the access control layer — tightly packed DNA is read-protected. The result: liver cells and neurons share 100% of their source code but behave like completely different applications."
+/>
 
 ## Why Gene Expression Is the Central Data Type in Biomedicine
 

@@ -41,6 +41,18 @@ SNVs em regiões codificantes são classificados pelo seu efeito na proteína:
 
 **Nonsense**: A mudança de nucleotídeo cria um códon de parada prematuro (UAA, UAG, UGA). Produz uma proteína truncada — quase sempre perda de função se o códon de parada é precoce na sequência codificante. O mRNA truncado é frequentemente degradado por NMD (decaimento mediado por códon de parada).
 
+<Depth title="Por que mutações 'sinônimas' nem sempre são silenciosas">
+A suposição de que variantes sinônimas são neutras é conveniente, mas frequentemente errada. Três mecanismos tornam as mutações sinônimas funcionalmente significativas:
+
+**Splicing**: o splicing do pré-mRNA depende de elementos de sequência nos limites éxon-íntron e próximos a eles — os sítios consensuais 5' GT e 3' AG, a sequência do ponto de ramificação e os enhancers (ESEs) e silenciadores (ESSs) de splicing exônico próximos. Uma mutação sinônima que rompe um ESE ou cria um sítio de splice críptico alterará o splicing mesmo sem mudar o aminoácido. O exemplo clássico é o SMN2, o paralógico do gene de atrofia muscular espinhal SMN1 — uma única mudança sinônima de C para T na posição 6 do éxon 7 rompe um ESE e causa o skipping do éxon 7, produzindo uma proteína truncada e instável apesar da mudança ser "sinônima". Esta é toda a base molecular da gravidade da AME.
+
+**Uso de códons e velocidade de tradução**: nem todos os códons para o mesmo aminoácido são traduzidos igualmente rápido. Códons raros — aqueles correspondentes a tRNAs de baixa abundância — diminuem o ribossomo, o que pode ser funcionalmente importante: regiões de tradução lenta permitem que domínios proteicos nascentes se dobrem co-transicionalmente antes que o próximo domínio emerja. Mutações sinônimas que trocam códons comuns por raros (ou vice-versa) podem alterar o dobramento, a estabilidade e até a função da proteína sem tocar na sequência de aminoácidos. Isso foi documentado no MDR1 (P-glicoproteína), onde um polimorfismo sinônimo altera a especificidade de substrato, e na expressão heteróloga bacteriana, onde genes otimizados por códon às vezes produzem proteína mal dobrada.
+
+**Estabilidade do mRNA e estrutura secundária**: variantes sinônimas podem alterar a estrutura secundária do mRNA, o que afeta a estabilidade do transcrito, a localização e a eficiência de iniciação da tradução. Ferramentas como RNAfold ou NUPACK podem prever mudanças na estrutura secundária de energia mínima a partir de variantes sinônimas — às vezes relevante para entender por que uma mutação "silenciosa" afeta os níveis de expressão.
+
+A implicação prática: quando um chamador de variantes relata uma variante sinônima em um gene de interesse, não a filtre imediatamente. Execute o SpliceAI para verificar efeitos de splice crípticos e verifique tabelas de uso de códon se a proteína tem um mecanismo de dobramento co-traducional conhecido.
+</Depth>
+
 **Sítio de splice**: Ocorre na sequência de sítio de splice consensual (GT no sítio de splice 5', AG no sítio de splice 3', ou sequências próximas). Rompe o splicing → skipping de éxon, retenção de íntron ou ativação de splice críptico. Frequentemente tão prejudicial quanto mutações nonsense.
 
 ### Inserções e Deleções (Indels)
@@ -89,6 +101,17 @@ O padrão de mutações em um genoma reflete os processos que os causaram. O ban
 Cada assinatura é caracterizada pelas taxas relativas de todos os 96 tipos de mutação (6 tipos de substituição × 16 contextos de trinucleotídeo). A Assinatura 4 (tabagismo) é dominada por C[G→T]G. A Assinatura 7a/7b (UV) é dominada por C[C→T]C. A Assinatura 3 (deficiência de recombinação homóloga, encontrada em tumores com mutação BRCA1/2) é dominada por deleções.
 
 Decompor as mutações de um tumor em assinaturas mutacionais revela a etiologia — o que causou as mutações — e pode ter implicações clínicas (assinatura semelhante a BRCA1/2 → pode responder a inibidores de PARP).
+
+<Depth title="Como a decomposição de assinatura mutacional funciona computacionalmente">
+A matemática subjacente da decomposição de assinaturas é a fatoração de matriz não-negativa (NMF). Dada uma matriz M onde as linhas são amostras de tumor e as colunas são contagens de mutação em 96 contextos de trinucleotídeo, você quer encontrar matrizes W (assinaturas, cada uma com 96 componentes que somam 1) e H (exposições, pesos por amostra em cada assinatura) tal que M ≈ W × H com todos os valores não-negativos.
+
+As assinaturas COSMIC são uma matriz W pré-computada derivada de milhares de tumores em tipos de câncer. Para um novo tumor, você resolve H — a contribuição de cada assinatura conhecida para o espectro de mutações daquele tumor. Este é um problema inverso: você observa M e o W conhecido, e recupera H. Ferramentas como SigProfilerAssignment, deconstructSigs e MutationalPatterns implementam isso de maneiras diferentes, com diferentes priors e algoritmos de ajuste.
+
+Ressalvas práticas que importam na análise:
+- **O ônus de mutação tumoral (TMB) afeta a precisão da decomposição**: tumores com menos de ~100 mutações somáticas têm espectros com ruído, e a atribuição de assinatura se torna não confiável. Tumores de baixo TMB não devem ser decompostos em assinaturas sem estimativas explícitas de incerteza.
+- **Efeitos de lote no sequenciamento**: certos artefatos de sequenciamento (desaminação induzida por FFPE, dano oxidativo do manuseio de amostras) produzem artefatos C→T que se assemelham à assinatura UV (SBS7) ou à assinatura de envelhecimento (SBS1/SBS5). Filtrar por métricas de viés de fita e por contexto ajuda a distinguir biologia verdadeira de artefato.
+- **Assinatura 3 (deficiência de HR) como biomarcador**: a Assinatura 3 reflete reparo de recombinação homóloga falhado e é enriquecida em tumores com variantes de perda de função de BRCA1/2 ou PALB2. No entanto, nem todos os tumores com deficiência de HR têm Sig3, e a presença de Sig3 nem sempre significa deficiência de HR — use-a como um sinal entre vários, não como biomarcador independente. HRDetect (um modelo composto combinando Sig3, assinaturas de rearranjo e assinaturas de indel) tem melhor especificidade para deficiência de HR do que Sig3 isolada.
+</Depth>
 
 ## Frameworks de Classificação de Variantes
 
@@ -149,3 +172,53 @@ Ferramentas de anotação de VCF (ANNOVAR, VEP, SnpEff) adicionam efeitos funcio
 **COSMIC** (Catálogo de Mutações Somáticas no Câncer): banco de dados de mutações somáticas de sequenciamento de tumores. Contém >8 milhões de mutações únicas de >40.000 amostras de tumor. Essencial para identificar mutações oncogênicas e assinaturas mutacionais.
 
 Entender esses bancos de dados — seu escopo, suas limitações e como consultá-los — é a base da genômica clínica e da bioinformática do câncer. No Capítulo 6.5 trabalharemos diretamente com arquivos VCF em Python para realizar essa análise computacionalmente.
+
+<Decoder
+  bio="Mutações são alterações permanentes na sequência de DNA — substituições, inserções ou deleções de uma ou mais bases. A maioria das mutações é neutra ou reparada antes da expressão; uma pequena fração altera a função proteica. Mutações somáticas afetam apenas o indivíduo; mutações germinativas são hereditárias."
+  dev="Uma mutação é um bit flip no código-fonte. Uma substituição sinônima é um no-op (mesmo aminoácido, códon diferente — como renomear uma variável em um binário compilado). Uma mutação missense é um erro de tipo: aminoácido diferente, função potencialmente quebrada. Um frameshift (inserção/deleção) é corrupção de toda a sequência downstream — cada códon após o ponto de edição está errado. Mutações nonsense são dereferências de ponteiro nulo: um códon de parada prematuro trunca a proteína."
+/>
+
+<Lab title="Simulador de Mutação Pontual" code={`# Mutações pontuais: substituir uma base muda um códon, potencialmente mudando o aminoácido.
+
+CODON_TABLE = {
+    "ATG": "Met", "TTC": "Phe", "TTT": "Phe", "TTA": "Leu", "TTG": "Leu",
+    "GCT": "Ala", "GCC": "Ala", "GCA": "Ala", "GCG": "Ala",
+    "GAT": "Asp", "GAC": "Asp", "GAA": "Glu", "GAG": "Glu",
+    "CGT": "Arg", "CGC": "Arg", "CGA": "Arg", "CGG": "Arg",
+    "AGT": "Ser", "AGC": "Ser", "AGA": "Arg", "AGG": "Arg",
+    "TAA": "Stop", "TAG": "Stop", "TGA": "Stop",
+    "CAT": "His", "CAC": "His", "CAA": "Gln", "CAG": "Gln",
+    "AAT": "Asn", "AAC": "Asn", "AAA": "Lys", "AAG": "Lys",
+    "GTT": "Val", "GTC": "Val", "GTA": "Val", "GTG": "Val",
+    "TGT": "Cys", "TGC": "Cys", "TGG": "Trp",
+    "CCT": "Pro", "CCC": "Pro", "CCA": "Pro", "CCG": "Pro",
+    "ACT": "Thr", "ACC": "Thr", "ACA": "Thr", "ACG": "Thr",
+}
+
+def translate_dna(dna):
+    protein = []
+    for i in range(0, len(dna) - 2, 3):
+        codon = dna[i:i+3]
+        aa = CODON_TABLE.get(codon, "?")
+        if aa == "Stop":
+            break
+        protein.append(aa)
+    return protein
+
+def point_mutate(dna, position, new_base):
+    return dna[:position] + new_base + dna[position+1:]
+
+original = "ATGGCTGAGCGT"
+mutant = point_mutate(original, 5, "T")   # posição 5: C -> T
+
+orig_protein = translate_dna(original)
+mut_protein  = translate_dna(mutant)
+
+print("DNA Original :", original, "->", "-".join(orig_protein))
+print("DNA Mutante  :", mutant,   "->", "-".join(mut_protein))
+print()
+if orig_protein == mut_protein:
+    print("Resultado: mutação sinônima (silenciosa) -- mesma proteína")
+else:
+    print("Resultado: mutação missense -- proteína alterada na posição", 
+          next(i for i,(a,b) in enumerate(zip(orig_protein,mut_protein)) if a!=b) + 1)`} />

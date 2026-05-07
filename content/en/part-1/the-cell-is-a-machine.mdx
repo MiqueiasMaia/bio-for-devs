@@ -20,6 +20,20 @@ Think of it as the longest-running production system in history. No planned down
 
 Cells are small. Most are between 10 and 100 micrometers (μm) in diameter — too small to see with the naked eye. A human hair is about 70 μm wide. You'd need a microscope to see most cells, and an electron microscope to see their internal structures clearly.
 
+<Depth title="How natural selection acts as a continuous optimization loop">
+Natural selection is not a planner — it's a filter. Every generation, random variation (from DNA replication errors, recombination, and environmental mutagens) introduces diversity into a population. Individuals whose variants happen to improve survival and reproduction leave more offspring. Over generations, beneficial variants accumulate and deleterious ones are purged.
+
+From an engineering perspective, this is a **distributed hill-climbing algorithm** running on a massively parallel population. The fitness landscape is the objective function. Mutation is the perturbation operator. Reproduction with inheritance is the selection step. There is no gradient, no memory of past states, and no goal — just differential survival.
+
+The mechanism has several important properties that differ from engineered optimization:
+
+- **No rollback**: there is no version history. Every generation builds on the last. If an environment changes, previously beneficial variants can become harmful — the system has no way to revert.
+- **Neutral drift**: most mutations are neither beneficial nor harmful. These neutral variants accumulate by random chance (genetic drift), especially in small populations. This is why closely related organisms can diverge at the sequence level even without selection pressure.
+- **Evolvability is itself selected**: organisms with mechanisms that produce more heritable variation (e.g., sexual reproduction, mutable genomic regions) can evolve faster in changing environments. The cell's DNA repair machinery is tuned to balance mutation rate — too high causes extinction, too low prevents adaptation.
+
+This is why 3.8 billion years of selection has produced machinery that outperforms human engineering in energy efficiency, error tolerance, and self-repair. Every cell you study is the output of trillions of optimization cycles.
+</Depth>
+
 <Callout type="info" title="Scale reference">
 A typical human cell (10–20 μm) is to a grain of sand (1 mm) roughly as a grain of sand is to a soccer ball. The internal machinery inside each cell is proportionally smaller still — ribosomes are only ~25 nanometers across.
 </Callout>
@@ -103,6 +117,20 @@ Cells don't live forever. They divide. The **cell cycle** is the program that go
 
 There are multiple **checkpoints** in the cycle — quality gates that halt division if something is wrong (DNA damage, insufficient nutrients, incomplete replication). When these checkpoints fail, you get uncontrolled cell division. That's cancer. We'll cover that in Part 6.
 
+<Depth title="Cell cycle checkpoints: the circuit breakers of cell division">
+Each checkpoint is enforced by a specific set of molecular sensors and effectors. Understanding them matters for bioinformatics because checkpoint genes are among the most commonly mutated in cancer.
+
+**G1/S checkpoint (the restriction point)**: This is the most important decision gate. The cell evaluates growth signals, DNA integrity, and whether sufficient resources exist to complete replication. The key regulator is the **Rb protein** (retinoblastoma protein). In an unphosphorylated state, Rb binds and inhibits E2F transcription factors, blocking S phase entry. When growth factor signaling is sufficient, **CDK4/6–cyclin D** complexes phosphorylate Rb, releasing E2F and allowing the cell to commit to division. This commitment point is called the restriction point — once passed, the cell completes the cycle regardless of external signals.
+
+**S phase checkpoint**: If replication forks stall or collapse (due to DNA damage, nucleotide depletion, or oncogene-induced replication stress), the **ATR kinase** pathway activates and halts origin firing. This prevents the cell from entering mitosis with incompletely replicated chromosomes.
+
+**G2/M checkpoint**: Before mitosis, **ATM and ATR kinases** verify that all DNA damage has been repaired. Double-strand breaks activate ATM, which phosphorylates and stabilizes **p53**. p53 then transcriptionally activates **p21**, a CDK inhibitor that blocks CDK1/cyclin B and prevents entry into mitosis.
+
+**Spindle assembly checkpoint (SAC)**: During mitosis itself, the SAC monitors whether all chromosomes have correctly attached to the mitotic spindle. Unattached kinetochores produce an inhibitory signal (the **mitotic checkpoint complex, MCC**) that blocks the anaphase-promoting complex (APC/C) until attachment is complete. A single unattached kinetochore can hold the entire cell in metaphase.
+
+In cancer genomics, loss-of-function mutations in **TP53** (encoding p53), **RB1**, or **CDKN2A** (encoding p16, which inhibits CDK4/6) are found in a majority of human cancers. These are the software bugs that let cells bypass the quality gates and replicate uncontrollably.
+</Depth>
+
 ## Why This Foundation Matters for Bioinformatics
 
 When you work in bioinformatics, you're almost always working with data that came from cells:
@@ -114,3 +142,8 @@ When you work in bioinformatics, you're almost always working with data that cam
 Understanding that these are different **layers of a running system** — not just different molecules — changes how you interpret the data. A gene that's "expressed" isn't just present; it's being actively transcribed and translated. A protein that's "regulated" is being controlled at runtime, not just at the source code level.
 
 The cell is not a bag of molecules. It's a system. And like any system, you understand it best by understanding its architecture.
+
+<Decoder
+  bio="The cell is a self-contained unit of life that takes in raw materials, produces energy, replicates its instructions, and executes specialized programs — all within a membrane boundary that controls what enters and exits."
+  dev="Think of a cell as a microservice: bounded context with a defined API (membrane), internal state (genome), event loop (metabolism), and the ability to spawn new instances (division). Unlike a server, it self-assembles, self-repairs, and self-terminates."
+/>

@@ -66,6 +66,18 @@ RB é mutado ou funcionalmente inativado em virtualmente todos os cânceres — 
 O eixo RB/CDK4/6 é agora um grande alvo de medicamentos. Três inibidores de CDK4/6 (palbociclibe, ribociclibe, abemaciclibe) são aprovados para câncer de mama receptor hormonal positivo, HER2 negativo. Eles funcionam bloqueando CDK4/6 → prevenindo a fosforilação de RB → mantendo a repressão de E2F → bloqueando a entrada na fase S. Agora são o padrão de tratamento no câncer de mama metastático ER+/HER2-, demonstrando que a compreensão da via do supressor de tumor se traduz diretamente em terapia.
 </Callout>
 
+<Depth title="Por que o interruptor RB/E2F é biestável: histerese no comprometimento do ciclo celular">
+O interruptor RB/E2F é frequentemente descrito como um circuito biestável, e entender por que isso importa para interpretar dados experimentais e efeitos de medicamentos.
+
+Em células quiescentes, RB está hipofosforilada e reprime genes-alvo de E2F. Sinais de crescimento ativam CDK4/6-Ciclina D, que começa a fosforilar RB. Mas o ponto-chave é que **a fosforilação parcial não é suficiente**: RB deve ser hiperfosforilada (vários sítios) para liberar E2F completamente. Esse requisito de fosforilação em múltiplos sítios torna o interruptor não-linear.
+
+A biestabilidade vem de um loop de feedback positivo: CDK4/6 fosforila parcialmente RB → E2F é parcialmente desreprimido → E2F ativa a transcrição de Ciclina E → CDK2-Ciclina E fosforila ainda mais RB → mais desrepressão de E2F → mais Ciclina E → hiperfosforilação completa de RB → ativação irreversível de E2F. Essa cascata é autorreforçante uma vez que cruza um limiar.
+
+A consequência é a **histerese**: a concentração de atividade de CDK4/6 necessária para mudar a célula de G1 para S é maior do que a concentração necessária para manter a célula na fase S uma vez comprometida. Você precisa de mais sinal de crescimento para entrar no ciclo celular do que para permanecer nele. Remover fatores de crescimento após o ponto de restrição NÃO impede a célula de se dividir — a célula está comprometida.
+
+Isso explica por que os inibidores de CDK4/6 (palbociclibe, ribociclibe) são citostáticos (eles prendem células em G1) em vez de imediatamente citotóxicos — eles só podem deter células que ainda não passaram pelo ponto de comprometimento naquele ciclo.
+</Depth>
+
 ## Checkpoints: Portões de Controle de Qualidade
 
 Checkpoints são mecanismos de vigilância que interrompem a progressão do ciclo celular quando danos ou erros são detectados:
@@ -156,6 +168,22 @@ O equilíbrio entre membros pró- e anti-apoptóticos da família BCL-2 determin
 
 **Venetoclax** é um medicamento mimético BH3 que inibe BCL-2 — ele desloca BIM e outras proteínas BH3-only de BCL-2, ativando a apoptose. Aprovado para LLC, LMA e mieloma múltiplo, o venetoclax representa a validação clínica da família BCL-2 como alvo de medicamentos.
 
+<Depth title="MOMP é o ponto sem retorno: como o reostato BCL-2 é ajustado">
+A permeabilização da membrana externa mitocondrial (MOMP) é amplamente considerada o ponto de comprometimento irreversível na apoptose intrínseca — uma vez que MOMP ocorre, a morte celular é essencialmente garantida, mesmo que as caspases sejam inibidas.
+
+A decisão de sofrer MOMP é regulada pela competição entre membros pró- e anti-apoptóticos da família BCL-2 na membrana externa mitocondrial. As proteínas-chave:
+
+**Proteínas anti-apoptóticas** (BCL-2, BCL-XL, MCL-1) agem como esponjas: elas ligam e sequestram BAX, BAK e proteínas ativadoras BH3-only. Uma célula está "preparada para a morte" se suas proteínas anti-apoptóticas já estão fortemente ocupadas por proteínas BH3-only pró-apoptóticas — deixando pouca capacidade de reserva. A preparação pode ser medida com **perfil BH3**: tratar células com peptídeos BH3 sintéticos e medir a liberação de citocromo c diz o quão próxima a célula está do limiar de MOMP.
+
+**Proteínas BH3-only** são divididas em duas classes:
+- **Ativadoras** (BIM, tBID, PUMA): podem ativar diretamente BAX/BAK para formar poros, e também neutralizar proteínas anti-apoptóticas
+- **Sensibilizadoras** (BAD, NOXA, BIK, HRK): apenas neutralizam proteínas anti-apoptóticas; elas liberam ativadoras deslocando-as da ligação anti-apoptótica
+
+O venetoclax (inibidor de BCL-2) funciona liberando BIM (um ativador direto) de BCL-2, permitindo que BIM ative BAX/BAK. Mas não inibe MCL-1 — razão pela qual a regulação positiva de MCL-1 é um mecanismo comum de resistência ao venetoclax. Inibidores de MCL-1 estão em ensaios clínicos.
+
+A implicação prática: o **perfil BH3 é um biomarcador preditivo**. Linhagens celulares e amostras de pacientes primários com alta preparação mitocondrial respondem melhor à quimioterapia e aos inibidores de BCL-2. Este é um dos poucos preditores verdadeiramente mecanísticos de sensibilidade a medicamentos no câncer.
+</Depth>
+
 ## Câncer como Falha do Ciclo Celular e Apoptose
 
 O câncer é, em sua essência, uma doença de progressão descontrolada do ciclo celular e evasão da apoptose. Os **Hallmarks do Câncer** (Hanahan e Weinberg) incluem:
@@ -176,5 +204,10 @@ A análise do ciclo celular aparece frequentemente na biologia computacional:
 **Assinaturas de proliferação**: pontuações de expressão gênica de RNA-seq em massa baseadas em genes do ciclo celular (como a via Ki67) predizem taxas de crescimento tumoral e prognóstico.
 
 **Análise de checkpoint**: ChIP-seq para sítios de ligação de p53 revela a resposta transcricional a danos ao DNA em todo o genoma. ATAC-seq mostra como a acessibilidade da cromatina muda à medida que as células entram/saem do ciclo celular.
+
+<Decoder
+  bio="O ciclo celular é uma sequência regulada de fases (G1, S, G2, M) que governa o crescimento e a divisão celular. Checkpoints em transições críticas verificam se o DNA está intacto e as condições são favoráveis antes de prosseguir. A apoptose é uma via de morte celular programada que elimina células danificadas ou desnecessárias."
+  dev="O ciclo celular é um pipeline de CI/CD com quality gates obrigatórios. G1 é revisão de código (crescer, verificar condições), fase S é build (replicar DNA), G2 é teste de integração (verificar fidelidade da replicação), fase M é deploy (dividir). Proteínas de checkpoint são circuit breakers: se dano ao DNA for detectado, o pipeline para. A apoptose é o handler de desligamento gracioso — quando o processo está corrompido demais para reparar, ele se encerra limpa e deliberadamente em vez de continuar em estado quebrado."
+/>
 
 Entender o ciclo celular no nível mecanístico permite interpretar corretamente esses sinais computacionais — reconhecendo quando mudanças na expressão gênica refletem respostas biológicas genuínas versus efeitos do ciclo celular que precisam ser controlados.

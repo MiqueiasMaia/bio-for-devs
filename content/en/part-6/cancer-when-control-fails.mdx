@@ -110,6 +110,19 @@ This has critical implications for cancer treatment:
 
 The **cancer evolution** perspective, pioneered by Mel Greaves and Charles Swanton, views cancer treatment as evolutionary medicine — designed to prevent resistance rather than just kill cells.
 
+<Depth title="Reconstructing tumor evolution from VAF distributions">
+Variant allele fraction (VAF) — the proportion of sequencing reads at a position that carry the alternate allele — encodes clonal structure directly. In a tumor with no normal cell contamination and no copy number changes, a clonal mutation (present in all cancer cells) appears at VAF ≈ 0.5 (heterozygous) or VAF ≈ 1.0 (homozygous). A subclonal mutation (present in only a fraction of cancer cells) appears at VAF < 0.5.
+
+The distribution of VAFs across all somatic mutations is therefore a footprint of the clonal architecture. A bimodal VAF distribution — a peak near 0.5 (clonal) and a peak near 0.1–0.2 (subclonal) — suggests a dominant clone plus one or more subclones. Tools like PyClone and MOBSTER use Dirichlet process mixture models to cluster mutations by their corrected VAF (accounting for tumor purity and local copy number), inferring the number and size of subclones.
+
+Phylogenetic reconstruction from these clusters reveals the evolutionary history of the tumor: which mutations came first (they should be present in all subclones — "truncal" drivers) and which arose later (present in only some subclones — "branching" evolution). This phylogeny has therapeutic implications:
+
+- **Truncal drivers** are present in every cancer cell — they are the best targets, since resistant escape would require the cancer to lose the very mutation driving its growth.
+- **Branching drivers** are only in subclones — targeting them may kill a subclone while leaving others unaffected.
+
+The TRACERx study (Swanton lab) applied this framework to lung cancer, showing that high intratumor heterogeneity at diagnosis predicted poor prognosis — more evolutionary substrate for resistance to develop. This kind of multi-region sequencing + phylogenetic analysis is increasingly used to stratify patients and design rational therapeutic strategies.
+</Depth>
+
 ## The Cancer Genome Landscape
 
 Large-scale cancer genome sequencing projects (TCGA, ICGC, PCAWG) have revealed consistent patterns:
@@ -139,6 +152,20 @@ In cancer, if the tumor has lost gene A (e.g., BRCA1), and gene B is required fo
 
 The computational approach to finding synthetic lethalities: CRISPR screens in cancer cell lines (which genes are essential in cancer cells but not in normal cells?), combined with genomic analysis of which tumor suppressors are lost in which cancers.
 
+<Depth title="How genome-wide CRISPR screens identify cancer-specific vulnerabilities">
+A genome-wide CRISPR loss-of-function screen works by transducing a cell line with a pooled library of guide RNAs (typically 5–10 guides per gene, covering ~20,000 genes), then counting which guides are depleted or enriched after a defined selection pressure (proliferation, drug treatment, co-culture with immune cells). Depletion of a guide means knockdown of that gene reduced cell fitness — it's essential. Enrichment means knockdown improved fitness — it's a growth suppressor.
+
+The computational pipeline:
+1. **Read count normalization**: UMI counts per guide RNA are normalized across samples (library size normalization, optionally log-transformed).
+2. **Fold-change calculation**: guides in treated vs. control samples are compared, or end-point vs. start-point in competitive growth screens.
+3. **Gene-level aggregation**: per-guide log-fold changes are aggregated per gene using robust estimators (MAGeCK's robust rank aggregation; BAGEL's Bayes factor approach).
+4. **Essentiality scoring**: MAGeCK RRA, BAGEL2, and DepMap's CERES model each handle the problem slightly differently — CERES additionally corrects for copy number amplification artifacts (amplified regions have more Cas9 cutting → artifactual guide depletion regardless of gene function).
+
+The DepMap (Cancer Dependency Map) project has run screens across >1000 cancer cell lines, producing a gene-by-cell-line essentiality matrix. Combined with genomic characterization (mutations, copy number, expression), this enables dependency biomarker discovery: "which tumors, defined by which mutations, are specifically dependent on gene X?" This is exactly the data structure needed to prioritize synthetic lethal targets and to predict patient populations who would benefit from a given drug.
+
+The main limitation: cell line screens don't capture the tumor microenvironment, immune exclusion, or the metabolic constraints of poorly vascularized tumors. In vivo screens (pooled sgRNA libraries delivered to mouse models) address some of these gaps but add confounds from clonal dynamics in the intact animal.
+</Depth>
+
 ## Why Cancers Are Hard to Cure
 
 Three fundamental reasons:
@@ -152,3 +179,8 @@ Three fundamental reasons:
 Immunotherapy partially circumvents the third problem by leveraging the immune system's ability to discriminate (recognizing neoantigens that don't exist in normal cells), but tumors find ways to evade immunity too.
 
 The goal of cancer genomics is to understand tumor biology well enough to outsmart the evolutionary pressure — to identify combinations of vulnerabilities that the tumor cannot simultaneously evade, given the constraints of its mutation landscape.
+
+<Decoder
+  bio="Cancer arises when mutations accumulate in genes that control cell growth and division. Oncogenes (accelerators) become constitutively active; tumor suppressors (brakes) are lost. The result is unconstrained proliferation, genomic instability, and eventually invasion of other tissues."
+  dev="Cancer is a distributed system that has escaped its governance layer. Oncogene mutations are stuck accelerator pedals — the growth signal fires continuously regardless of upstream input (always-on event emitter). Tumor suppressor mutations remove the circuit breakers (disabled health checks, no rate limiting). Genomic instability amplifies mutation rate, accelerating the search for escape variants. Metastasis is lateral movement through the network."
+/>

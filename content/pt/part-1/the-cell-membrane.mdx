@@ -29,6 +29,18 @@ A bicamada resultante é:
 - **Fina** — apenas cerca de 7–10 nanômetros de espessura, fina o suficiente para permitir sinalização elétrica e química
 - **Seletiva** — moléculas pequenas e apolares (O₂, CO₂, lipídios) passam livremente; íons e moléculas grandes não conseguem
 
+<Depth title="Assimetria de membrana: os dois folhetos não são iguais">
+A bicamada lipídica tem um folheto externo (voltado para o espaço extracelular) e um folheto interno (voltado para o citoplasma), e eles são composicionalmente distintos — uma propriedade chamada **assimetria de membrana**. Essa assimetria é ativamente mantida e carrega significado funcional.
+
+No folheto externo: **fosfatidilcolina (FC)** e **esfingomielina** predominam. Esses lipídios têm grupos cabeça grandes e estáveis que interagem bem com o ambiente extracelular. Glicolipídios — lipídios com cadeias de açúcar anexadas — também são encontrados exclusivamente no folheto externo, contribuindo para o revestimento de identidade da célula (o glicocálice).
+
+No folheto interno: **fosfatidiletanolamina (FE)**, **fosfatidilserina (FS)** e **fosfatidilinositol (FI)** dominam. A FS carrega carga líquida negativa e é normalmente mantida do lado interno. Seu aparecimento no folheto externo é um sinal bem caracterizado — é a tag "coma-me" que aciona fagócitos para engolir células apoptóticas (em morte). Os derivados de fosfatidilinositol (PIP₂, PIP₃) no folheto interno são segundos mensageiros chave em cascatas de sinalização: quando a PI3-quinase é ativada, ela fosforila PIP₂ em PIP₃, recrutando Akt e outros efetores para a membrana.
+
+A assimetria é mantida por **flipases** (enzimas dependentes de ATP que movem lipídios específicos do folheto externo para o interno) e **scramblases** (que equilibram ambos os folhetos durante a apoptose, eliminando a assimetria como sinal de morte). Essa manutenção ativa consome ATP — manter até a estrutura passiva da membrana tem um custo metabólico.
+
+Do ponto de vista da bioinformática, os dados de lipidômica são tipicamente apresentados como composições de folheto externo/interno, e ferramentas como LipidMaps anotam classes de lipídios e suas localizações na membrana. Entender qual lipídio está em qual lado é necessário para interpretar corretamente os dados de sinalização de fosfolipídios.
+</Depth>
+
 ## Proteínas de Membrana: A Camada de Interface
 
 A bicamada lipídica sozinha seria um isolante perfeito. O que torna a membrana funcional é a camada de proteínas embutida nela e associada a ela.
@@ -86,6 +98,20 @@ Como a bomba Na⁺/K⁺-ATPase cria distribuições iônicas desiguais — mais 
 
 Em um neurônio típico em repouso, esse potencial é de cerca de **−70 mV** (milivolts). Quando um sinal chega, canais Na⁺ se abrem, Na⁺ entra rapidamente, o potencial brevemente se inverte para +40 mV, e então canais K⁺ restauram o estado de repouso. Esse rápido flip é um **potencial de ação** — o impulso elétrico que viaja pelos nervos a até 120 m/s.
 
+<Depth title="Comportas de canais iônicos: como os canais alternam entre estados aberto e fechado">
+Os canais iônicos não são simples buracos — são interruptores com comporta que abrem e fecham em resposta a estímulos específicos. Entender os mecanismos de comporta explica tanto a fisiologia normal quanto por que mutações em canais iônicos causam doenças.
+
+**Canais dependentes de voltagem** abrem em resposta a mudanças no potencial de membrana. O sensor de voltagem é tipicamente um segmento transmembrana contendo múltiplos resíduos carregados positivamente (arginina ou lisina). Quando a membrana se despolariza, a força eletrostática move esse segmento, causando uma mudança conformacional que abre o poro. Canais Na⁺ dependentes de voltagem (codificados pelos genes *SCN*) e canais K⁺ (codificados por *KCNQ*, *KCNH* e outros) dirigem o potencial de ação.
+
+**Canais ligante-dependentes** abrem quando uma molécula específica se liga — extracelularmente (como ACh ligando receptores nicotínicos) ou intracelularmente (como cAMP ligando canais ativados por nucleotídeos cíclicos em fotorreceptores). O evento de ligação causa uma mudança conformacional na proteína que diretamente abre o poro.
+
+**Canais mecanossensíveis** (como Piezo1 e Piezo2) abrem em resposta ao estiramento ou deformação da membrana. Eles convertem força mecânica em sinais elétricos — é assim que os receptores de toque na pele e os sensores de pressão nos vasos sanguíneos funcionam.
+
+Todos os canais dependentes de voltagem têm um estado adicional além de aberto/fechado: **inativação**. Após abrir, o canal entra em um estado transitório inativado onde está fechado e não pode reabrir, mesmo que o estímulo de voltagem persista. Para canais Na⁺ dependentes de voltagem, a inativação acontece em milissegundos após a abertura — é o que termina a fase de despolarização do potencial de ação e impede que seja sustentada indefinidamente.
+
+Mutações nos genes de canais iônicos (canalopatias) são a base molecular de epilepsia, arritmias cardíacas e várias miopatias. Muitos anticonvulsivantes (fenitoína, carbamazepina) e antiarrítmicos funcionam estabilizando o estado inativado dos canais Na⁺ — bloqueando disparos repetitivos anormais sem eliminar a sinalização normal.
+</Depth>
+
 <Callout type="tip" title="O modelo de Hodgkin-Huxley">
 O potencial de ação foi descrito matematicamente por Alan Hodgkin e Andrew Huxley em 1952 usando um conjunto de equações diferenciais modelando a dinâmica dos canais iônicos — trabalho que lhes rendeu o Prêmio Nobel. Suas equações ainda são usadas hoje em neurociência computacional e estão entre os modelos biológicos quantitativos mais bem-sucedidos já construídos. Se você trabalhar com simulações neurais, vai encontrá-las.
 </Callout>
@@ -111,3 +137,8 @@ Quando você trabalha com dados genômicos ou transcriptômicos, as proteínas d
 - **Dados de eletrofisiologia de canais** são um tipo de dado distinto: registros de corrente em série temporal de experimentos de patch-clamp, requerendo processamento de sinais em vez de análise de sequências
 
 A membrana é onde a lógica da célula encontra o mundo externo. Quase toda resposta celular clinicamente relevante — a medicamentos, hormônios, patógenos ou células vizinhas — começa na membrana.
+
+<Decoder
+  bio="A membrana celular é uma bicamada lipídica seletivamente permeável que controla quais moléculas entram e saem da célula. Proteínas incorporadas atuam como canais, bombas e receptores que gerenciam o transporte e a detecção de sinais."
+  dev="A membrana é uma interface de rede com um firewall com estado. Canais passivos são portas abertas. Bombas ativas são endpoints autenticados com limite de taxa. Receptores são event listeners — eles ligam um ligante específico (mensagem) e disparam um callback interno (cascata de sinalização). A célula inteira se comunica através dessa camada de API."
+/>

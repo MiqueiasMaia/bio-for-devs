@@ -60,6 +60,18 @@ Proteins are built from 20 canonical amino acids, each defined by its **side cha
 
 The sequence of amino acids — the **primary structure** — contains all the information needed to fold into the correct 3D shape. This is Anfinsen's dogma, established in 1961: a protein's native structure is the thermodynamic minimum for that sequence. No assembly instructions are required beyond the sequence itself.
 
+<Depth title="Molecular chaperones: the assisted folding problem and why it matters">
+Anfinsen's dogma is correct in principle — sequence determines structure — but in the crowded environment of the cell, proteins don't always fold correctly on their own. The cytoplasm is packed with macromolecules at concentrations of ~300–400 mg/mL. A newly synthesized, partially folded polypeptide exposes hydrophobic surfaces that would normally end up buried in the core — and in this crowded environment, those surfaces are likely to aggregate with other exposed hydrophobic surfaces on neighboring proteins.
+
+**Molecular chaperones** solve this problem. They bind exposed hydrophobic patches on unfolded or partially folded proteins, prevent premature or incorrect aggregation, and create a protected environment for folding to complete. The key families:
+
+- **Hsp70 chaperones** (including BiP in the ER): bind short hydrophobic sequences on unfolded polypeptides in an ATP-dependent cycle. They associate with ribosomes to capture newly synthesized chains co-translationally.
+- **Hsp90**: a dimer that assists the final maturation of a specific set of client proteins, including many oncoproteins (HER2, EGFR, CDK4). Hsp90 inhibitors are being developed as cancer drugs precisely because cancer cells rely heavily on Hsp90 to maintain the stability of overexpressed or mutated oncoproteins.
+- **GroEL/GroES (Hsp60/Hsp10 in eukaryotes)**: a barrel-shaped complex that completely encapsulates a substrate protein, providing an isolated, hydrophilic chamber for folding. The protein is released after ATP hydrolysis; if not correctly folded, it can rebind for another round.
+
+When chaperones are overwhelmed — by heat shock, misfolded protein accumulation, or disease mutations — the **unfolded protein response (UPR)** is activated in the ER, which temporarily halts translation, upregulates chaperones, and triggers apoptosis if the imbalance is irrecoverable. ER stress and UPR dysregulation are central to the pathogenesis of diseases including type 2 diabetes, neurodegeneration, and multiple myeloma.
+</Depth>
+
 ## Protein Folding: Compilation from Sequence to Structure
 
 As the polypeptide chain emerges from the ribosome, it begins folding. Folding is driven by thermodynamics — the protein seeks its minimum free energy conformation — but it doesn't sample all possible configurations (that would take longer than the age of the universe). Instead, folding proceeds through a **folding funnel**: a landscape of conformations where energy decreases toward the native state, guiding the chain efficiently.
@@ -135,6 +147,21 @@ Proteins don't live forever. The cell has two main degradation pathways:
 
 Both pathways are tightly regulated. Dysfunction in either contributes to neurodegeneration (protein aggregation diseases like Parkinson's, Alzheimer's), cancer (inappropriate stabilization of oncoproteins), and aging.
 
+<Depth title="The ubiquitin code: how a 76-amino-acid tag encodes diverse instructions">
+Ubiquitin is not just a single destruction signal — it's a small protein that can be conjugated to target proteins in many configurations, each encoding a different cellular instruction. Understanding the ubiquitin code is important because it underlies virtually all regulated protein turnover, DNA damage responses, and signaling pathways.
+
+Ubiquitin is attached to target proteins via an enzymatic cascade: E1 (ubiquitin-activating enzyme) → E2 (ubiquitin-conjugating enzyme) → E3 (ubiquitin ligase). The specificity for which protein gets ubiquitinated comes entirely from the E3 ligase — there are ~600 E3 ligases in humans, each with its own substrate preferences. This makes E3 ligases attractive drug targets: inhibiting a specific E3 should only affect its substrate proteins.
+
+Ubiquitin can be attached as:
+- **Monoubiquitin**: on histones (H2A, H2B), monoubiquitination signals DNA damage, regulates transcription and DNA repair
+- **K48-linked chains**: the canonical proteasomal degradation signal — chains linked through ubiquitin's lysine 48 are recognized by proteasome receptors and direct the substrate to degradation
+- **K63-linked chains**: non-degradative signal; marks proteins for endosomal sorting, DNA damage tolerance (PCNA), or NF-κB signaling
+- **K11-linked chains**: cell cycle regulation; the APC/C complex uses K11 chains to mark mitotic regulators for degradation
+- **M1-linked (linear) chains**: assembled by the LUBAC complex; activates NF-κB signaling
+
+**PROTAC technology** exploits the ubiquitin system for drug discovery. Proteolysis-Targeting Chimeras are bifunctional molecules that link a binder for a target protein to a recruiter for an E3 ligase, bringing them into proximity and causing the target's ubiquitination and degradation. PROTACs can degrade "undruggable" proteins (those lacking conventional binding pockets) because they don't need to inhibit the target's activity — they just need to bind it transiently. This has opened a new category of cancer drugs.
+</Depth>
+
 ## Why Proteins Are Central to Bioinformatics
 
 Almost everything in bioinformatics ultimately relates to proteins:
@@ -146,3 +173,44 @@ Almost everything in bioinformatics ultimately relates to proteins:
 Proteomics — mass spectrometry-based measurement of protein abundances and modifications — is becoming increasingly important alongside transcriptomics. Unlike mRNA, proteins are directly functional; the correlation between mRNA abundance and protein abundance is only moderate (~0.4–0.6 Pearson r in most studies). The reasons include differential translation efficiency, variable protein stability, and PTM regulation.
 
 Knowing the protein — its sequence, structure, modifications, binding partners, and stability — is knowing what the cell is actually doing right now.
+
+<Decoder
+  bio="Proteins are linear polymers of amino acids that fold into three-dimensional structures. Their function — enzyme, transporter, receptor, structural component — is entirely determined by their shape. A single amino acid change can abolish or alter function entirely."
+  dev="A protein is a compiled and linked binary. The amino acid sequence is machine code, the 3D fold is the loaded executable in memory. Post-translational modifications (phosphorylation, glycosylation) are runtime patches — they change behavior without recompiling. A missense mutation is a single byte flip that can crash the process or silently corrupt state."
+/>
+
+<Lab title="Amino Acid Composition" code={`# Proteins are chains of amino acids.
+# Each amino acid has distinct chemical properties that determine how the protein folds.
+
+PROPERTIES = {
+    "A": "hydrophobic", "V": "hydrophobic", "I": "hydrophobic",
+    "L": "hydrophobic", "F": "hydrophobic", "W": "hydrophobic",
+    "G": "hydrophobic", "P": "hydrophobic", "M": "hydrophobic",
+    "S": "polar", "T": "polar", "C": "polar", "Y": "polar",
+    "N": "polar", "Q": "polar",
+    "D": "charged(-)", "E": "charged(-)",
+    "K": "charged(+)", "R": "charged(+)", "H": "charged(+)",
+}
+
+def profile(seq):
+    counts = {}
+    for aa in seq.upper():
+        prop = PROPERTIES.get(aa, "unknown")
+        counts[prop] = counts.get(prop, 0) + 1
+    return counts
+
+# A short peptide from insulin B-chain
+insulin_b_chain = "FVNQHLCGSHLVEALYLVCGERGFFYTPKT"
+
+result = profile(insulin_b_chain)
+total = len(insulin_b_chain)
+
+print("Peptide:", insulin_b_chain)
+print("Length :", total, "amino acids")
+print()
+for prop, count in sorted(result.items()):
+    bar = "#" * count
+    print(f"  {prop:14}: {bar} ({count})")
+print()
+print("Hydrophobic residues fold inward, away from water.")
+print("Charged residues face outward, enabling solubility and interactions.")`} />

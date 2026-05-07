@@ -35,10 +35,10 @@ export const CURRICULUM: Part[] = [
     number: 2,
     chapters: [
       { slug: "dna-the-source-code", number: "2.1", titleEn: "DNA: The Source Code", titlePt: "DNA: o código-fonte", estimatedMinutes: 18, hasCode: false, hasLab: true },
-      { slug: "genes-functions-in-the-source-code", number: "2.2", titleEn: "Genes: Functions in the Source Code", titlePt: "Genes: funções no código-fonte", estimatedMinutes: 14, hasCode: false },
-      { slug: "replication-the-git-clone-of-life", number: "2.3", titleEn: "Replication: The git clone of Life", titlePt: "Replicação: o git clone da vida", estimatedMinutes: 12, hasCode: false },
-      { slug: "rna-the-bytecode", number: "2.4", titleEn: "RNA: The Bytecode", titlePt: "RNA: o bytecode", estimatedMinutes: 10, hasCode: false },
-      { slug: "proteins-the-runtime-executable", number: "2.5", titleEn: "Proteins: The Runtime Executable", titlePt: "Proteínas: o executável em runtime", estimatedMinutes: 16, hasCode: false },
+      { slug: "genes-functions-in-the-source-code", number: "2.2", titleEn: "Genes: Functions in the Source Code", titlePt: "Genes: funções no código-fonte", estimatedMinutes: 14, hasCode: false, hasLab: true },
+      { slug: "replication-the-git-clone-of-life", number: "2.3", titleEn: "Replication: The git clone of Life", titlePt: "Replicação: o git clone da vida", estimatedMinutes: 12, hasCode: false, hasLab: true },
+      { slug: "rna-the-bytecode", number: "2.4", titleEn: "RNA: The Bytecode", titlePt: "RNA: o bytecode", estimatedMinutes: 10, hasCode: false, hasLab: true },
+      { slug: "proteins-the-runtime-executable", number: "2.5", titleEn: "Proteins: The Runtime Executable", titlePt: "Proteínas: o executável em runtime", estimatedMinutes: 16, hasCode: false, hasLab: true },
       { slug: "the-central-dogma", number: "2.6", titleEn: "The Central Dogma", titlePt: "O Dogma Central", estimatedMinutes: 8, hasCode: false, hasLab: true },
       { slug: "biopython-basics", number: "2.7", titleEn: "In Practice: Biopython Basics", titlePt: "Na Prática: Biopython básico", estimatedMinutes: 25, hasCode: true },
     ],
@@ -76,9 +76,9 @@ export const CURRICULUM: Part[] = [
   {
     number: 6,
     chapters: [
-      { slug: "mutations-and-variants", number: "6.1", titleEn: "Mutations and Variants", titlePt: "Mutações e Variantes", estimatedMinutes: 12, hasCode: false },
+      { slug: "mutations-and-variants", number: "6.1", titleEn: "Mutations and Variants", titlePt: "Mutações e Variantes", estimatedMinutes: 12, hasCode: false, hasLab: true },
       { slug: "cancer-when-control-fails", number: "6.2", titleEn: "Cancer: When Control Fails", titlePt: "Câncer: quando o controle falha", estimatedMinutes: 15, hasCode: false },
-      { slug: "evolution-as-optimization", number: "6.3", titleEn: "Evolution as Optimization", titlePt: "Evolução como Otimização", estimatedMinutes: 14, hasCode: false },
+      { slug: "evolution-as-optimization", number: "6.3", titleEn: "Evolution as Optimization", titlePt: "Evolução como Otimização", estimatedMinutes: 14, hasCode: false, hasLab: true },
       { slug: "genetic-diseases-and-pathogenic-variants", number: "6.4", titleEn: "Genetic Diseases and Pathogenic Variants", titlePt: "Doenças Genéticas e Variantes Patogênicas", estimatedMinutes: 16, hasCode: false },
       { slug: "vcf-files-with-python", number: "6.5", titleEn: "In Practice: VCF Files with Python", titlePt: "Na Prática: arquivos VCF com Python", estimatedMinutes: 30, hasCode: true },
     ],

@@ -143,6 +143,23 @@ Usado na genômica clínica: a alta expressão de um gene prevê pior sobrevivê
 
 Nas análises do TCGA (The Cancer Genome Atlas), a regressão de Cox com expressão gênica como uma variável contínua testa o valor prognóstico em milhares de genes simultaneamente — exigindo correção de FDR.
 
+<Depth title="A suposição de riscos proporcionais e quando as curvas de sobrevivência se cruzam">
+A suposição mais importante do modelo de Cox são os **riscos proporcionais (PH)**: a razão de risco entre grupos é constante ao longo do tempo. Se um medicamento reduz inicialmente a mortalidade em 40%, mas seu efeito diminui após 3 anos, a razão de risco não é constante — ela muda ao longo do tempo — e a estimativa de HR única do modelo de Cox é uma média enganosa.
+
+A indicação mais visível de violação de PH são as **curvas de sobrevivência cruzadas**: se as curvas de Kaplan-Meier para dois grupos se cruzam, o grupo que começa pior acaba melhor (ou vice-versa), o que é definitoriamente incompatível com uma razão de risco constante. O teste de log-rank também perde poder e se torna não confiável quando o PH é violado.
+
+Diagnósticos práticos para violação de PH:
+- **Teste de resíduos de Schoenfeld** (`cox.zph()` em R): testa se os resíduos de Schoenfeld escalonados estão correlacionados com o tempo. Um p-valor significativo indica que o efeito de uma covariável muda ao longo do tempo — violação de PH.
+- **Gráfico log-log de sobrevivência**: se as curvas -log(-log(S(t))) são paralelas, o PH é mantido. Curvas não paralelas indicam violação.
+
+Quando o PH é violado, as alternativas incluem:
+- **Tempo médio restrito de sobrevivência (RMST)**: relata o tempo de sobrevivência esperado até um horizonte de tempo especificado. Interpretável como área sob a curva de sobrevivência até o tempo τ. Não requer PH.
+- **Modelos de Cox com variáveis dependentes do tempo**: permitem que a razão de risco mude ao longo do tempo incluindo termos de interação com o tempo.
+- **Modelos paramétricos flexíveis** (Royston-Parmar): modelam o risco de linha de base com splines, permitindo modelagem flexível de efeitos variáveis no tempo.
+
+Em ensaios clínicos de imunoterapia, a violação de PH é comum: os respondedores à imunoterapia têm um início lento de benefício que eventualmente supera a quimioterapia, mas os respondedores precoces podem morrer antes que o benefício comece — produzindo curvas que se separam tardiamente e se cruzam cedo. Relatar apenas o p-valor de log-rank de tal ensaio oculta a dinâmica real do tratamento.
+</Depth>
+
 ## Correlação
 
 ### Correlação de Pearson
@@ -187,3 +204,15 @@ Um p-valor diz se um efeito existe; não diz se ele importa. Com amostras grande
 - **AUC (AUROC)**: capacidade discriminativa de um biomarcador. AUC = 0,5 é aleatório; AUC > 0,75 é clinicamente útil; AUC > 0,9 é excelente.
 
 Relatar tanto o p-valor quanto o tamanho do efeito, com intervalos de confiança, é cada vez mais exigido por periódicos e é cientificamente necessário para interpretar resultados. Um fold change de 1,1 com p = 10⁻¹⁰ (de um enorme estudo de transcriptômica) pode não ser biologicamente relevante. Um fold change de 3 com p = 0,04 (de um estudo pequeno) pode ser muito importante, mas mal replicado.
+
+<Depth title="Por que a escolha do conjunto de fundo domina os resultados de enriquecimento de conjuntos de genes">
+Os testes hipergeométrico e exato de Fisher para enriquecimento de conjuntos de genes são altamente sensíveis à escolha do **fundo** (também chamado de "universo" ou conjunto de referência). O teste pergunta: dados m genes no universo, K na via, n no meu conjunto de consulta e k no overlap — o overlap é significativo? Se m estiver errado, todos os resultados mudam.
+
+O erro comum: usar todos os 20.000 genes codificadores de proteínas como fundo para um teste onde apenas 12.000 foram expressos (detectados acima do ruído) no seu conjunto de dados. Os genes não expressos não podem possivelmente estar no seu conjunto de genes diferencialmente expressos, então eles inflam o fundo sem contribuir com sinal real. Usar todos os 20.000 como fundo torna todos os testes de enriquecimento mais conservadores do que deveriam ser — você está testando contra um universo que inclui genes que não poderiam ter sido detectados.
+
+O fundo correto é **todos os genes que foram testados** — ou seja, todos os genes que passaram no seu filtro de expressão e foram incluídos na análise de expressão diferencial. Se você testou 12.000 genes expressos, seu fundo é 12.000.
+
+Uma segunda sutileza: os bancos de dados de vias diferem enormemente no tamanho dos conjuntos de genes. As vias KEGG têm em média ~50–100 genes; as vias do Reactome podem conter milhares de genes. Conjuntos de genes grandes são quase sempre "significativos" pelo teste hipergeométrico porque com milhares de genes, mesmo uma consulta aleatória os sobreporá substancialmente. Muitos praticantes filtram para vias com 10–500 genes para se concentrar em categorias específicas e biologicamente interpretáveis.
+
+A abordagem de enriquecimento mais interpretável é frequentemente a **Análise de Enriquecimento de Conjuntos de Genes (GSEA)**, que não usa uma divisão binária significativo/não significativo dos genes. Em vez disso, usa a lista completa classificada de genes (por fold change ou p-valor) e testa se os genes em uma via estão enriquecidos no topo ou na parte inferior da classificação. A GSEA é menos sensível à escolha de limiar e captura o enriquecimento direcional (via regulada para cima ou para baixo) em vez de apenas a significância do overlap.
+</Depth>

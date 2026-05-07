@@ -111,6 +111,22 @@ This is wrong. The feature selection used all samples including the test fold, s
 
 In scikit-learn, this means using `Pipeline` to chain feature selection + model — the pipeline is then passed to `cross_validate`, ensuring correct separation.
 
+<Depth title="Data leakage in biological ML: the forms it takes beyond feature selection">
+Feature selection leakage is the most discussed form of data contamination in biological ML, but it is far from the only form. Recognizing all the ways test data can leak into training is essential for producing trustworthy results.
+
+**Normalization leakage**: if you compute the mean and standard deviation for feature scaling across the full dataset (train + test) and then apply them to both splits, you have leakage — the test data influenced the scaling parameters. The correct approach: fit the scaler on training data only, then apply the fitted scaler to test data. In scikit-learn, this is automatic if you use a Pipeline with `StandardScaler` inside it; it breaks if you call `scaler.fit_transform(X_all)` before splitting.
+
+**Imputation leakage**: imputing missing values using the mean of the full dataset (rather than the training set mean only) is leakage. The test set mean affects what value gets filled into both sets.
+
+**Outcome-based filtering leakage**: in survival analysis, filtering patients to "informative" cases (e.g., removing censored patients because they have uncertain outcomes) before splitting can introduce selection bias. The filtering criterion must be applied only to training data or be completely orthogonal to the outcome.
+
+**Temporal leakage**: in clinical datasets, training on patients from 2010–2020 and testing on patients from 2018–2020 creates overlap in time — patients treated in 2018 may appear in both splits. For realistic prospective validation, split by date strictly (train before 2018, test after 2018).
+
+**Patient-level leakage in tissue analysis**: if you have 5 biopsies per patient and split by biopsy, biopsies from the same patient appear in both train and test. The model learns patient-level factors (age, germline genetics, treatment history) that correlate with outcome, giving inflated performance. Split by patient, not by biopsy.
+
+A useful mental model: ask "does any information from the test set, at any point in the pipeline, influence any parameter or decision that affects the model trained on the training set?" If yes, you have leakage.
+</Depth>
+
 ### Independent Test Set vs. Cross-Validation
 
 For clinical biomarker development, **cross-validation is not sufficient** for claiming clinical validity. Cross-validation estimates generalization within the same cohort; truly independent validation requires:
@@ -234,3 +250,21 @@ The goal is usually not to build the single best model, but to identify which fe
 | Clinical ML + reporting | mlr3 (R), scikit-learn Pipelines |
 
 The scikit-learn `Pipeline` API deserves special mention: it chains preprocessing → feature selection → model into a single object that integrates cleanly with cross-validation, preventing data leakage and making model serialization cleaner.
+
+<Depth title="SHAP values in practice: what they tell you and what they don't">
+SHAP (SHapley Additive exPlanations) has become the dominant interpretability method in biological ML because it provides a theoretically grounded decomposition of model predictions: each feature's SHAP value is its marginal contribution to the prediction relative to the expected model output across the training distribution.
+
+For a practical understanding: a SHAP value of +0.4 for TP53 in a sample means that the TP53 expression level in that sample pushed the model's predicted cancer probability up by 0.4 relative to baseline (average prediction). Summing all SHAP values for a sample gives the model's log-odds output for that sample. This additive decomposition works regardless of model complexity.
+
+What SHAP tells you:
+- **Global feature importance**: the mean absolute SHAP value across all samples ranks features by their average contribution.
+- **Direction of effect**: positive SHAP values indicate features that increase the predicted probability; negative values decrease it.
+- **Sample-specific reasoning**: for any individual sample, you can see exactly which features drove the prediction high or low — enabling "why did the model predict this patient as high-risk?"
+
+What SHAP does NOT tell you:
+- **Causality**: a gene with high SHAP importance is not necessarily a causal driver of the outcome. It may be a bystander that correlates with the true driver. SHAP measures the feature's contribution to the model's prediction, not to the underlying biology.
+- **Feature independence**: SHAP values are computed by marginalizing over the training distribution, which can produce unexpected values when features are highly correlated. Two co-regulated genes in the same pathway may each show moderate SHAP values when the true driver is either one of them — the SHAP "credit" is distributed among correlated predictors.
+- **Model correctness**: a model that learned spurious correlations (e.g., batch effects) will produce SHAP values explaining those spurious correlations. High SHAP importance for a batch-associated gene is a red flag, not a biological finding.
+
+The most useful workflow in biological ML: compute SHAP → check whether top features make biological sense → run pathway enrichment on top features → validate key features with independent experiments or literature. SHAP is the bridge between the model's black-box predictions and biological interpretation, but it requires the biologist's judgment to distinguish meaningful signal from methodological artifact.
+</Depth>

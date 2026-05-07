@@ -108,6 +108,23 @@ RUN conda env create -f environment.yml
 
 **Melhores práticas**: defina seu ambiente como um Dockerfile ou arquivo de ambiente Conda, construa o container e registre o hash da imagem na configuração do seu pipeline. O hash da imagem (SHA256) é uma impressão digital exata do ambiente de software.
 
+<Depth title="Como tornar Dockerfiles e builds de container determinísticos">
+Uma imagem Docker construída a partir do mesmo Dockerfile em dois dias diferentes pode produzir binários diferentes se a tag da imagem base (`ubuntu:22.04`) foi atualizada com patches de segurança ou se o `apt-get install` resolve pacotes para versões mais recentes. Isso anula o propósito da containerização para reprodutibilidade.
+
+**Fixe tudo na imagem base**: use uma base fixada por digest (`FROM ubuntu@sha256:abc123...`) em vez de uma tag. Tags são mutáveis; digests são imutáveis. Para imagens baseadas em conda, fixe também o checksum do instalador do miniconda.
+
+**O cache de camadas é uma armadilha de reprodutibilidade**: o cache de build do Docker reutiliza camadas quando as instruções não mudaram textualmente. Mas se a camada executa `apt-get update && apt-get install -y samtools`, a versão do pacote instalado depende do estado do repositório apt no momento do build, não do texto do Dockerfile. Builds subsequentes com cache quente ignoram a instalação e reutilizam a camada antiga — dando a versão antiga. Builds subsequentes com cache frio buscam novos pacotes — dando uma versão diferente. A correção é fixar versões explícitas de pacotes: `apt-get install -y samtools=1.17-1` ou, melhor, instalar todas as ferramentas via conda onde as versões são explicitamente travadas.
+
+**O fluxo de trabalho padrão-ouro**:
+1. Escreva um `environment.yml` com todas as ferramentas fixadas em versões exatas
+2. Construa uma imagem Docker: `conda env create -f environment.yml && conda clean -a`
+3. Registre o digest da imagem resultante: `docker inspect --format='{{index .RepoDigests 0}}' myimage:tag`
+4. Faça commit do digest (não apenas da tag) na configuração do seu pipeline
+5. Use `docker pull myimage@sha256:...` em CI/CD — isso garante ser idêntico byte a byte independentemente de quando ou onde é executado
+
+**Arquivos Singularity .sif** fornecem uma garantia adicional: uma vez construído, um arquivo `.sif` é um arquivo imutável único. Arquivar o arquivo `.sif` junto com seus dados e código na submissão é a forma mais completa de preservação do ambiente de software atualmente disponível.
+</Depth>
+
 <Callout type="info" title="Containers em clusters HPC">
 A maioria dos clusters HPC não permite Docker (requer root), mas suporta Singularity/Apptainer. Nextflow e Snakemake suportam Singularity nativamente: especifique uma imagem de container por regra/processo, e o gerenciador de fluxo de trabalho puxa e executa o container automaticamente. Esta é a abordagem recomendada para portabilidade do pipeline em sistemas HPC.
 </Callout>
@@ -265,6 +282,25 @@ torch.cuda.manual_seed_all(SEED)
 ```
 
 Relate a semente nos métodos. Se a análise for sensível à escolha da semente, execute com múltiplas sementes e relate a distribuição dos resultados.
+
+<Depth title="Fontes não óbvias de não-determinismo em pipelines de bioinformática">
+Fixar `numpy.random.seed` e `torch.manual_seed` é necessário, mas não suficiente. Pipelines de bioinformática têm várias fontes adicionais de não-determinismo que são fáceis de ignorar.
+
+**Não-determinismo de ponto flutuante**: operações de GPU são não-determinísticas por padrão porque reduções paralelas (somando muitos floats em paralelo) produzem erros de arredondamento diferentes dependendo do escalonamento de threads. O `torch.use_deterministic_algorithms(True)` do PyTorch impõe kernels CUDA determinísticos — com custo de desempenho. Algumas operações não têm implementação CUDA determinística e lançarão um erro, forçando fallback para CPU. Rotinas BLAS/LAPACK na CPU também têm ordem de soma dependente de threading; defina `OMP_NUM_THREADS=1` e `MKL_NUM_THREADS=1` para álgebra linear CPU totalmente determinística.
+
+**Paralelismo de ferramentas**: STAR (alinhador de RNA-seq), BWA-MEM e muitas outras ferramentas de bioinformática produzem saída onde a ordem dos registros depende do escalonamento de threads ao executar com múltiplos núcleos. O arquivo BAM contém as mesmas leituras, mas em ordem diferente — o que pode mudar a saída de ferramentas downstream que processam registros sequencialmente (ex.: `samtools markdup` em modo não ordenado por coordenada). Sempre ordene arquivos BAM por coordenada e use marcação de duplicatas ordenada por coordenada.
+
+**Ordem de iteração de mapas hash**: dicts Python preservam a ordem de inserção desde a versão 3.7, mas muitas bibliotecas de extensão C (pysam, internos do pandas) usam mapas hash não ordenados para desempenho. Scripts que iteram sobre conjuntos de genes ou dicionários de anotação sem ordenar podem produzir arquivos de saída com ordem diferente que são logicamente equivalentes mas diferem byte a byte, quebrando verificações de reprodutibilidade baseadas em checksum.
+
+**Desvio de versão de anotação do genoma**: usar `Homo_sapiens.GRCh38.dna.primary_assembly.fa` sem registrar o número de versão do Ensembl (ex.: release 109) significa que re-baixar o "mesmo" arquivo mais tarde pode dar uma anotação diferente. Sempre registre a URL completa com versão, compute um checksum SHA256 no download e armazene ambos na configuração do seu pipeline junto com os arquivos de dados.
+
+**Lista de verificação prática para determinismo completo**:
+- Fixe todas as sementes aleatórias (Python, NumPy, PyTorch, R `set.seed`)
+- Ordene arquivos intermediários (BAM, BED, VCF) antes de etapas downstream
+- Fixe versões de genoma/anotação com checksums
+- Use `torch.use_deterministic_algorithms(True)` para treinamento de redes neurais
+- Teste reprodutibilidade: execute o pipeline duas vezes e faça diff das saídas
+</Depth>
 
 ## Qualidade do Código na Análise
 

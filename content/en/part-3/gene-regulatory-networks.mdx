@@ -74,6 +74,16 @@ One master regulator controls a set of downstream genes. All target genes are co
 
 Multiple TFs control the same set of genes in a combinatorial manner. This allows fine-grained integration of multiple signals — a gene is activated only when TF_A AND TF_B are present, or TF_A OR TF_C.
 
+<Depth title="Why feed-forward loops are so prevalent: robustness against noise">
+Evolution has selected for feed-forward loops because they implement a specific computational property that is useful in noisy biological environments: **noise filtering**. A single-step regulation (A → C) means any fluctuation in A immediately changes C. With a coherent C1-FFL (A → B → C, plus A → C, with AND logic at C), brief fluctuations in A do not trigger C expression — only sustained A signals do.
+
+The quantitative argument: if A has a typical half-life noise fluctuation of ~10 minutes, and B requires ~20 minutes to accumulate to threshold, then any A pulse shorter than ~20 minutes produces no C output. The FFL effectively low-pass filters the input signal. In the context of bacterial gene regulation, where TF concentrations fluctuate stochastically, this prevents wasteful synthesis of downstream proteins in response to transient environmental noise.
+
+Incoherent FFLs solve a different problem: **adaptation**. When a signal turns on permanently, the cell often needs a transient burst of response followed by return to baseline — not a sustained one. The I1-FFL delivers this: A activates C immediately, but also activates B which represses C, so after B accumulates the output falls. This is the pulse-generator function seen in adaptation to sustained stimuli.
+
+The reason network motifs appear more than expected by chance is not just functional selection — it also reflects the mechanism of gene regulatory evolution. TFs spread their binding sites through the genome over evolutionary time; once a TF binds near gene B and gene C, both A→B and A→C edges exist, and if B also regulates C (for independent reasons), the FFL emerges as a byproduct of independent regulatory innovations.
+</Depth>
+
 ## Master Regulators and Cell Identity
 
 Some TFs act as **master regulators** — single factors sufficient to drive cell fate decisions. They typically:
@@ -115,6 +125,22 @@ TFs recognize specific short DNA sequences (motifs) of 6–20 bp. Given a set of
 
 The gold standard: knock out or overexpress TFs and measure the transcriptional response. This directly measures causal regulatory relationships. Large-scale CRISPR screens now allow systematic perturbation of all TFs in a cell type with transcriptomic readout (**Perturb-seq / CROP-seq**).
 
+<Depth title="SCENIC and single-cell GRN inference: technical details">
+**SCENIC** (Single-Cell rEgulatory Network Inference and Clustering) is worth understanding in depth because it illustrates the multi-layer nature of GRN inference from scRNA-seq data.
+
+The pipeline has three stages:
+
+**1. Co-expression modules (GRNBoost2 / GENIE3)**: A gradient-boosted tree model predicts the expression of each TF's putative target genes from the expression of all other genes. Genes with high predictive weight are candidate targets. This step is purely correlational — it says "these genes tend to change together with this TF."
+
+**2. Regulon pruning (RcisTarget)**: The candidate TF-target pairs from step 1 are filtered by requiring that the TF's binding motif is enriched in the cis-regulatory regions of the target genes. This converts correlational co-expression into a motif-supported regulatory relationship. Motif databases (JASPAR, TRANSFAC) and genome annotation are required.
+
+**3. Activity scoring (AUCell)**: For each cell in the scRNA-seq dataset, the activity of each regulon (TF + its pruned targets) is scored using the AUC (Area Under the Curve) of the recovery curve for regulon genes when genes are ranked by expression. This gives a "regulon activity" score per cell, independent of the expression of the TF itself.
+
+The result is a **regulon × cell matrix** that can be used for dimensionality reduction, clustering, and trajectory inference — often revealing cell state structure invisible in the raw gene expression matrix. A practical insight: SCENIC-based clustering sometimes separates cells that appear identical by expression but have different TF regulatory programs active.
+
+Computational cost: SCENIC is expensive for large datasets (>50,000 cells). pySCENIC (Python implementation) and GRNBoost2 (a faster alternative to GENIE3) make it tractable.
+</Depth>
+
 ## Boolean Network Models
 
 One approach to modeling GRN dynamics: **Boolean networks**, where each gene is ON or OFF and regulatory logic is encoded as Boolean functions:
@@ -153,6 +179,11 @@ Cancer is, in part, a disease of dysregulated GRNs. Oncogenes hijack regulatory 
 **KRAS → RAF → MEK → ERK → ELK1/c-Fos**: an oncogenic signaling cascade that ultimately activates transcription of cell proliferation genes. KRAS mutations are the most common activating mutations in human cancer (~25%). The network amplifies the constitutive KRAS signal through multiple tiers of kinase cascades.
 
 Identifying which master regulatory TF is driving a cancer's transcriptional state — and finding vulnerabilities in that TF or its dependencies — is a major goal of cancer transcriptomics.
+
+<Decoder
+  bio="Gene regulatory networks are interconnected webs of transcription factors, enhancers, and target genes that control cell identity and response to signals. They exhibit feedback loops, bistability, and oscillations — dynamic behaviors that emerge from simple molecular interactions."
+  dev="A gene regulatory network is a distributed state machine with feedback. Transcription factors are services that read and write to a shared config store (the genome). Positive feedback loops create bistability — the cell locks into one of two stable states (e.g., differentiated vs. undifferentiated). Negative feedback creates oscillators. The emergent behaviors are the same as in any distributed system: deadlock, cascades, and self-organization."
+/>
 
 ## Graph Analysis of GRNs
 

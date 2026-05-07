@@ -32,6 +32,16 @@ Two main solutions:
 
 FDR at q=0.05 means 5% of your called significant results are expected to be false positives. This is appropriate for exploratory analysis where you want to find real signals for follow-up, at the cost of some false positives.
 
+<Depth title="How the Benjamini-Hochberg procedure actually works — and when it breaks down">
+The BH procedure is elegantly simple: sort your m p-values in ascending order, find the largest rank k such that p(k) ≤ k × q / m, and declare all tests 1 through k significant. The guarantee is that the **expected** FDR ≤ q when the test statistics are independent or have positive regression dependence (PRDS), which covers most biological scenarios.
+
+The key word is "expected." In a single experiment with 200 significant genes at q=0.05, you expect 10 to be false positives — but you could easily have 0 or 30. The FDR is a property of the procedure's long-run behavior, not a statement about any individual experiment. This is a critical conceptual difference from confidence intervals, which have a frequentist guarantee per application.
+
+BH breaks down under **negative correlation between tests**, which can occur when the null hypothesis pool is dominated by correlated tests (e.g., testing correlated SNPs in the same LD block across many individuals). In this case, the Benjamini-Yekutieli (BY) procedure is the conservative alternative: replace q/m with q / (m × Σ1/i), which is much more conservative. In practice, most genomics analyses use BH and accept the mild liberal behavior under correlation as a tolerable approximation.
+
+A subtler issue: BH assumes the p-values under the null are uniformly distributed on [0, 1]. If your test statistic has the wrong distribution (e.g., you used a t-test on count data, or failed to account for overdispersion), the null p-values will not be uniform — some will be anti-conservative (pile up near 0) and you will have inflated FDR beyond q. Always check your p-value histogram: a well-calibrated test should show a flat distribution for non-significant p-values with an enrichment near 0 for true positives. A spike near 1 indicates overly conservative tests; any non-flat distribution in the body indicates miscalibration.
+</Depth>
+
 <Callout type="info" title="Why the FDR matters so much">
 In a DESeq2 differential expression analysis of 20,000 genes, applying Bonferroni would require p < 2.5×10⁻⁶ to be significant. This might leave you with zero findings even when hundreds of genes truly change.
 
@@ -80,6 +90,18 @@ Statistical tests assume observations are independent. Biological data is freque
 **Batch effects**: samples processed in different labs, on different days, or with different reagent lots will cluster by batch rather than biology. Batch effect correction tools (ComBat, limma::removeBatchEffect) or design matrices that include batch as a covariate are essential.
 
 **Technical replicates vs. biological replicates**: sequencing the same RNA library twice (technical replicate) gives highly correlated data — not two independent observations. Only biological replicates (different patients, different animals, different wells of cells) provide truly independent observations. A study with 10 technical replicates and no biological replicates has n=1, regardless of sequencing depth.
+
+<Depth title="Pseudoreplication: the most common statistical sin in biology">
+Pseudoreplication occurs when statistically non-independent observations are treated as independent, inflating the apparent sample size. It is widespread in biology and has been cited as a major contributor to the replication crisis.
+
+The canonical case: a researcher grows cells in 3 wells per condition and measures gene expression. They have 3 biological replicates — adequate for a pilot study. But then they split each well and measure 10 subsamples per well. Reporting "n=30 per condition" treats the 30 measurements as independent when they share all the biological variability of the 3 wells. The true n is still 3; the extra measurements reduce technical noise within wells but add no independent biological information.
+
+The correct analysis uses a **mixed-effects model** or a two-stage approach: average within wells first (giving n=3 per condition), then test the well-level means. The mixed model achieves the same result more flexibly by explicitly modeling the well as a random effect.
+
+Pseudoreplication is especially insidious in animal experiments: imaging 10 neurons per mouse across 5 mice and treating neurons as the unit of analysis gives n=50 — but if you care about the population of mice, the unit is the mouse (n=5). The neuron-level measurements estimate within-mouse variability, not between-mouse variability. For many questions (does this drug change neural activity?), the mouse is the correct unit; for questions about neural coding variability, the neuron level is appropriate. Getting this wrong changes both the denominator of your t-statistic and the biological question you're actually answering.
+
+A useful heuristic: ask "if I were to replicate this experiment with a completely new set of animals/patients/cultures, what would I need to add to have a new independent observation?" The answer defines the unit of replication.
+</Depth>
 
 ## Confounding Variables
 

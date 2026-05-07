@@ -71,6 +71,20 @@ Dentro do íntron, uma sequência de **ponto de ramificação** (~20–50 pb ups
 
 Mutações nos sítios de splicing são uma classe importante de variantes patogênicas. Uma única mudança nucleotídica no `GT` ou `AG` pode causar skipping de éxon (o éxon fica incluído no íntron e é removido), retenção de íntron (o íntron acaba no mRNA) ou ativação de sítio de splicing críptico. Todos esses alteram ou destroem o produto proteico.
 
+<Depth title="Como o spliceossomo funciona e por que importa para a interpretação de variantes">
+O spliceossomo não é uma estrutura estática — ele se monta do zero em cada íntron a partir de cinco complexos snRNA-proteína (snRNPs) chamados U1, U2, U4, U5 e U6, cada um contendo um pequeno RNA nuclear que faz pares de bases com sequências no pré-mRNA.
+
+A reação prossegue em dois passos de transesterificação:
+1. O 2'-OH da adenosina do ponto de ramificação ataca o sítio de splicing 5', clivando a junção éxon-íntron e formando um intermediário em laço — o íntron se dobra sobre si mesmo.
+2. O 3'-OH do éxon liberado ataca o sítio de splicing 3', unindo os dois éxons e liberando o íntron em laço, que é então desestruturado e degradado.
+
+**Por que isso importa para a interpretação de variantes**: a maioria das ferramentas de anotação de variantes sinaliza os dinucleotídeos dos sítios de splicing 5' e 3' (`GT`, `AG`), mas perde **mutações no ponto de ramificação** e **variantes intrônicas profundas** que ativam éxons crípticos. Aproximadamente 10–15% das variantes causadoras de doenças afetam o splicing mas não estão nos sítios de splicing canônicos — elas interrompem elementos regulatórios de splicing como **enhancers de splicing exônico (ESEs)** ou **silenciadores de splicing intrônico (ISS)**.
+
+SpliceAI (um modelo de deep learning da Illumina) e CADD-Splice predizem o efeito de qualquer variante no splicing com razoável precisão, incluindo posições não canônicas. Ao analisar uma variante próxima a um éxon com impacto funcional pouco claro no nível proteico, sempre verifique seu efeito previsto no splicing — uma variante codificante sinônima ou um SNP intrônico "benigno" que interrompe um ESE pode ser tão prejudicial quanto uma mutação missense.
+
+O **splicing alternativo** é o mecanismo pelo qual um único gene pode produzir múltiplas isoformas proteicas — diferentes combinações de éxons unidos em diferentes mRNAs. O genoma humano codifica ~20.000 genes codificantes de proteínas, mas produz >100.000 isoformas proteicas distintas. Quase todos os genes humanos com múltiplos éxons sofrem splicing alternativo, e muitos padrões de splicing são específicos de tecido. Ferramentas de RNA-seq cientes de isoformas (como Salmon, RSEM ou kallisto) são necessárias para quantificar qual isoforma está expressa, não apenas se o gene está expresso.
+</Depth>
+
 ### A Sequência Codificante (CDS) e a Janela de Leitura Aberta
 
 A **sequência codificante (CDS)** é a porção do mRNA maduro que é traduzida em proteína. Começa com um códon de início (`AUG`, codificando metionina) e termina com um códon de parada (`UAA`, `UAG` ou `UGA`).
@@ -94,6 +108,20 @@ O código é:
 - **Sem vírgulas** — sem delimitadores entre códons; a janela de leitura é estabelecida pelo códon de início
 
 A degenerescência não é aleatória. Códons sinônimos (codificando o mesmo aminoácido) frequentemente diferem apenas na terceira posição — a posição de "wobble". Isso torna o código mais robusto a mutações pontuais: uma mudança na terceira posição do códon frequentemente não muda o aminoácido.
+
+<Depth title="Viés de uso de códons e seus efeitos downstream na expressão">
+Nem todos os códons sinônimos são iguais na prática — organismos diferentes (e até tecidos diferentes no mesmo organismo) preferem certos códons em detrimento de outros. Isso é o **viés de uso de códons**, e tem consequências reais para a rapidez e precisão com que uma proteína é feita.
+
+A preferência surge do pareamento entre a frequência dos códons e a abundância de tRNA. Se um códon é raro (poucos tRNAs correspondentes disponíveis), o ribossomo para nessa posição — elongação mais lenta, maior chance de incorporação incorreta ou terminação prematura. Proteínas altamente expressas são predominantemente codificadas por códons frequentes; códons raros aparecem mais frequentemente em genes com baixa expressão ou rigidamente regulados.
+
+Implicações práticas:
+
+- **Expressão de proteínas em sistemas heterólogos**: ao expressar uma proteína humana em *E. coli*, códons comuns em humanos podem ser raros em *E. coli*, causando baixo rendimento ou produtos truncados. A **otimização de códons** — reescrever a sequência com códons preferidos pelo hospedeiro, mantendo a sequência de aminoácidos inalterada — pode melhorar o rendimento 10–100 vezes. Essa é a prática padrão em biotecnologia e fabricação de vacinas de mRNA.
+- **Sinais evolutivos**: mutações sinônimas que trocam códons raros por comuns nem sempre são neutras. A seleção no uso de códons foi observada em genes altamente expressos em vários organismos, e o uso de códons pode influenciar o dobramento co-traducional (já que pausas mais lentas do ribossomo dão tempo para os domínios se dobrarem antes que o próximo domínio emerja).
+- **Interpretação de variantes**: uma variante sinônima em uma posição de códon que troca um códon comum por um raro não deve ser automaticamente descartada como benigna. Se o códon afetado está em um gene altamente expresso ou próximo a um domínio funcionalmente importante, pode afetar os níveis proteicos ou o dobramento.
+
+Ferramentas como o Índice de Adaptação de Códons (CAI) quantificam quão bem o uso de códons de uma sequência corresponde ao seu organismo hospedeiro. Se você está projetando um gene sintético ou interpretando dados de expressão, conhecer o CAI do construto ou transcrito é informativo.
+</Depth>
 
 ## Pseudogenes e Famílias Gênicas
 
@@ -130,3 +158,34 @@ Quase toda análise de bioinformática envolve limites de genes em algum nível:
 - **Design de CRISPR**: guias próximos a um sítio de splicing podem interromper o splicing mesmo que não atinjam a sequência codificante diretamente.
 
 O gene não é apenas um rótulo ou um nome. É uma unidade precisa e estruturada com lógica regulatória, organização interna e saídas definidas. Tratá-lo como uma simples posição em um cromossomo perde a maior parte da biologia.
+
+<Decoder
+  bio="Um gene é um segmento discreto de DNA que codifica um produto funcional — geralmente uma proteína, às vezes um RNA. Os genes incluem não apenas a sequência codificante, mas regiões regulatórias (promotor, enhancers) que controlam quando e onde a expressão ocorre."
+  dev="Um gene é uma definição de função com sua própria configuração: o promotor é a assinatura da função e o modificador de acesso, enhancers são feature flags que alteram a expressão em contextos específicos, a sequência codificante é o corpo da função, e os íntrons são comentários inline removidos antes da execução. O genoma é uma base de código com ~20.000 dessas funções."
+/>
+
+<Lab title="Estrutura de um Gene" code={`# Um modelo simplificado de estrutura gênica.
+# Genes reais têm promotores, éxons (codificantes) e íntrons (não codificantes).
+
+gene = "TATAAA--EXON1--GTAAGT--INTRON--AGGTCC--EXON2--TAA"
+
+def extract_exons(gene_str):
+    parts = gene_str.split("--")
+    exons = [p for p in parts if p.startswith("EXON")]
+    return exons
+
+def count_elements(gene_str):
+    parts = gene_str.split("--")
+    exons = [p for p in parts if p.startswith("EXON")]
+    introns = [p for p in parts if p.startswith("INTRON")]
+    return len(exons), len(introns)
+
+exons = extract_exons(gene)
+n_exons, n_introns = count_elements(gene)
+
+print("Estrutura do gene:", gene)
+print("Éxons encontrados :", exons)
+print("Contagem de éxons :", n_exons)
+print("Contagem de íntrons:", n_introns)
+print()
+print("Íntrons são removidos antes da tradução -- como remover comentários antes de compilar.")`} />

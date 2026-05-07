@@ -56,6 +56,24 @@ PC coordinates used for:
 
 **Batch effect detection**: if PC1 separates samples by sequencing date rather than by biology, you have a batch effect. This is visualized before any biological interpretation.
 
+<Depth title="What the scree plot elbow actually means — and why it's unreliable">
+The scree plot heuristic — "use PCs before the elbow" — is intuitive but statistically unreliable. The elbow represents the point where the eigenvalue curve transitions from steep to shallow, suggesting a separation between signal and noise. In practice, the elbow is often ambiguous, dataset-dependent, and not consistently interpretable as a signal/noise boundary.
+
+Why the elbow can mislead:
+
+- **Gradual decay without a clear elbow**: in single-cell data with many cell types, variance is distributed across many PCs with no sharp transition. Using 30 vs. 50 PCs may change which rare cell types appear in downstream clustering.
+- **Technical noise vs. biological signal**: batch effects often appear in the first PCs, inflating their eigenvalues. After batch correction, the effective elbow shifts. A PC capturing batch should not be kept just because it explains substantial variance.
+- **Biological signal in later PCs**: a rare cell type comprising 2% of cells may only separate from other cells in PC15–PC25. Stopping at the elbow (PC10) would lose this signal in downstream clustering.
+
+More principled alternatives for choosing the number of PCs:
+
+- **Permutation test (Tracy-Widom)**: compare eigenvalues to those from a permuted dataset. PCs with eigenvalues significantly larger than permuted null are retained. More rigorous but computationally expensive.
+- **Jackstraw test** (implemented in Seurat): subsample genes, recompute PCA, identify PCs that are consistently significant across subsamples.
+- **Downstream stability**: try PCA with 20, 30, 50, 100 PCs as input to clustering; compare clustering stability (using adjusted Rand index between runs). Choose the number of PCs where clustering stabilizes.
+
+The pragmatic recommendation for single-cell analysis: use more PCs rather than fewer. The cost of including noise PCs is minor (slightly noisier k-NN graph); the cost of missing signal PCs is major (losing rare cell types). Starting with 50 PCs and checking that downstream results are stable across 30–50–100 is more reliable than trying to find the "true" elbow.
+</Depth>
+
 <Callout type="info" title="PCA inputs matter enormously">
 For RNA-seq: always log-transform counts before PCA (log2(CPM + 1) or DESeq2's variance-stabilizing transformation). Raw counts violate the assumptions PCA relies on — highly expressed genes dominate the covariance matrix and obscure biological structure. Also filter to highly variable genes; noise from stably expressed genes dilutes signal.
 </Callout>
@@ -232,6 +250,20 @@ A common problem: samples processed in different batches cluster by batch in PCA
 **scVI** (deep generative model): learns a latent representation that accounts for batch effects probabilistically.
 
 **After batch correction**: UMAP and clustering should reflect biology, not technical factors. Always verify with known biological markers — over-correction can merge genuinely different cell types.
+
+<Depth title="Harmony vs. scVI: when probabilistic integration outperforms linear correction">
+Harmony works by iteratively adjusting PC coordinates to remove batch effects: it identifies "cluster centroids" in PC space, computes how much each dataset's cells deviate from the global centroid due to batch, and subtracts this deviation. This is effectively a linear regression of batch effects in PC space. It's fast and works well when batch effects are approximately linear shifts in expression space.
+
+scVI (single-cell variational inference, Lopez et al. 2018) takes a fundamentally different approach: it trains a variational autoencoder that learns a **low-dimensional latent space** from which it can decode gene expression, while explicitly conditioning the decoder on batch information. The encoder produces a latent representation that (by construction) does not contain batch information, because the batch identity is provided separately to the decoder. The model also uses the negative binomial distribution for count data and handles dropout (zero-inflation) explicitly.
+
+When does scVI outperform Harmony?
+
+- **Nonlinear batch effects**: if batch effects change the shape of the expression manifold (not just shift it), linear methods cannot fully correct them. scVI's deep learning can capture nonlinear structure.
+- **Large numbers of datasets from very different protocols** (e.g., integrating 10x Chromium v2, v3, and Smart-seq2): protocol differences affect dropout rates, library sizes, and gene detection rates nonlinearly. scVI models these explicitly.
+- **Downstream tasks requiring probabilistic outputs**: scVI provides posterior distributions over latent variables, enabling principled uncertainty quantification. This is useful when selecting the most reliable cells for trajectory analysis.
+
+The trade-off: Harmony runs in minutes; scVI requires training a neural network (10–30 minutes on a GPU for a typical dataset). For most standard experiments with 2–5 batches of similar protocol, Harmony is adequate and much faster. For meta-analyses integrating dozens of heterogeneous datasets, scVI or its successor scvi-tools (including SCVI, SCANVI, totalVI) is the current recommendation.
+</Depth>
 
 ## Application: Single-Cell RNA-seq Workflow
 

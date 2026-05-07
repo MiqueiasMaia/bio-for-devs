@@ -36,6 +36,20 @@ O insight fundamental: os TFs são em si proteínas codificadas por genes. O sis
 
 O genoma humano codifica aproximadamente **1.600 fatores de transcrição** — cerca de 8% de todos os genes codificantes de proteínas. Muitos TFs funcionam em combinações: o **código combinatório** de TFs presentes determina o perfil de expressão gênica. Um gene específico do fígado pode exigir a ligação simultânea de HNF4α, FOXA2 e C/EBPα ao seu enhancer. Individualmente, nenhum deles é suficiente.
 
+<Depth title="Como a especificidade de ligação dos TFs funciona no nível molecular">
+Cada TF contém um **domínio de ligação ao DNA** que faz contatos específicos de sequência com o sulco maior da dupla hélice. A especificidade vem de pontes de hidrogênio entre cadeias laterais de aminoácidos e bases nucleotídicas — contatos que diferem por apenas alguns átomos entre uma sequência reconhecida e uma não reconhecida.
+
+A **matriz de pesos posicionais (PWM)** de um TF codifica essa preferência probabilisticamente: cada posição no motivo de ligação tem uma distribuição de probabilidade sobre A/C/G/T. A energia de ligação é a soma sobre todas as posições.
+
+O problema é que a especificidade de PWM é limitada: a maioria dos motivos tem 8–12 pb, teoricamente específica para um sítio por ~60 kb de genoma — mas o genoma humano tem muito mais sítios de ligação do que o previsto. Isso ocorre porque:
+
+- **Ligação cooperativa** reduz a afinidade individual necessária. Dois TFs que se ligam fracamente individualmente podem co-ocupar sítios adjacentes de forma estável porque interagem entre si.
+- **Contexto da cromatina** filtra o espaço de busca: um TF só "vê" o DNA livre de nucleossomos. O que parece 10.000 motivos de ligação no genoma são na prática ~500 acessíveis em um determinado tipo celular.
+- **TFs pioneiros** (FOXA1, PU.1, Oct4) são exceções — eles podem se ligar ao DNA envolto em nucleossomos e abri-lo, permitindo que outros TFs sigam. São a vanguarda que reconfigura o estado da cromatina durante as transições de destino celular.
+
+Entender a ligação de TF nessa resolução importa para interpretar dados de ChIP-seq: um pico de ChIP-seq não é apenas "TF X se liga aqui" — ele reflete a interseção de afinidade de sequência, acessibilidade da cromatina e interações cooperativas com outros fatores presentes naquele tipo celular.
+</Depth>
+
 ## Arquitetura do Promotor
 
 O promotor de um gene não é um simples interruptor liga/desliga. É um elemento regulatório com múltiplos módulos funcionais:
@@ -108,6 +122,19 @@ A contagem bruta de reads não é diretamente comparável entre amostras porque 
 - Nunca use RPKM/FPKM para comparação entre amostras — matematicamente inconsistente
 </Callout>
 
+<Depth title="Como enhancers encontram genes-alvo a megabases de distância">
+O problema do dobramento 3D do genoma é uma das questões abertas mais tecnicamente interessantes em genômica. Um enhancer e seu gene-alvo podem estar a centenas de kilobases de distância na sequência linear, mas fisicamente adjacentes no núcleo porque a cromatina intermediária se dobra em alça. Esse loop não é aleatório — é mantido pela **coesina** (um complexo proteico em forma de anel que extrai loops de cromatina) e ancorado em sítios de ligação de **CTCF** (um TF que age como âncora/isolador de loop).
+
+Os cromossomos são organizados em **domínios de associação topológica (TADs)** — regiões de auto-interação tipicamente de 200 kb–2 Mb, separadas por limites ancorados em CTCF. Enhancers e genes dentro do mesmo TAD interagem preferencialmente; interações entre TADs são suprimidas por elementos de fronteira.
+
+Essa arquitetura tem relevância direta para doenças. Deleções de fronteiras de TAD podem colocar um enhancer em contato com um gene que ele normalmente não regula — uma classe de mutação chamada **sequestro de enhancer**, observada em vários distúrbios do desenvolvimento e cânceres.
+
+Do ponto de vista bioinformático, identificar pares enhancer-gene requer:
+- **Hi-C ou Micro-C**: mapeamento de contatos de cromatina em todo o genoma com resolução cada vez mais fina
+- **H3K27ac HiChIP ou PLAC-seq**: mapeamento de contatos especificamente a partir de âncoras de enhancers ativos
+- **Modelo ABC** (Atividade Por Contato): um modelo multiplicativo simples — prevê o efeito regulatório como o produto da atividade do enhancer (sinal H3K27ac) e a frequência de contato (Hi-C), superando métodos apenas de sequência em benchmarks empíricos
+</Depth>
+
 ## Expressão Específica de Tipo Celular
 
 Cada tipo celular possui um perfil de expressão único. Bancos de dados como:
@@ -117,6 +144,16 @@ Cada tipo celular possui um perfil de expressão único. Bancos de dados como:
 
 permitem comparar padrões de expressão entre tecidos e identificar genes específicos de tecido. Genes específicos de tecido são candidatos a biomarcadores de diagnóstico (sua presença no sangue indica dano ao tecido de origem).
 
+<Depth title="Por que contagens de RNA-seq seguem uma distribuição binomial negativa">
+As contagens brutas do RNA-seq são inteiros — você não pode ter 3,7 reads mapeando para um gene. A distribuição natural para dados de contagem é a **distribuição de Poisson**, onde variância igual à média. Mas os dados de RNA-seq mostram consistentemente **superdispersão**: a variância é muito maior que a média, especialmente para genes com baixa expressão.
+
+O motivo é a **variabilidade biológica entre amostras**. Mesmo que você sequencie o mesmo tipo celular nas mesmas condições duas vezes, células individuais têm variação intrínseca nos níveis de transcritos. Essa variância extra — além do ruído de amostragem de Poisson — é o que a binomial negativa captura. A distribuição binomial negativa adiciona um **parâmetro de dispersão** que modela quanta variabilidade extra-Poisson existe para cada gene.
+
+O DESeq2 estima essa dispersão por gene, mas como genes individuais frequentemente têm poucos replicados, ele também usa **shrinkage**: genes com expressão média similar são agrupados para compartilhar informações de dispersão. Esse encolhimento é o motivo pelo qual o DESeq2 funciona razoavelmente bem mesmo com três replicados por condição — ele toma força estatística emprestada de todo o genoma.
+
+Uma implicação prática: **nunca use um teste-t em contagens brutas de RNA-seq**. As suposições são violadas. Mesmo contagens log-transformadas violam normalidade para genes de baixa contagem. Use ferramentas que modelam dados de contagem diretamente (DESeq2, edgeR) ou ao mínimo use uma transformação estabilizadora de variância antes de aplicar testes baseados em distribuição normal.
+</Depth>
+
 ## Análise de Enriquecimento de Vias
 
 Depois de identificar genes diferencialmente expressos, o próximo passo é entender quais processos biológicos são afetados. A **GSEA (Análise de Enriquecimento de Conjunto de Genes)** testa se um conjunto predefinido de genes (uma via, um processo biológico) está enriquecido na parte superior ou inferior de uma lista de genes classificados por mudança de expressão.
@@ -124,6 +161,11 @@ Depois de identificar genes diferencialmente expressos, o próximo passo é ente
 Diferentemente de ORA (análise de super-representação), que usa apenas os genes significativos, a GSEA usa todos os genes classificados — detecta enriquecimento sutil em toda a via mesmo quando nenhum gene único passa no limiar de significância.
 
 Ferramentas: `GSEApy` (Python), `fgsea` (R), Enrichr (web), clusterProfiler (R).
+
+<Decoder
+  bio="A expressão gênica é o processo pelo qual a informação codificada em um gene é usada para produzir um produto funcional. Diferentes tipos celulares expressam diferentes subconjuntos dos ~20.000 genes humanos, produzindo proteomas radicalmente diferentes a partir do mesmo genoma."
+  dev="Expressão gênica é feature flagging no nível molecular. Cada célula tem a base de código completa, mas executa apenas certos módulos. Fatores de transcrição são a configuração de runtime que determina quais genes são carregados. O estado da cromatina é a camada de controle de acesso — DNA firmemente empacotado é protegido contra leitura. O resultado: células hepáticas e neurônios compartilham 100% de seu código-fonte, mas se comportam como aplicações completamente diferentes."
+/>
 
 ## Por Que a Expressão Gênica É Central para a Bioinformática
 

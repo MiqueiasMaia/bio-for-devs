@@ -56,6 +56,24 @@ Coordenadas de PC usadas para:
 
 **Detecção de efeito de lote**: se PC1 separa amostras por data de sequenciamento em vez de biologia, você tem um efeito de lote. Isso é visualizado antes de qualquer interpretação biológica.
 
+<Depth title="O que o cotovelo do scree plot realmente significa — e por que não é confiável">
+A heurística do scree plot — "use PCs antes do cotovelo" — é intuitiva, mas estatisticamente não confiável. O cotovelo representa o ponto onde a curva de autovalores transita de íngreme para suave, sugerindo uma separação entre sinal e ruído. Na prática, o cotovelo é frequentemente ambíguo, dependente do conjunto de dados e não consistentemente interpretável como uma fronteira sinal/ruído.
+
+Por que o cotovelo pode enganar:
+
+- **Decaimento gradual sem cotovelo claro**: em dados de célula única com muitos tipos celulares, a variância é distribuída em muitos PCs sem transição abrupta. Usar 30 vs. 50 PCs pode mudar quais tipos celulares raros aparecem no agrupamento subsequente.
+- **Ruído técnico vs. sinal biológico**: os efeitos de lote frequentemente aparecem nos primeiros PCs, inflando seus autovalores. Após a correção de lote, o cotovelo efetivo muda. Um PC capturando lote não deve ser mantido só porque explica variância substancial.
+- **Sinal biológico em PCs posteriores**: um tipo celular raro compreendendo 2% das células pode apenas se separar de outras células no PC15–PC25. Parar no cotovelo (PC10) perderia esse sinal no agrupamento subsequente.
+
+Alternativas mais fundamentadas para escolher o número de PCs:
+
+- **Teste de permutação (Tracy-Widom)**: comparar autovalores com os de um conjunto de dados permutado. PCs com autovalores significativamente maiores do que o nulo permutado são retidos. Mais rigoroso, mas computacionalmente caro.
+- **Teste Jackstraw** (implementado no Seurat): subsamplear genes, recomputar PCA, identificar PCs que são consistentemente significativos entre subamostras.
+- **Estabilidade downstream**: tentar PCA com 20, 30, 50, 100 PCs como entrada para agrupamento; comparar estabilidade de agrupamento (usando índice Rand ajustado entre execuções). Escolher o número de PCs onde o agrupamento estabiliza.
+
+A recomendação pragmática para análise de célula única: use mais PCs em vez de menos. O custo de incluir PCs de ruído é menor (grafo k-NN ligeiramente mais ruidoso); o custo de perder PCs de sinal é maior (perder tipos celulares raros). Começar com 50 PCs e verificar que os resultados downstream são estáveis em 30–50–100 é mais confiável do que tentar encontrar o cotovelo "verdadeiro".
+</Depth>
+
 <Callout type="info" title="As entradas do PCA importam enormemente">
 Para RNA-seq: sempre transforme logaritmicamente as contagens antes do PCA (log2(CPM + 1) ou a transformação estabilizadora de variância do DESeq2). Contagens brutas violam as suposições nas quais o PCA se baseia — genes altamente expressos dominam a matriz de covariância e obscurecem a estrutura biológica. Também filtre para genes altamente variáveis; o ruído de genes expressos de forma estável dilui o sinal.
 </Callout>
@@ -234,6 +252,20 @@ Um problema comum: amostras processadas em lotes diferentes agrupam por lote em 
 **scVI** (modelo generativo profundo): aprende uma representação latente que leva em conta os efeitos de lote probabilisticamente.
 
 **Após correção de lote**: UMAP e agrupamento devem refletir biologia, não fatores técnicos. Sempre verifique com marcadores biológicos conhecidos — a supercorreção pode fundir tipos celulares genuinamente diferentes.
+
+<Depth title="Harmony vs. scVI: quando a integração probabilística supera a correção linear">
+O Harmony funciona ajustando iterativamente as coordenadas de PC para remover efeitos de lote: ele identifica "centróides de cluster" no espaço de PC, computa quanto as células de cada conjunto de dados se desviam do centróide global devido ao lote, e subtrai esse desvio. Isso é efetivamente uma regressão linear de efeitos de lote no espaço de PC. É rápido e funciona bem quando os efeitos de lote são aproximadamente deslocamentos lineares no espaço de expressão.
+
+O scVI (inferência variacional de célula única, Lopez et al. 2018) adota uma abordagem fundamentalmente diferente: treina um autoencoder variacional que aprende um **espaço latente de baixa dimensão** a partir do qual pode decodificar a expressão gênica, enquanto condiciona explicitamente o decodificador na informação de lote. O encoder produz uma representação latente que (por construção) não contém informação de lote, porque a identidade do lote é fornecida separadamente ao decodificador. O modelo também usa a distribuição binomial negativa para dados de contagem e lida com dropout (inflação de zeros) explicitamente.
+
+Quando o scVI supera o Harmony?
+
+- **Efeitos de lote não lineares**: se os efeitos de lote mudam a forma da variedade de expressão (não apenas a deslocam), os métodos lineares não podem corrigi-los totalmente. O aprendizado profundo do scVI pode capturar estrutura não linear.
+- **Grande número de conjuntos de dados de protocolos muito diferentes** (por exemplo, integrar 10x Chromium v2, v3 e Smart-seq2): as diferenças de protocolo afetam as taxas de dropout, tamanhos de biblioteca e taxas de detecção de genes de forma não linear. O scVI modela esses explicitamente.
+- **Tarefas downstream que requerem saídas probabilísticas**: o scVI fornece distribuições posteriores sobre variáveis latentes, permitindo quantificação principiada de incerteza. Isso é útil ao selecionar as células mais confiáveis para análise de trajetória.
+
+O trade-off: o Harmony executa em minutos; o scVI requer o treinamento de uma rede neural (10–30 minutos em uma GPU para um conjunto de dados típico). Para a maioria dos experimentos padrão com 2–5 lotes de protocolo semelhante, o Harmony é adequado e muito mais rápido. Para meta-análises integrando dezenas de conjuntos de dados heterogêneos, o scVI ou seu sucessor scvi-tools (incluindo SCVI, SCANVI, totalVI) é a recomendação atual.
+</Depth>
 
 ## Aplicação: Fluxo de Trabalho de RNA-seq de Célula Única
 

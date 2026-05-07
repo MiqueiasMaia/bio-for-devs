@@ -77,6 +77,16 @@ dn/dt = α_n(V)(1-n) - β_n(V)n   [K activation gate]
 
 Where m, h, n are gating variables (probabilities of gate being open), and the α/β functions are empirically determined voltage-dependent rate constants. This was a landmark in quantitative biology — a mathematical model that precisely predicted biological behavior from physical principles.
 
+<Depth title="Why the Hodgkin-Huxley model is a software engineering lesson">
+The HH model is a system of coupled ODEs where each variable feeds back into the others — exactly the structure of a reactive event loop. The gating variables m, h, n are not binary flags; they are **continuous probabilities** that evolve according to voltage-dependent kinetics. This makes the neuron a dynamical system with rich, history-dependent behavior that cannot be captured by a simple threshold function.
+
+Each gating variable has two rate constants: α (rate of opening) and β (rate of closing), both functions of membrane voltage V. These were fit empirically to voltage-clamp data from the squid giant axon — Hodgkin and Huxley literally measured how fast channels opened and closed at dozens of voltage levels and fit parametric curves. The resulting α(V) and β(V) functions look arbitrary but encode real biophysics.
+
+A critical detail: the m³h term for the Na⁺ conductance means **three independent activation gates AND one inactivation gate** must all be in the correct state simultaneously for Na⁺ to flow. This cubic dependence creates the sharp threshold: slightly below threshold, the probability of all three activation gates being open simultaneously is very small. Just above threshold, the probability explodes nonlinearly. This is not metaphorical — ion channels are stochastic molecular machines, and the macroscopic HH equations emerge from averaging over many such stochastic channels.
+
+The HH model remains the gold standard for single-neuron simulation. Simpler models (integrate-and-fire, Izhikevich) are used when you want thousands of neurons rather than biophysical accuracy. The trade-off is always the same one you face in software: fidelity versus computational cost.
+</Depth>
+
 ## Synaptic Transmission: Communication Between Neurons
 
 Neurons communicate at **synapses** — specialized junctions between the presynaptic terminal (axon bouton) and postsynaptic membrane (dendrite or soma).
@@ -122,6 +132,16 @@ Real neurons perform more sophisticated computations than simple integrate-and-f
 
 **Inhibitory circuits**: Local interneurons (inhibitory neurons) sculpt the response of excitatory neurons. Feedforward inhibition (stimulation → excitatory neuron AND inhibitory interneuron → inhibitory neuron suppresses excitatory) creates precise temporal windows for integration. Feedback inhibition limits firing rate and creates oscillatory dynamics.
 
+<Depth title="Dendritic spikes and the single-neuron as a deep network">
+The claim that "a single neuron is just a weighted sum plus threshold" was overturned experimentally in the 1990s–2000s. Pyramidal neurons in the cortex have dendrites 500–1000 μm long, studded with voltage-gated Na⁺, Ca²⁺, and NMDA channels. These channels enable **local dendritic spikelets** — regenerative potentials that amplify inputs arriving at a specific branch without necessarily propagating to the soma.
+
+The functional implication is stark: a single pyramidal neuron can implement **input-specific nonlinear operations** across its dendritic tree. Inputs to branch A and branch B are not simply added before reaching the soma; each branch performs its own local computation. Theoretical work by Poirazi and colleagues (2003) showed that a pyramidal neuron with active dendrites is computationally equivalent to a two-layer neural network — not a single-layer perceptron.
+
+More recent work by Gidon et al. (2020) demonstrated that individual dendritic branches in human cortical neurons can produce graded calcium-mediated spikes that implement XOR logic in isolation. This is a capability that requires at least one hidden layer in an artificial network, yet it occurs within a single compartment of a single biological neuron.
+
+For the connectomics and ML community, this has a direct implication: wiring diagrams alone (who connects to whom) are insufficient to predict neural computation. The subcellular distribution of inputs onto the dendritic tree — which branches receive which inputs — determines what computation occurs. This is a form of **memory encoded in spatial geometry** that has no obvious analogue in standard artificial neural network architectures.
+</Depth>
+
 ## Neuronal Types
 
 The nervous system contains hundreds of distinct cell types. Key distinctions:
@@ -142,3 +162,8 @@ Understanding real neurons explains both why artificial neural networks work and
 - Biology uses sparse representations (few neurons active at any moment); ANNs are typically dense
 
 These differences motivate ongoing work in neuromorphic computing and biologically plausible learning rules — and explain why the brain remains a computationally interesting existence proof for very different approaches to machine intelligence.
+
+<Decoder
+  bio="A neuron integrates thousands of synaptic inputs — excitatory and inhibitory — and fires an action potential when the summed input crosses a threshold. Neurons communicate through the synapse: neurotransmitters released from the axon terminal bind receptors on the dendrite of the next neuron."
+  dev="A neuron is a leaky integrator with a threshold trigger — the biological perceptron. Excitatory inputs are positive weights, inhibitory inputs are negative weights. The membrane potential is the running weighted sum; the action potential threshold is the activation function. Synaptic plasticity (Hebbian learning) adjusts weights based on co-activation — the biological backpropagation step. A single neuron is trivial; ~86 billion of them form a network that writes poetry and solves differential equations."
+/>

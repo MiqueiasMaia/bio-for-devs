@@ -70,6 +70,19 @@ Um anticorpo é uma glicoproteína em forma de Y com:
 
 Os domínios variáveis contêm **CDRs (Regiões Determinantes de Complementaridade)** — alças hipervariáveis que contatam diretamente o antígeno. CDR3 é o mais diverso; em células B, é o sítio de hipermutação somática.
 
+<Depth title="Como a hipermutação somática e a maturação de afinidade geram anticorpos de alta afinidade">
+A maturação de afinidade é um processo Darwiniano que ocorre em miniatura dentro do centro germinativo — uma microestrutura que se forma nos folículos de linfonodos dentro de dias após a exposição ao antígeno. Os mecanismos funcionam da seguinte forma:
+
+A citidina deaminase induzida por ativação (AID) converte citosina em uracila nas regiões variáveis dos genes de imunoglobulina rearanjados. A maquinaria de reparo de DNA processa essas lesões, mas com fidelidade deliberadamente baixa — introduzindo mutações pontuais em uma taxa ~10⁶ vezes maior do que a taxa de mutação genômica de fundo. Essa hipermutação direcionada fica confinada à região V(D)J e não se espalha para os domínios constantes nem para o restante do genoma.
+
+As variantes de células B resultantes competem por acesso a células dendríticas foliculares (FDCs), que exibem antígeno intacto em baixa concentração. Células B que adquiriram mutações que aumentam a afinidade de ligação ao antígeno capturam mais antígeno das FDCs e recebem sinais de sobrevivência mais fortes; células B com afinidade reduzida morrem por apoptose. Múltiplas rodadas de mutação e seleção ao longo de 1–3 semanas aumentam a afinidade do anticorpo em 3–4 ordens de magnitude em relação ao BCR inicial.
+
+Três implicações computacionais:
+- **BCR-seq em centros germinativos** captura a trajetória evolutiva: sequências ordenadas pela distância de Hamming do CDR3 em relação à linhagem germinativa inferida revelam a paisagem de mutações e quais posições estão sob seleção positiva.
+- **Atividade off-target da AID** em células B do centro germinativo é um driver conhecido de linfomas de células B (linfoma difuso de grandes células B, linfoma de Burkitt) — a AID pode desaminizar loci off-target incluindo oncogenes como MYC e BCL6.
+- **Pipelines de engenharia de anticorpos** (tecnologias de display como phage display ou yeast display) imitam deliberadamente esse processo in vitro — mutagênese aleatória de CDRs seguida de seleção contra o antígeno alvo — para gerar anticorpos terapêuticos com afinidades além do que a evolução natural alcança.
+</Depth>
+
 **Classes de anticorpo (isótipos)**:
 | Classe | Localização/Função |
 |---|---|
@@ -120,6 +133,16 @@ A ativação de células T requer um "segundo sinal" além da ligação do TCR. 
 
 **Inibidores de checkpoint imune**: Bloquear CTLA-4 (ipilimumabe) ou PD-1/PD-L1 (nivolumabe, pembrolizumabe, atezolizumabe) libera esses freios, permitindo que células T exauridas infiltrantes tumorais ataquem o tumor. Isso produziu remissões duráveis em melanoma metastático, câncer de pulmão e muitos outros cânceres. O pembrolizumabe agora é aprovado em mais de 20 tipos diferentes de câncer.
 
+<Depth title="Exaustão de células T: por que células T infiltrantes tumorais param de matar">
+A exaustão de células T é um estado transcricional distinto — não apenas anergia ou falha de ativação — que se desenvolve quando células T recebem estimulação antigênica persistente sem resolução. Em infecção viral crônica (HIV, HCV) e em tumores sólidos, as células T específicas ao antígeno perdem progressivamente a função efetora em etapas: primeiro a produção de citocinas (IL-2, depois TNF-α, depois IFN-γ) é perdida, depois a capacidade citotóxica, e finalmente a capacidade proliferativa.
+
+As células T exauridas são definidas pela co-expressão de múltiplos receptores inibitórios — PD-1, LAG-3, TIM-3, TIGIT — e por um programa de fatores de transcrição distinto dominado pelo TOX. O TOX é induzido pela sinalização crônica do TCR e bloqueia epigeneticamente o estado exausto: ele impulsiona o remodelamento da cromatina que silencia genes efetores e abre loci associados à exaustão. Esse remodelamento epigenético é a razão pela qual o bloqueio de PD-1 tem eficácia limitada em células profundamente exaustas — a cromatina está fechada e os fatores de transcrição não conseguem acessar os loci de genes efetores mesmo com o freio de PD-1 liberado.
+
+É por isso que o bloqueio combinado de checkpoints (anti-PD-1 + anti-CTLA-4) supera a monoterapia em alguns tipos de câncer: eles visam mecanismos diferentes e populações de células T diferentes. O bloqueio de CTLA-4 atua no linfonodo, expandindo o pool de células T ativadas que entram nos tumores; o bloqueio de PD-1 atua no microambiente tumoral, revigorando células parcialmente exaustas. Células terminalmente exaustas não respondem a nenhum dos dois.
+
+Compreender a paisagem de exaustão a partir de dados de RNA-seq de célula única é agora padrão na pesquisa de imunoterapia do câncer — distinguir células exaustas progenitoras (que respondem ao bloqueio de checkpoint) de células terminalmente exaustas (que não respondem) prevê a resposta ao tratamento. Ferramentas como a análise de trajetória do Seurat e a velocidade de RNA podem traçar a trajetória de diferenciação da exaustão a partir de dados de célula única.
+</Depth>
+
 ## Sequenciamento de TCR e BCR em Bioinformática
 
 As regiões variáveis de TCRs e BCRs são diretamente sequenciáveis por sequenciamento de alto throughput (**TCR-seq**, **BCR-seq** ou **immunoSEQ**). Isso produz um **repertório de clonótipos** — uma lista de todos os receptores únicos em uma amostra e suas frequências.
@@ -138,5 +161,10 @@ Ferramentas: MiXCR (alinhamento e montagem de clonótipos), IMGT/V-QUEST (atribu
 2. Prever quais mutações produzem novos peptídeos
 3. Prever quais peptídeos ligam os alelos HLA do paciente (usando NetMHCpan)
 4. Identificar células T reativas a neoantigenos via TCR-seq ou ensaios funcionais
+
+<Decoder
+  bio="O sistema imune adaptativo gera respostas altamente específicas contra antígenos particulares usando células B (produção de anticorpos) e células T (morte direta, coordenação). Ele forma memória imunológica após a primeira exposição — encontros subsequentes com o mesmo antígeno desencadeiam uma resposta mais rápida e forte."
+  dev="O sistema imune adaptativo é um sistema de detecção de intrusão auto-aprendiz com inteligência de ameaças persistente. Células B são a autoridade certificadora: elas geram anticorpos únicos (chaves criptográficas) que ligam um antígeno específico. Células T são a equipe de resposta a incidentes: killers caçam células infectadas, helpers coordenam a resposta. Células B e T de memória são o banco de dados de ameaças: o primeiro encontro constrói o modelo, encontros subsequentes executam a resposta pré-treinada em horas em vez de semanas."
+/>
 
 Esse pipeline computacional conecta a genômica à imunoterapia: saber quais mutações o sistema imune do paciente provavelmente reconhecerá orienta o design de vacinas personalizadas contra o câncer.

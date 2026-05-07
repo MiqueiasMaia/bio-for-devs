@@ -111,6 +111,22 @@ Isso está errado. A seleção de características usou todas as amostras, inclu
 
 No scikit-learn, isso significa usar `Pipeline` para encadear seleção de características + modelo — o pipeline é então passado para `cross_validate`, garantindo separação correta.
 
+<Depth title="Vazamento de dados em ML biológico: as formas além da seleção de características">
+O vazamento por seleção de características é a forma mais discutida de contaminação de dados em ML biológico, mas está longe de ser a única. Reconhecer todas as formas pelas quais os dados de teste podem vazar para o treinamento é essencial para produzir resultados confiáveis.
+
+**Vazamento de normalização**: se você computa a média e o desvio padrão para escalonamento de características em todo o conjunto de dados (treino + teste) e depois os aplica a ambas as divisões, você tem vazamento — os dados de teste influenciaram os parâmetros de escalonamento. A abordagem correta: ajustar o escalonador apenas nos dados de treinamento, depois aplicar o escalonador ajustado aos dados de teste. No scikit-learn, isso é automático se você usa um Pipeline com `StandardScaler` dentro dele; falha se você chamar `scaler.fit_transform(X_all)` antes de dividir.
+
+**Vazamento de imputação**: imputar valores ausentes usando a média do conjunto de dados completo (em vez da média apenas do conjunto de treinamento) é vazamento. A média do conjunto de teste afeta qual valor é preenchido em ambos os conjuntos.
+
+**Vazamento de filtragem baseada em resultado**: na análise de sobrevivência, filtrar pacientes para casos "informativos" (por exemplo, removendo pacientes censurados porque têm resultados incertos) antes de dividir pode introduzir viés de seleção. O critério de filtragem deve ser aplicado apenas aos dados de treinamento ou ser completamente ortogonal ao resultado.
+
+**Vazamento temporal**: em conjuntos de dados clínicos, treinar em pacientes de 2010–2020 e testar em pacientes de 2018–2020 cria sobreposição no tempo — pacientes tratados em 2018 podem aparecer em ambas as divisões. Para validação prospectiva realista, divida por data estritamente (treinar antes de 2018, testar após 2018).
+
+**Vazamento no nível do paciente na análise de tecidos**: se você tem 5 biópsias por paciente e divide por biópsia, biópsias do mesmo paciente aparecem em treino e teste. O modelo aprende fatores no nível do paciente (idade, genética germinal, histórico de tratamento) que se correlacionam com o resultado, dando desempenho inflado. Divida por paciente, não por biópsia.
+
+Um modelo mental útil: pergunte "alguma informação do conjunto de teste, em qualquer ponto do pipeline, influencia algum parâmetro ou decisão que afeta o modelo treinado no conjunto de treinamento?" Se sim, você tem vazamento.
+</Depth>
+
 ### Conjunto de Teste Independente vs. Validação Cruzada
 
 Para o desenvolvimento de biomarcadores clínicos, **a validação cruzada não é suficiente** para reivindicar validade clínica. A validação cruzada estima a generalização dentro da mesma coorte; a validação verdadeiramente independente requer:
@@ -234,3 +250,21 @@ O objetivo geralmente não é construir o único modelo melhor, mas identificar 
 | ML clínico + relatórios | mlr3 (R), scikit-learn Pipelines |
 
 A API `Pipeline` do scikit-learn merece menção especial: ela encadeia pré-processamento → seleção de características → modelo em um único objeto que se integra de forma limpa com a validação cruzada, prevenindo vazamento de dados e tornando a serialização do modelo mais limpa.
+
+<Depth title="Valores SHAP na prática: o que eles dizem e o que não dizem">
+O SHAP (SHapley Additive exPlanations) tornou-se o método de interpretabilidade dominante em ML biológico porque fornece uma decomposição teoricamente fundamentada das predições do modelo: o valor SHAP de cada característica é sua contribuição marginal para a predição em relação ao output esperado do modelo na distribuição de treinamento.
+
+Para um entendimento prático: um valor SHAP de +0,4 para TP53 em uma amostra significa que o nível de expressão de TP53 nessa amostra empurrou a probabilidade de câncer prevista pelo modelo 0,4 acima da linha de base (predição média). Somar todos os valores SHAP para uma amostra fornece a saída de log-odds do modelo para essa amostra. Essa decomposição aditiva funciona independentemente da complexidade do modelo.
+
+O que o SHAP diz:
+- **Importância global das características**: o valor absoluto médio de SHAP em todas as amostras classifica as características por sua contribuição média.
+- **Direção do efeito**: valores SHAP positivos indicam características que aumentam a probabilidade prevista; valores negativos a diminuem.
+- **Raciocínio específico da amostra**: para qualquer amostra individual, você pode ver exatamente quais características impulsionaram a predição para cima ou para baixo — permitindo "por que o modelo previu este paciente como alto risco?"
+
+O que o SHAP NÃO diz:
+- **Causalidade**: um gene com alta importância SHAP não é necessariamente um driver causal do resultado. Pode ser um espectador que se correlaciona com o driver verdadeiro. O SHAP mede a contribuição da característica para a predição do modelo, não para a biologia subjacente.
+- **Independência de características**: os valores SHAP são computados marginalizando sobre a distribuição de treinamento, o que pode produzir valores inesperados quando as características são altamente correlacionadas. Dois genes co-regulados na mesma via podem cada um mostrar valores SHAP moderados quando o driver verdadeiro é qualquer um deles — o "crédito" SHAP é distribuído entre preditores correlacionados.
+- **Correção do modelo**: um modelo que aprendeu correlações espúrias (por exemplo, efeitos de lote) produzirá valores SHAP explicando essas correlações espúrias. Alta importância SHAP para um gene associado a lote é um sinal de alerta, não uma descoberta biológica.
+
+O fluxo de trabalho mais útil em ML biológico: computar SHAP → verificar se as principais características fazem sentido biológico → executar enriquecimento de vias nas principais características → validar características-chave com experimentos independentes ou literatura. O SHAP é a ponte entre as predições de caixa preta do modelo e a interpretação biológica, mas requer o julgamento do biologista para distinguir sinal significativo de artefato metodológico.
+</Depth>

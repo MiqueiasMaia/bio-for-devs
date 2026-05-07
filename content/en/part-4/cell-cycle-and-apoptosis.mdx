@@ -66,6 +66,18 @@ RB is mutated or functionally inactivated in virtually all cancers — either by
 The RB/CDK4/6 axis is now a major drug target. Three CDK4/6 inhibitors (palbociclib, ribociclib, abemaciclib) are approved for hormone receptor-positive, HER2-negative breast cancer. They work by blocking CDK4/6 → preventing RB phosphorylation → maintaining E2F repression → blocking S-phase entry. They are now standard of care in ER+/HER2- metastatic breast cancer, demonstrating that tumor suppressor pathway understanding directly translates to therapy.
 </Callout>
 
+<Depth title="Why the RB/E2F switch is bistable: hysteresis in cell cycle commitment">
+The RB/E2F switch is often described as a bistable circuit, and understanding why matters for interpreting experimental data and drug effects.
+
+In quiescent cells, RB is hypophosphorylated and represses E2F target genes. Growth signals activate CDK4/6-Cyclin D, which begins phosphorylating RB. But the key is that **partial phosphorylation is not enough**: RB must be hyperphosphorylated (multiple sites) to release E2F fully. This multi-site phosphorylation requirement makes the switch non-linear.
+
+The bistability comes from a positive feedback loop: CDK4/6 partially phosphorylates RB → E2F is partially derepressed → E2F activates Cyclin E transcription → CDK2-Cyclin E further phosphorylates RB (at different sites) → more E2F derepression → more Cyclin E → complete RB hyperphosphorylation → irreversible E2F activation. This cascade is self-reinforcing once it crosses a threshold.
+
+The consequence is **hysteresis**: the concentration of CDK4/6 activity needed to switch the cell from G1 to S is higher than the concentration needed to keep the cell in S phase once committed. You need more growth signal to enter the cell cycle than to stay in it. Removing growth factors after the restriction point does NOT stop the cell from dividing — the cell is committed.
+
+This hysteresis has been directly measured in single cells: cells treated with CDK4/6 inhibitors before the restriction point arrest in G1; cells treated after the restriction point complete the current division. This explains why CDK4/6 inhibitors (palbociclib, ribociclib) are cytostatic (they trap cells in G1) rather than immediately cytotoxic — they can only arrest cells that haven't yet passed the commitment point in that cycle.
+</Depth>
+
 ## Checkpoints: Quality Control Gates
 
 Checkpoints are surveillance mechanisms that halt cell cycle progression when damage or errors are detected:
@@ -156,6 +168,22 @@ The balance between pro- and anti-apoptotic BCL-2 family members determines whet
 
 **Venetoclax** is a BH3 mimetic drug that inhibits BCL-2 — it displaces BIM and other BH3-only proteins from BCL-2, activating apoptosis. Approved for CLL, AML, and multiple myeloma, venetoclax represents the clinical validation of the BCL-2 family as a drug target.
 
+<Depth title="MOMP is the point of no return: how the BCL-2 rheostat is tuned">
+Mitochondrial outer membrane permeabilization (MOMP) is widely regarded as the irreversible commitment point in intrinsic apoptosis — once MOMP occurs, cell death is essentially guaranteed, even if caspases are inhibited (caspase-independent cell death from mitochondrial dysfunction proceeds).
+
+The decision to undergo MOMP is regulated by the competition between pro- and anti-apoptotic BCL-2 family members on the mitochondrial outer membrane. The key proteins:
+
+**Anti-apoptotic proteins** (BCL-2, BCL-XL, MCL-1) act as sponges: they bind and sequester BAX, BAK, and BH3-only activator proteins. A cell is "primed for death" if its anti-apoptotic proteins are already heavily occupied by pro-apoptotic BH3-only proteins — leaving little reserve capacity. Priming can be measured with **BH3 profiling**: treating cells with synthetic BH3 peptides and measuring cytochrome c release tells you how close the cell is to the MOMP threshold.
+
+**BH3-only proteins** are divided into two classes:
+- **Activators** (BIM, tBID, PUMA): can directly activate BAX/BAK to form pores, and also neutralize anti-apoptotic proteins
+- **Sensitizers** (BAD, NOXA, BIK, HRK): only neutralize anti-apoptotic proteins; they free up activators by displacing them from anti-apoptotic binding
+
+Venetoclax (BCL-2 inhibitor) works by releasing BIM (a direct activator) from BCL-2, allowing BIM to activate BAX/BAK. But it doesn't inhibit MCL-1 — which is why MCL-1 upregulation is a common venetoclax resistance mechanism. Navitoclax (BCL-2/BCL-XL dual inhibitor) has broader activity but causes thrombocytopenia (platelets depend on BCL-XL for survival). MCL-1 inhibitors are in clinical trials.
+
+The practical implication: **BH3 profiling is a predictive biomarker**. Cell lines and primary patient samples with high mitochondrial priming respond better to chemotherapy and BCL-2 inhibitors. This is one of the few truly mechanistic predictors of drug sensitivity in cancer.
+</Depth>
+
 ## Cancer as Cell Cycle and Apoptosis Failure
 
 Cancer is, at its core, a disease of uncontrolled cell cycle progression and apoptosis evasion. The **Hallmarks of Cancer** (Hanahan and Weinberg) include:
@@ -176,5 +204,10 @@ Cell cycle analysis appears frequently in computational biology:
 **Proliferation signatures**: Bulk RNA-seq gene expression scores based on cell cycle genes (like the Ki67 pathway) predict tumor growth rates and prognosis.
 
 **Checkpoint analysis**: ChIP-seq for p53 binding sites reveals the genome-wide transcriptional response to DNA damage. ATAC-seq shows how chromatin accessibility changes as cells enter/exit the cell cycle.
+
+<Decoder
+  bio="The cell cycle is a regulated sequence of phases (G1, S, G2, M) that governs cell growth and division. Checkpoints at critical transitions verify that DNA is intact and conditions are favorable before proceeding. Apoptosis is a programmed cell death pathway that eliminates damaged or unnecessary cells."
+  dev="The cell cycle is a CI/CD pipeline with mandatory quality gates. G1 is code review (grow, check conditions), S phase is build (replicate DNA), G2 is integration testing (verify replication fidelity), M phase is deploy (divide). Checkpoint proteins are circuit breakers: if DNA damage is detected, the pipeline halts. Apoptosis is the graceful shutdown handler — when the process is too corrupted to repair, it cleanly terminates itself rather than continuing in a broken state."
+/>
 
 Understanding the cell cycle at the mechanistic level allows you to interpret these computational signals correctly — recognizing when gene expression changes reflect genuine biological responses versus cell cycle effects that need to be controlled for.

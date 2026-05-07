@@ -52,6 +52,18 @@ Practical implication: when comparing homologous genes between species, synonymo
 
 dN/dS analysis is used to identify proteins under positive selection (rapidly evolving under adaptive pressure) and to test whether specific codons in an alignment are under adaptive evolution.
 
+<Depth title="Why dN/dS > 1 is rare and what it actually means">
+ω > 1 (positive selection) is much rarer in practice than textbook descriptions suggest — and when you see it, it requires careful interpretation. The reason it's rare: a gene where most amino acid changes are beneficial doesn't persist long at ω > 1. Once the beneficial variants are fixed, selective pressure returns to purifying. What dN/dS actually measures is the **average** over all sites in the gene and all branches in the phylogeny — so a gene that was under strong positive selection transiently, or at a few sites, will average ω < 1 across the whole protein.
+
+This is why site-specific models (PAML M7/M8, HyPhy FUBAR, MEME) outperform gene-wide ω estimates. They allow ω to vary across codon positions, identifying the subset of sites with ω > 1 against a background of purifying selection. The classic application: viral surface proteins (influenza hemagglutinin, HIV gp120) under immune escape selection. The receptor-binding domain accumulates amino acid changes as the immune system recognizes it; the interior structural core remains conserved (ω << 1 at those positions).
+
+Two confounds to watch for in practice:
+- **Alignment quality**: indels in an alignment produce frameshifts in the multiple sequence alignment that generate artifactual dN > dS signals. Always filter for gapless, in-frame alignments before dN/dS analysis.
+- **Saturation at synonymous sites**: in very diverged sequences, dS can saturate (multiple hits per site mean you undercount synonymous changes), making ω appear artificially low. The Jukes-Cantor or Goldman-Yang corrections partially address this, but very deep divergences (e.g., comparing vertebrates to invertebrates) make the statistic unreliable.
+
+A complementary approach for detecting selection in population samples: McDonald-Kreitman test. It compares the ratio of synonymous to nonsynonymous variants within a species (polymorphisms, mostly neutral) to the same ratio between species (divergence, filtered by selection). A higher-than-expected proportion of nonsynonymous divergence relative to polymorphism is the hallmark of adaptive evolution — and this test is independent of any substitution rate model.
+</Depth>
+
 ## Coalescent Theory: Looking Backward in Time
 
 Instead of asking "where will this allele go?" we can ask "when did all copies of this allele share a common ancestor?" **Coalescent theory** models the genealogy of gene copies backward in time.
@@ -143,3 +155,68 @@ Evolutionary concepts pervade bioinformatics:
 - **Ancestral sequence reconstruction**: inferring the sequence of an ancestral protein to study the evolution of function
 
 Phylogenetic conservation is one of the strongest lines of evidence for variant pathogenicity: an amino acid perfectly conserved in 100 vertebrate species is very likely to be functionally important, and a variant disrupting it is likely to be damaging.
+
+<Depth title="How conservation scores are computed and what they measure">
+PhyloP and GERP are the two most widely used base-level conservation scores in variant annotation — they appear in nearly every VCF annotation pipeline, but they measure slightly different things:
+
+**GERP (Genomic Evolutionary Rate Profiling)** computes the substitution rate at each position across a multiple sequence alignment of ~30–35 mammals. The observed rate is compared to the neutral rate estimated from fourfold degenerate synonymous sites (which are approximately neutral). A GERP RS (rejected substitutions) score > 0 means the position is more conserved than expected by chance — substitutions that would have occurred under neutral evolution were "rejected" by selection. GERP RS > 2 is commonly used as a threshold for conserved sites. Negative scores indicate the position has evolved faster than neutral (either positive selection or lack of constraint).
+
+**PhyloP** uses a phylogenetic model (the PHAST package) to compute a likelihood ratio test of whether the observed rate of evolution at a site is consistent with the neutral rate across the input phylogeny. Positive scores indicate conservation; negative scores indicate acceleration. PhyloP scores are more model-dependent than GERP but can be computed under specific substitution models and are sensitive to lineage-specific selection patterns.
+
+**PhastCons** differs from both: rather than scoring individual bases, it scores the probability that a base belongs to a conserved element (a conserved block identified by a two-state hidden Markov model — conserved vs. non-conserved). It captures the regional context.
+
+Practical notes:
+- Conservation scores are trained on cross-species alignments of mostly intronic and intergenic sequence; they are not calibrated specifically for coding or regulatory regions. A conserved non-coding position with GERP RS = 4 may be a critical regulatory element — but identifying what it regulates requires additional evidence.
+- In variant pathogenicity prediction, conservation scores are combined with other evidence in ensemble models (REVEL, ClinPred, PrimateAI). No single conservation score should be the sole basis for pathogenicity classification.
+- For viral genome analysis, standard mammalian conservation tracks are inapplicable. Viral conservation analysis requires building a specific multiple sequence alignment of related viral strains, then computing conservation scores on that alignment.
+</Depth>
+
+<Decoder
+  bio="Evolution by natural selection is the accumulation of heritable variation filtered by differential reproductive success. Mutations generate variation; selection retains beneficial variants; genetic drift introduces randomness. Evolution has no foresight — it is a greedy local search over fitness landscapes."
+  dev="Evolution is a stochastic gradient descent running in parallel across a population. Each organism is a candidate solution; reproduction with mutation is the perturbation step; fitness is the loss function. Sexual recombination is crossover — mixing two high-fitness genomes to explore new regions of the solution space. Genetic drift is noise that prevents getting stuck in local optima. The algorithm has been running for 3.8 billion iterations with no termination condition."
+/>
+
+<Lab title="Genetic Algorithm: Evolution as Optimization" code={`# Evolution as optimization: a simple genetic algorithm.
+# We evolve a population of binary strings toward a target.
+
+import random
+random.seed(42)
+
+TARGET = "ATCGATCGTTACG"
+POP_SIZE = 20
+MUTATION_RATE = 0.05
+BASES = "ATCG"
+
+def fitness(seq):
+    return sum(a == b for a, b in zip(seq, TARGET))
+
+def mutate(seq):
+    return "".join(
+        b if random.random() > MUTATION_RATE else random.choice(BASES)
+        for b in seq
+    )
+
+def crossover(a, b):
+    point = random.randint(1, len(a) - 1)
+    return a[:point] + b[point:]
+
+population = ["".join(random.choice(BASES) for _ in TARGET) for _ in range(POP_SIZE)]
+
+for generation in range(50):
+    population.sort(key=fitness, reverse=True)
+    best = population[0]
+    if fitness(best) == len(TARGET):
+        print(f"Generation {generation:3}: SOLVED -> {best}")
+        break
+    if generation % 10 == 0:
+        print(f"Generation {generation:3}: best={best}  fitness={fitness(best)}/{len(TARGET)}")
+    survivors = population[:POP_SIZE // 2]
+    offspring = [mutate(crossover(random.choice(survivors), random.choice(survivors)))
+                 for _ in range(POP_SIZE // 2)]
+    population = survivors + offspring
+else:
+    print(f"Final generation: {population[0]}  fitness={fitness(population[0])}/{len(TARGET)}")
+
+print()
+print("Each generation: mutate + select. Same as natural selection.")
+print("Target:", TARGET)`} />

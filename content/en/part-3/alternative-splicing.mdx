@@ -71,6 +71,19 @@ Key RBPs:
 - **NOVA1/NOVA2**: neuron-specific splicing regulators; control alternative splicing of many neuronal genes
 - **PTBP1**: represses inclusion of neuron-specific exons in non-neural cells; PTBP1 downregulation during neuronal differentiation allows inclusion of neural-specific exons
 
+<Depth title="The splicing code: how RNA-binding proteins read sequence context">
+The decision to include or skip an exon is governed by a combinatorial logic of short RNA sequence elements and their binding proteins — analogous to a cis-regulatory code, but operating on pre-mRNA rather than DNA.
+
+**SR proteins** (SRSF1–SRSF12) typically bind ESEs (Exonic Splicing Enhancers) and recruit U1 snRNP to the upstream 5' splice site and U2AF to the downstream 3' site, stabilizing spliceosome assembly. **hnRNP proteins** (hnRNP A1, A2, C, H, F) typically bind ESSs and ISSs and antagonize SR function, either by competing for the same binding site or by looping out the exon through protein-protein interactions.
+
+The **concentration and activity ratio** of SR vs. hnRNP proteins varies systematically across tissues. For example:
+- Neurons express NOVA1/2 and RBFOX1/2 at high levels — these RBPs control hundreds of neuron-specific splicing events (NRXN, SHANK, SYNGAP)
+- Muscle cells express MBNL1 — its loss (by sequestration in CUG-repeat RNA in myotonic dystrophy) causes widespread splicing dysregulation
+- T cells upregulate hnRNP LL during activation, which alters CD45 isoform production
+
+An underappreciated point: **transcription rate affects splicing outcomes** through kinetic coupling. Slow RNA polymerase elongation favors inclusion of weak exons (more time for spliceosome assembly on the nascent transcript); fast elongation favors skipping. This is why chromatin structure and histone marks (which affect Pol II speed) can influence splicing patterns — another link between epigenetics and post-transcriptional regulation.
+</Depth>
+
 ## Functional Consequences of Isoforms
 
 Alternative splicing can change:
@@ -111,6 +124,19 @@ The ability to manipulate alternative splicing has become therapeutically useful
 Splice-switching is now a validated therapeutic mechanism, with multiple approved drugs.
 </Callout>
 
+<Depth title="Nonsense-mediated decay: the surveillance layer downstream of splicing">
+Not all alternatively spliced transcripts produce functional proteins. Many isoforms created by intron retention, exon skipping that shifts the reading frame, or activation of cryptic splice sites contain **premature termination codons (PTCs)** — stop codons that appear before the normal stop codon. These aberrant transcripts are detected and degraded by **nonsense-mediated mRNA decay (NMD)**.
+
+The NMD rule: if a stop codon is located more than ~55 nucleotides upstream of the last exon-exon junction, the mRNA is marked for degradation. This happens because **exon junction complexes (EJCs)** — protein complexes deposited 20–24 nt upstream of each splice junction during splicing — are not removed during the first round of translation if a PTC causes the ribosome to terminate early. The presence of a remaining EJC downstream of the stop codon triggers NMD through the UPF1/UPF2/UPF3 complex.
+
+NMD is not just a quality control system. It is actively used for gene regulation:
+- Approximately 10% of alternatively spliced isoforms contain PTCs and are NMD substrates — a mechanism called **regulated unproductive splicing and translation (RUST)** or **AS-NMD**
+- SR proteins can autoregulate their own levels: high SR protein concentrations promote splicing of their own pre-mRNA into NMD-sensitive isoforms, reducing output
+- During stress or differentiation, NMD efficiency itself is modulated
+
+For variant interpretation: a synonymous variant that creates a PTC in a minor isoform can cause NMD of the dominant isoform if it's in the constitutive exon. And a variant that destroys an ESE may not only affect splicing but trigger NMD of the resulting aberrant transcript — making it appear as if the gene is not expressed at all rather than mis-spliced.
+</Depth>
+
 ## Measuring Alternative Splicing with RNA-seq
 
 Standard RNA-seq workflows count reads per gene, averaging over all isoforms. Detecting alternative splicing requires:
@@ -122,6 +148,11 @@ Standard RNA-seq workflows count reads per gene, averaging over all isoforms. De
 PSI ranges from 0 (exon always skipped) to 1 (exon always included). A PSI change of 0.2 between conditions means the exon shifts from, say, 40% to 60% included — often biologically meaningful.
 
 **Long-read sequencing** (Oxford Nanopore, PacBio) reads full-length transcripts, directly revealing isoform structures without inference from short reads. Increasingly used for isoform discovery in tissues with complex splicing patterns (especially brain).
+
+<Decoder
+  bio="Alternative splicing allows a single gene to produce multiple different proteins by including or excluding different exons during RNA processing. About 95% of human multi-exon genes undergo alternative splicing, dramatically expanding the proteome beyond the ~20,000 gene count."
+  dev="Alternative splicing is compile-time polymorphism from a single source file. One gene, many isoforms — like a function that returns different types based on context flags set at transcription time. The spliceosome is the compiler that selects which exons (code blocks) to include. ~95% of human genes use this: 20,000 genes produce 100,000+ distinct proteins. It is the biological equivalent of template metaprogramming."
+/>
 
 ## Alternative Splicing and the Proteome
 

@@ -79,6 +79,18 @@ The structural and catalytic core of ribosomes. Makes up ~80% of total cellular 
 ### tRNA (Transfer RNA)
 Small RNAs (~70–90 nucleotides) that carry amino acids to the ribosome. Each tRNA has an **anticodon** loop that base-pairs with an mRNA codon, and a 3' CCA end that gets aminoacylated (loaded with the correct amino acid) by aminoacyl-tRNA synthetases. There's one synthetase per amino acid, and they are among the most accurate molecular machines in the cell — error rate ~1 in 10⁴.
 
+<Depth title="tRNA charging accuracy: how the wrong amino acid gets caught before it's incorporated">
+The aminoacyl-tRNA synthetases (aaRS) face a fundamental challenge: they must match the correct amino acid to the correct tRNA with high accuracy, using only shape and chemistry — no sequence readout is involved. The error rate of ~1 in 10⁴ is achieved through a two-filter mechanism.
+
+The first filter is the **synthetic active site**: the enzyme binds the amino acid and tRNA, and if the amino acid fits the site, it's activated and attached to the tRNA. This filter has modest selectivity — similar amino acids like isoleucine and valine can slip through.
+
+The second filter is an **editing active site** — a completely separate pocket in the same enzyme. After charging, the amino acid is translocated to this site. If it's the wrong amino acid (too small to fit the synthetic site precisely), the editing site cleaves it off before translation occurs. IleRS, for instance, has an editing site that specifically hydrolyzes Val-tRNA^Ile: valine is small enough to enter the synthetic site but fits the editing site and gets removed.
+
+This proofreading mechanism is called **post-transfer editing** (when correction happens after the amino acid is attached) vs. **pre-transfer editing** (when the activated amino acid is hydrolyzed before tRNA attachment). The combined two-step accuracy is what drives the final error rate well below 1 in 10³.
+
+For bioinformatics, this matters when interpreting codon usage: near-cognate tRNAs (anticodons that differ from the mRNA codon by one base) occasionally incorporate the wrong amino acid — the frequency is low but increases under stress conditions, amino acid deprivation, or ribosome stalling. In ribosome profiling (Ribo-seq) data, pausing at certain codons can indicate tRNA availability limitations. Codon-tRNA pairing analysis is also used to detect signatures of natural selection on translational efficiency.
+</Depth>
+
 ### miRNA (MicroRNA)
 Small (~22 nucleotide) non-coding RNAs that regulate gene expression post-transcriptionally. They base-pair (often imperfectly) with sequences in the 3' UTR of target mRNAs, recruiting the **RISC complex** (RNA-Induced Silencing Complex) to degrade or stall translation of the target. Each miRNA can regulate hundreds of targets; each mRNA can be regulated by dozens of miRNAs.
 
@@ -104,6 +116,24 @@ Unlike DNA, RNA can fold into complex secondary and tertiary structures — beca
 
 **Ribozymes** are catalytic RNAs. The ribosome itself — the machine that synthesizes all proteins — is fundamentally an RNA machine. The peptidyl transferase center that makes peptide bonds is composed of rRNA, not protein. This supports the **RNA world hypothesis**: early life may have relied on RNA for both information storage and catalysis, before DNA and protein took over their respective roles.
 
+<Depth title="RNA modifications (epitranscriptomics): the post-translational modifications of RNA">
+Just as proteins are modified after synthesis, RNA molecules carry dozens of chemical modifications that alter their stability, structure, localization, and function. This is the field of **epitranscriptomics** — the study of reversible, regulated modifications on RNA.
+
+The most abundant and well-studied modification is **N6-methyladenosine (m6A)** — a methyl group on the N6 position of adenosine. In mammals, ~0.1–0.4% of all adenosines in mRNA are m6A-modified, and these marks are concentrated near stop codons, 3' UTRs, and long internal exons. m6A marks are:
+- Written by **methyltransferase complexes** (METTL3/METTL14)
+- Erased by **demethylases** (FTO, ALKBH5)
+- Read by **reader proteins** (YTHDF1-3, YTHDC1-2) that interpret the mark
+
+Depending on which reader protein binds, m6A can promote mRNA degradation (YTHDF2), enhance translation (YTHDF1), or alter splicing (YTHDC1). The same mark can have opposite functional effects depending on cellular context — a regulatory pattern resembling the histone code.
+
+Other notable RNA modifications:
+- **Pseudouridine (Ψ)**: the most common mRNA modification; alters codon decoding and can suppress innate immune activation — which is why synthetic mRNA vaccines use pseudouridine instead of uridine to reduce immunogenicity
+- **5-methylcytosine (m5C)**: found in rRNA and some mRNAs; influences RNA structure and protein binding
+- **Inosine (A-to-I editing)**: performed by ADAR enzymes; an A in mRNA is chemically converted to inosine (read as G by the ribosome), effectively changing codons in the final protein without a DNA mutation
+
+m6A mapping (by m6A-seq or MeRIP-seq) and inosine detection (by comparing genomic vs. transcriptomic sequences) are increasingly standard bioinformatics analyses. Mutations in epitranscriptomic writers and readers appear in cancer and metabolic diseases — FTO variants are among the strongest GWAS hits for human obesity.
+</Depth>
+
 ## RNA Stability and Degradation
 
 mRNA is deliberately unstable — typical half-lives range from minutes (for rapidly regulated genes like immediate early response genes) to hours (for housekeeping genes). This instability allows the cell to rapidly change its protein output in response to signals.
@@ -128,3 +158,39 @@ Today, RNA biology intersects with:
 - Diagnostics (liquid biopsy via circulating RNA)
 
 RNA is not a secondary player in the central dogma. It's where most of the regulation actually happens.
+
+<Decoder
+  bio="RNA is a single-stranded nucleic acid that serves as an intermediary between DNA and protein. mRNA carries the genetic message; tRNA brings amino acids; rRNA forms the ribosome. RNA is chemically less stable than DNA — it degrades quickly, which is by design."
+  dev="mRNA is a short-lived build artifact — compiled from DNA (source), executed once by ribosomes (runtime), then garbage collected. Its instability is a feature: the cell can adjust protein output by controlling mRNA half-life. tRNA is the ABI layer that maps 3-character codons to amino acids. rRNA is the virtual machine that runs the translation."
+/>
+
+<Lab title="mRNA and ORFs" code={`# RNA differs from DNA: U replaces T, and it is single-stranded.
+# mRNA is read in codons (triplets) from the start codon AUG to a stop codon.
+
+def dna_to_mrna(dna_coding_strand):
+    # Transcription: T -> U, everything else stays the same
+    return dna_coding_strand.replace("T", "U")
+
+def find_orfs(mrna):
+    # Find all Open Reading Frames starting with AUG
+    orfs = []
+    stop_codons = {"UAA", "UAG", "UGA"}
+    for i in range(len(mrna) - 2):
+        if mrna[i:i+3] == "AUG":
+            for j in range(i, len(mrna) - 2, 3):
+                codon = mrna[j:j+3]
+                if codon in stop_codons:
+                    orfs.append(mrna[i:j+3])
+                    break
+    return orfs
+
+dna = "ATGATCCCGTAGATGGGCTAA"
+mrna = dna_to_mrna(dna)
+orfs = find_orfs(mrna)
+
+print("DNA  :", dna)
+print("mRNA :", mrna)
+print("ORFs found:", orfs if orfs else "none")
+print()
+print("AUG = start codon (Met). UAA/UAG/UGA = stop codons.")
+print("Each ORF is a candidate protein-coding region.")`} />

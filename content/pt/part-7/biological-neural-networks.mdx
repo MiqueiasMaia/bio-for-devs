@@ -26,6 +26,16 @@ O córtex cerebral — a camada mais externa do cérebro, responsável pela maio
 
 A coluna cortical às vezes é chamada de unidade computacional básica do córtex — embora sua definição precisa e universalidade sejam debatidas.
 
+<Depth title="Especificidade laminar: por que a Camada IV importa para feedforward vs. feedback">
+A estrutura laminar do córtex não é apenas uma organização anatômica — ela codifica a direcionalidade do fluxo de informação. A regra canônica: **conexões feedforward** (de áreas inferiores para superiores na hierarquia sensorial) terminam predominantemente na **Camada IV**; **conexões feedback** (de áreas superiores para inferiores) terminam predominantemente nas **Camadas I e VI**, largamente contornando a Camada IV.
+
+Essa assimetria tem implicações computacionais profundas. A Camada IV contém células estreladas (uma classe de interneurônio excitatório) que recebem entrada talâmica e a propagam para cima pela coluna cortical. Os sinais feedforward atingem a Camada IV e se propagam para cima (para as camadas II/III) e depois para baixo (para as camadas V/VI). Os sinais feedback pulam a Camada IV completamente — eles modulam os dendritos apicais de células piramidais nas camadas superficiais e profundas, o que anatomicamente está longe de onde esses neurônios integram sua principal drive.
+
+Na teoria da codificação preditiva (Rao & Ballard, 1999), essa distinção é funcional: os neurônios da Camada IV codificam **erros de predição** (a diferença entre o que é esperado e o que chega), enquanto os neurônios das camadas superficiais e profundas carregam **predições** e sinais de feedback. A segregação laminar é uma implementação física do caminho do sinal de erro.
+
+A implicação prática para quem trabalha com dados corticais: quando você vê ativação BOLD de fMRI em V1 para um estímulo visual, o sinal reflete uma mistura de drive feedforward (erros de predição da retina) e modulação feedback (predições top-down de V2, V4, córtex IT). Disentanhar esses requer medições com resolução laminar — algo que a fMRI convencional não pode fornecer, mas a fMRI laminar (desenvolvida recentemente em 7T) começa a abordar.
+</Depth>
+
 ## Áreas do Cérebro e Suas Funções
 
 O cérebro é dividido em regiões especializadas, cada uma com tipos de células característicos, padrões de conectividade e funções:
@@ -112,6 +122,14 @@ Essas redes estão perturbadas em transtornos psiquiátricos: hiperconectividade
 
 **Teoria dos grafos do conectoma**: tratar regiões cerebrais como nós e correlações funcionais como arestas permite o cálculo de métricas de rede — hubs (regiões altamente conectadas), coeficientes de agrupamento, comprimentos de caminho. O cérebro mostra topologia de "mundo pequeno": alto agrupamento local (processamento local eficiente) e comprimentos de caminho globais curtos (integração global eficiente), semelhante a outras redes do mundo real eficientes.
 
+<Depth title="Topologia de mundo pequeno e resiliência de rede no cérebro">
+A propriedade de rede de mundo pequeno do cérebro — formalizada por Watts e Strogatz (1998) — equilibra duas demandas concorrentes: **especialização local** (nós próximos são densamente conectados, formando módulos funcionais) e **integração global** (comprimentos de caminho curtos entre quaisquer dois nós permitem comunicação rápida). Redes aleatórias têm caminhos curtos, mas sem agrupamento; reticulados regulares têm alto agrupamento, mas caminhos longos. O cérebro está entre esses extremos.
+
+Essa topologia tem consequência direta para a robustez. Em uma rede sem escala (como a espinha dorsal física da internet), a remoção direcionada de hubs altamente conectados perturba catastroficamente a conectividade. O conectoma cerebral não é estritamente sem escala, mas tem **organização rich-club**: as regiões hub mais altamente conectadas (o núcleo da rede de modo padrão: mCPF, CCP, giro angular; e hubs task-positive: córtex pré-frontal lateral, parietal) são preferencialmente interconectadas entre si. Danos a esses nós rich-club têm efeitos desproporcionalmente grandes na eficiência da rede — consistente com observações clínicas de que AVCs e lesões cerebrais traumáticas em regiões hub produzem déficits cognitivos mais graves do que danos equivalentes em nós periféricos.
+
+Para praticantes de bioinformática que aplicam análise de grafos a dados neurais: as métricas padrão de grafos (coeficiente de agrupamento, comprimento de caminho característico, centralidade de intermediação) são diretamente interpretáveis no contexto de rede cerebral, mas requerem limiarização cuidadosa. As matrizes de conectividade funcional de fMRI são totalmente conectadas (toda região tem correlação não nula com todas as outras); binarizar ou ponderar o grafo por algum limiar muda quais hubs aparecem. A limiarização proporcional (mantendo os X% superiores de conexões) é a melhor prática atual para comparar redes entre condições com diferentes conectividades gerais.
+</Depth>
+
 ## Por Que a Arquitetura de Rede Neural Importa para a IA
 
 A arquitetura feedforward hierárquica do córtex sensorial foi diretamente influente nas redes neurais convolucionais profundas (CNNs). O trabalho de Hubel e Wiesel nas células simples e complexas de V1 (Nobel 1981) mostrou que o processamento visual constrói representações invariantes combinando e agrupando hierarquicamente características mais simples — exatamente o que as arquiteturas ConvNet fazem.
@@ -122,3 +140,8 @@ A pesquisa atual de IA extrai da neurociência em:
 - **Aprendizado por reforço**: sinais de dopamina nos gânglios basais implementam algo notavelmente semelhante ao aprendizado de diferença temporal (os experimentos de Schultz mostrando que a dopamina codifica erros de previsão de recompensa foram fundamentais para a teoria de RL)
 
 O diálogo entre neurociência e ML é cada vez mais bidirecional: as técnicas de redes neurais ajudam a analisar dados neurais, e descobertas neurocientíficas sugerem novos princípios arquitetônicos para a IA.
+
+<Decoder
+  bio="As redes neurais biológicas são organizadas em regiões funcionais com padrões de conectividade distintos. O córtex usa processamento hierárquico; o cerebelo usa circuitos de correção de erros; o hipocampo usa loops recorrentes para consolidação da memória. A conectividade é moldada tanto pela genética quanto pela experiência."
+  dev="Redes neurais biológicas são arquiteturas de computação distribuída otimizadas ao longo de 500 milhões de anos. O córtex é uma rede convolucional profunda com extração hierárquica de features. O cerebelo é um módulo de aprendizado supervisionado: ele recebe sinais de erro e ajusta programas motores. O hipocampo é um armazenamento temporal de chave-valor: ele indexa memórias episódicas e as reproduz durante o sono para consolidação de longo prazo. O sistema inteiro roda em 20 watts."
+/>

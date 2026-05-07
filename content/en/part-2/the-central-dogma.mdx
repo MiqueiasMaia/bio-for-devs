@@ -28,6 +28,11 @@ These are the two steps every molecular biologist learns first, and they underli
 
 The logic is straightforward: DNA is the stable, heritable store. It's precious — errors are permanent. So the cell doesn't expose DNA to the translation machinery directly. Instead, it makes a temporary working copy (mRNA) and translates that. The mRNA can be adjusted, destroyed, or regulated without touching the source.
 
+<Decoder
+  bio="DNA → RNA → Protein. The cell never executes DNA directly. It transcribes a working copy (mRNA), which ribosomes then translate into proteins that do the actual work."
+  dev="Source code → build artifact → running process. DNA is the repo. mRNA is the compiled binary. Protein is the running process. You never execute source directly — you build from it, deploy the artifact, and throw it away when done."
+/>
+
 <Analogy title="Central dogma as the read-only master branch policy">
 The central dogma enforces a read-only policy on the source of truth. DNA is the master branch — you don't execute from it directly. You check out a working copy (mRNA), build from that, and let the build artifact (protein) do the actual work. If a build is bad, you delete the artifact. The master branch stays intact.
 
@@ -67,6 +72,18 @@ In the lab, reverse transcriptase is essential for RNA-seq: because sequencers r
 **RNA viruses** (influenza, SARS-CoV-2, polio) replicate their genomes using RNA-dependent RNA polymerases (RdRp). No such enzyme exists in normal human cells — which is why RdRp inhibitors (like remdesivir) are selective antivirals.
 
 The lack of an inherent proofreading mechanism in most RdRps means RNA viruses mutate rapidly — orders of magnitude faster than DNA-based organisms. This high mutation rate enables rapid viral evolution and immune evasion but also produces many defective variants.
+
+<Depth title="Retroviruses, endogenous retroviruses, and how RNA got into the human genome">
+Reverse transcription has had a profound impact on the architecture of the human genome — far beyond active retroviral infections. About 8% of the human genome consists of **endogenous retroviral elements (ERVs)**: sequences from ancient retroviral integrations that occurred in germline cells millions of years ago and were then inherited like any other genetic element.
+
+Most ERVs are transcriptionally silenced by DNA methylation and histone modifications. Many are truncated or mutated beyond functionality. But a subset are expressed and have been co-opted for host functions:
+
+- **Syncytins** (ERVW-1, ERVFRD-1) are ERV-derived envelope proteins that mediate cell fusion in the placenta, forming the syncytiotrophoblast layer that separates maternal and fetal blood. This is a human structure that depends on an ancient viral gene — independently recruited in multiple mammalian lineages.
+- Certain ERV-derived promoters and enhancers drive tissue-specific gene expression, particularly in the placenta and early embryo.
+- ERV sequences provide material for the spread of new regulatory elements: they contain promoter and splice site sequences that can be exapted for new host functions.
+
+For bioinformatics practitioners: ERVs create challenges for genomic analysis. Repetitive elements make read alignment ambiguous — short reads from ERV regions may map to multiple locations, or to the wrong ERV locus. Most RNA-seq pipelines by default assign multi-mapping reads poorly. When studying early embryonic transcriptomes (where ERVs are often expressed), or retrotransposon activity in cancer (where global hypomethylation reactivates them), specialized tools like RepeatMasker annotation, TEtranscripts, or SalmonTE are needed to handle these elements correctly.
+</Depth>
 
 ### Prions: Protein → Protein (Structural)
 

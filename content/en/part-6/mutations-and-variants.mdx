@@ -41,6 +41,18 @@ SNVs in coding regions are classified by their effect on the protein:
 
 **Nonsense**: The nucleotide change creates a premature stop codon (UAA, UAG, UGA). Produces a truncated protein — almost always loss-of-function if the stop codon is early in the coding sequence. The truncated mRNA is often degraded by NMD (nonsense-mediated decay).
 
+<Depth title="Why 'synonymous' mutations are not always silent">
+The assumption that synonymous variants are neutral is convenient but frequently wrong. Three mechanisms make synonymous mutations functionally significant:
+
+**Splicing**: pre-mRNA splicing relies on sequence elements at and near exon-intron boundaries — the 5' GT and 3' AG consensus sites, the branch point sequence, and nearby exonic splicing enhancers (ESEs) and silencers (ESSs). A synonymous mutation that disrupts an ESE or creates a cryptic splice site will alter splicing even though it doesn't change the amino acid. The classic example is SMN2, the paralog of the spinal muscular atrophy gene SMN1 — a single synonymous C-to-T change at position 6 of exon 7 disrupts an ESE and causes exon 7 skipping, producing a truncated, unstable protein despite the change being "synonymous." This is the entire molecular basis of SMA severity.
+
+**Codon usage and translation speed**: not all codons for the same amino acid are translated equally fast. Rare codons — those corresponding to low-abundance tRNAs — slow the ribosome, which can be functionally important: slow translating regions allow nascent protein domains to fold co-translationally before the next domain emerges. Synonymous mutations that swap common codons for rare ones (or vice versa) can alter protein folding, stability, and even function without touching the amino acid sequence. This has been documented in MDR1 (P-glycoprotein), where a synonymous polymorphism alters substrate specificity, and in bacterial heterologous expression, where codon-optimized genes sometimes produce misfolded protein.
+
+**mRNA stability and secondary structure**: synonymous variants can alter mRNA secondary structure, which affects transcript stability, localization, and translation initiation efficiency. Tools like RNAfold or NUPACK can predict changes in minimum free energy secondary structure from synonymous variants — sometimes relevant for understanding why a "silent" mutation affects expression levels.
+
+The practical implication: when a variant caller reports a synonymous variant in a gene of interest, don't immediately filter it out. Run SpliceAI to check for cryptic splice effects and check codon usage tables if the protein has a known co-translational folding mechanism.
+</Depth>
+
 **Splice site**: Occurs at the consensus splice site sequence (GT at 5' splice site, AG at 3' splice site, or nearby sequences). Disrupts splicing → exon skipping, intron retention, or cryptic splice activation. Often as damaging as nonsense mutations.
 
 ### Insertions and Deletions (Indels)
@@ -89,6 +101,17 @@ The pattern of mutations in a genome reflects the processes that caused them. Th
 Each signature is characterized by the relative rates of all 96 mutation types (6 substitution types × 16 trinucleotide contexts). Signature 4 (smoking) is dominated by C[G→T]G. Signature 7a/7b (UV) is dominated by C[C→T]C. Signature 3 (homologous recombination deficiency, found in BRCA1/2-mutant tumors) is dominated by deletions.
 
 Decomposing a tumor's mutations into mutational signatures reveals the etiology — what caused the mutations — and can have clinical implications (BRCA1/2-like signature → may respond to PARP inhibitors).
+
+<Depth title="How mutational signature decomposition works computationally">
+The underlying math of signature decomposition is non-negative matrix factorization (NMF). Given a matrix M where rows are tumor samples and columns are mutation counts across 96 trinucleotide contexts, you want to find matrices W (signatures, each with 96 components summing to 1) and H (exposures, per-sample weights on each signature) such that M ≈ W × H with all values non-negative.
+
+The COSMIC signatures are a pre-computed W matrix derived from thousands of tumors across cancer types. For a new tumor, you solve for H — the contribution of each known signature to that tumor's mutation spectrum. This is an inverse problem: you observe M and the known W, and recover H. Tools like SigProfilerAssignment, deconstructSigs, and MutationalPatterns implement this in different ways, with different priors and fitting algorithms.
+
+Practical caveats that matter in analysis:
+- **Tumor mutation burden (TMB) affects decomposition accuracy**: tumors with fewer than ~100 somatic mutations have noisy spectra, and signature assignment becomes unreliable. Low-TMB tumors should not be decomposed into signatures without explicit uncertainty estimates.
+- **Batch effects in sequencing**: certain sequencing artifacts (FFPE-induced deamination, oxidative damage from sample handling) produce C→T artefacts that resemble UV signature (SBS7) or aging signature (SBS1/SBS5). Filtering by strand-bias metrics and by context helps distinguish true biology from artifact.
+- **Signature 3 (HR deficiency) as a biomarker**: Signature 3 reflects failed homologous recombination repair and is enriched in tumors with BRCA1/2 or PALB2 loss-of-function variants. However, not all HR-deficient tumors have Sig3, and Sig3 presence doesn't always mean HR deficiency — use it as one signal among several, not a stand-alone biomarker. HRDetect (a composite model combining Sig3, rearrangement signatures, and indel signatures) has better specificity for HR deficiency than Sig3 alone.
+</Depth>
 
 ## Variant Classification Frameworks
 
@@ -149,3 +172,53 @@ VCF annotation tools (ANNOVAR, VEP, SnpEff) add predicted functional effects to 
 **COSMIC** (Catalogue Of Somatic Mutations In Cancer): Somatic mutation database from tumor sequencing. Contains >8 million unique mutations from >40,000 tumor samples. Essential for identifying oncogenic mutations and mutational signatures.
 
 Understanding these databases — their scope, their limitations, and how to query them — is the foundation of clinical genomics and cancer bioinformatics. In Chapter 6.5 we'll work directly with VCF files in Python to perform this analysis computationally.
+
+<Decoder
+  bio="Mutations are permanent changes to the DNA sequence — substitutions, insertions, or deletions of one or more bases. Most mutations are neutral or repaired before expression; a small fraction alter protein function. Somatic mutations affect only the individual; germline mutations are heritable."
+  dev="A mutation is a bit flip in the source code. A synonymous substitution is a no-op (same amino acid, different codon — like renaming a variable in a compiled binary). A missense mutation is a type error: different amino acid, potentially broken function. A frameshift (insertion/deletion) is corruption of the entire downstream sequence — every codon after the edit point is wrong. Nonsense mutations are null pointer dereferences: a premature stop codon truncates the protein."
+/>
+
+<Lab title="Point Mutation Simulator" code={`# Point mutations: substituting one base changes a codon, potentially changing the amino acid.
+
+CODON_TABLE = {
+    "ATG": "Met", "TTC": "Phe", "TTT": "Phe", "TTA": "Leu", "TTG": "Leu",
+    "GCT": "Ala", "GCC": "Ala", "GCA": "Ala", "GCG": "Ala",
+    "GAT": "Asp", "GAC": "Asp", "GAA": "Glu", "GAG": "Glu",
+    "CGT": "Arg", "CGC": "Arg", "CGA": "Arg", "CGG": "Arg",
+    "AGT": "Ser", "AGC": "Ser", "AGA": "Arg", "AGG": "Arg",
+    "TAA": "Stop", "TAG": "Stop", "TGA": "Stop",
+    "CAT": "His", "CAC": "His", "CAA": "Gln", "CAG": "Gln",
+    "AAT": "Asn", "AAC": "Asn", "AAA": "Lys", "AAG": "Lys",
+    "GTT": "Val", "GTC": "Val", "GTA": "Val", "GTG": "Val",
+    "TGT": "Cys", "TGC": "Cys", "TGG": "Trp",
+    "CCT": "Pro", "CCC": "Pro", "CCA": "Pro", "CCG": "Pro",
+    "ACT": "Thr", "ACC": "Thr", "ACA": "Thr", "ACG": "Thr",
+}
+
+def translate_dna(dna):
+    protein = []
+    for i in range(0, len(dna) - 2, 3):
+        codon = dna[i:i+3]
+        aa = CODON_TABLE.get(codon, "?")
+        if aa == "Stop":
+            break
+        protein.append(aa)
+    return protein
+
+def point_mutate(dna, position, new_base):
+    return dna[:position] + new_base + dna[position+1:]
+
+original = "ATGGCTGAGCGT"
+mutant = point_mutate(original, 5, "T")   # position 5: C -> T
+
+orig_protein = translate_dna(original)
+mut_protein  = translate_dna(mutant)
+
+print("Original DNA :", original, "->", "-".join(orig_protein))
+print("Mutant DNA   :", mutant,   "->", "-".join(mut_protein))
+print()
+if orig_protein == mut_protein:
+    print("Result: synonymous mutation (silent) -- same protein")
+else:
+    print("Result: missense mutation -- protein changed at position", 
+          next(i for i,(a,b) in enumerate(zip(orig_protein,mut_protein)) if a!=b) + 1)`} />

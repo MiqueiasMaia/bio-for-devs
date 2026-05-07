@@ -56,6 +56,16 @@ A key computational finding: dopamine depletion in PD causes excessive synchroni
 
 Beta oscillations in PD are measurable from local field potentials recorded through DBS electrodes — enabling **adaptive DBS** (closed-loop stimulation triggered when beta power exceeds a threshold), which provides better symptom control with less stimulation.
 
+<Depth title="Why pathological beta oscillations disrupt movement in Parkinson's disease">
+The link between beta synchrony and bradykinesia in PD is not merely correlational — it reflects a specific circuit mechanism. In the healthy basal ganglia, the direct pathway (striatum → GPi → thalamus → motor cortex) facilitates movement by disinhibiting the thalamus, while the indirect pathway (striatum → GPe → STN → GPi) suppresses competing movements. Dopamine from the substantia nigra biases this balance toward movement facilitation by potentiating direct pathway medium spiny neurons and depotentiating indirect pathway neurons.
+
+When dopamine is lost, the indirect pathway becomes overactive. The STN (subthalamic nucleus) receives excessive excitation from GPe and begins to fire in bursts synchronized with GPe in the beta band. This pathological STN-GPe loop generates the 13–30 Hz oscillation that propagates to GPi and motor cortex. The synchronized oscillation acts as a "hold" signal: motor cortex neurons locked to the beta rhythm cannot break out of the synchronized state to initiate movement, producing the characteristic slowness.
+
+The mechanistic insight predicts the therapeutic approach: anything that breaks the STN-GPe loop should reduce beta and improve motor function. DBS does exactly this — high-frequency stimulation (130+ Hz) of the STN overwhelms and disrupts the synchronized oscillatory state, effectively acting as a "pacemaker" that prevents entrainment to the pathological beta rhythm. L-DOPA does the same by restoring dopaminergic modulation of the direct/indirect pathway balance.
+
+Adaptive DBS goes one step further: instead of continuously stimulating at 130 Hz (which wastes battery and may stimulate when beta is already low), it monitors LFP beta power in real time from the DBS lead and delivers stimulation only when beta power exceeds a threshold. Clinical trials show comparable or better motor symptom control at 50–60% of the stimulation dosage of conventional DBS — extending battery life and reducing side effects from overstimulation.
+</Depth>
+
 ### Computational Models of Basal Ganglia
 
 The basal ganglia circuitry has been extensively modeled:
@@ -138,6 +148,22 @@ Across all neurological conditions, the same computational challenge appears: ex
 - Clinical feasibility (wearable EEG, at-home monitoring)
 
 **Digital phenotyping**: smartphones and wearables generate continuous behavioral data (speech, gait, sleep, social interaction) that encodes neurological state. Passive monitoring without clinical visits enables longitudinal tracking at scale — currently being validated in Parkinson's, Alzheimer's, and psychiatric conditions.
+
+<Depth title="Digital biomarkers from passive smartphone data: signals and confounds">
+The appeal of digital phenotyping is compelling: if a smartphone is already recording accelerometer data, GPS traces, keyboard typing patterns, and voice when the user speaks, then these streams contain information about motor function, spatial cognition, language, and affect — all domains affected by neurological disease. No clinical visit required; continuous, longitudinal, ecological validity.
+
+The practical reality is messier. Consider gait analysis from a phone accelerometer: the signal depends on where the phone is carried (pocket, hand, bag), walking speed, terrain, shoes, and how the user moves. A Parkinson's patient who walks 200 steps per day (due to reduced mobility) provides far less data than a control who walks 8,000 steps — and the data distribution itself is confounded by disease severity. Machine learning models trained to classify disease vs. control will learn this confound and generalize poorly to new patients.
+
+Voice analysis is similarly confounded. Hypophonia (reduced vocal volume) and monotone speech are genuine PD features, but they correlate with age, sex, accent, and the specific recording conditions (quiet room vs. background noise). Models trained in one clinical setting have repeatedly failed to generalize to other cohorts or home settings.
+
+The technically honest approach to digital phenotyping requires:
+
+- **Within-subject analyses** rather than cross-sectional case-control designs, using each participant as their own control. This removes between-subject confounds at the cost of requiring longitudinal data.
+- **Explicit confound modeling**: include age, sex, device model, and recording conditions as covariates or test performance across strata.
+- **Pre-registration of the analysis pipeline** before unblinding the clinical outcome — the high-dimensional nature of smartphone data makes post-hoc feature selection essentially unbounded.
+
+Despite these challenges, the scale advantage is real: a clinical trial with 200 patients and quarterly assessments has 800 data points over 2 years. The same cohort with daily passive smartphone monitoring has ~146,000 data points. The challenge is statistical, not conceptual — and the field is developing appropriate methods.
+</Depth>
 
 **Closed-loop therapies**: the convergence of sensing and stimulation enables therapies that adapt in real-time to neural state. DBS with beta-triggered adaptive stimulation for PD is the most advanced clinical example. Transcranial alternating current stimulation (tACS) at gamma frequencies is being investigated for Alzheimer's (targeting 40 Hz gamma deficits). The field is moving from fixed schedules to biomarker-guided, closed-loop interventions.
 

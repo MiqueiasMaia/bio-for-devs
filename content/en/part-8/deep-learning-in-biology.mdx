@@ -65,6 +65,20 @@ AlphaFold 2 (2021) is arguably the most significant scientific breakthrough prod
 
 The key insight: **co-evolutionary information is structural information**. If two residues are in contact in 3D, mutations in one residue are compensated by mutations in the other across evolution. The pattern of compensatory mutations in the MSA encodes 3D contacts.
 
+<Depth title="How MSA co-evolution mathematically encodes 3D contacts">
+The naive way to detect co-evolving pairs is **mutual information (MI)**: measure how much knowing the amino acid at position i reduces uncertainty about position j across the MSA. MI is fast but plagued by transitivity — if i contacts j and j contacts k, the MI between i and k is artificially inflated even if they never touch.
+
+**Direct Coupling Analysis (DCA)** solves this with a global statistical model. It fits a maximum-entropy Potts model to the MSA: a probability distribution over sequences that reproduces observed single-site and pairwise amino acid frequencies. The coupling parameters J(i,j) in that model represent direct statistical dependencies, not transitive ones. Inverting the empirical covariance matrix (the "inverse covariance" or precision matrix approach used in plmDCA and EVcouplings) gives the same result more efficiently.
+
+The top-ranked DCA pairs — ranked by a Frobenius-norm score over the 20×20 coupling matrix at each (i,j) pair — are strong predictors of residue contacts. Empirically, the top L/5 DCA pairs (where L is sequence length) contain roughly 70–80% true contacts in well-sampled protein families. This was already being used to fold proteins from sequence alone before AlphaFold, and AlphaFold's MSA processing is a learnable, differentiable generalization of the same idea.
+
+Key tools:
+- **EVcouplings** (Hopf et al.): DCA pipeline with web server; also computes evolutionary couplings for epistasis modeling
+- **CCMpred**: fast GPU-accelerated DCA using pseudo-likelihood maximization
+- **plmDCA**: pseudo-likelihood variant; scales better than mean-field DCA for large MSAs
+- **AlphaFold's Evoformer**: replaces hand-engineered DCA with learned attention over the MSA depth axis — essentially learning which co-evolutionary patterns to trust given all the other information in the network
+</Depth>
+
 AlphaFold Database now contains predicted structures for >200 million proteins. In practice:
 - Look up any UniProt protein → get a structure prediction in seconds
 - Per-residue confidence scores (pLDDT) indicate reliability (&gt; 70 = reliable; &lt; 50 = disordered or uncertain)
@@ -165,6 +179,21 @@ The power of this paradigm: once a model is trained, you can predict the effect 
 - **Variant interpretation**: predict functional effect of any observed variant
 
 **In silico directed evolution**: use the sequence-to-function model as an objective function; optimize with gradient descent or evolutionary algorithms to find sequences with maximum predicted activity. AlphaFold + protein language models have enabled design of new enzymes and proteins that function in wet lab validation.
+
+<Depth title="In silico saturation mutagenesis and chromosome-based data splits">
+**In silico saturation mutagenesis (ISM)** means running a trained sequence-to-function model on every possible single-nucleotide (or amino acid) substitution at every position in the input. For a 1 kb DNA input with 4 possible nucleotides, that is ~3,000 model evaluations per sequence. The result is a position-by-mutation effect matrix — effectively a predicted deep mutational scanning (DMS) experiment without touching a lab.
+
+ISM is used to:
+- Map which positions in a regulatory element are functionally critical
+- Identify putative causal variants in GWAS loci (score all variants in linkage disequilibrium and find those with the largest predicted regulatory effect)
+- Validate that a model is learning known motifs (ISM maps should recover TF binding motifs when focused on regulatory models)
+
+**The data leakage problem for genomic models** is subtle. Random train/test splits on genomic intervals are invalid because nearby genomic regions are correlated: they share local GC content, repeat element density, chromatin environment, and even partial sequence overlap in the one-hot encoding window. A model can achieve high test AUC by memorizing regional context rather than learning sequence-specific rules.
+
+**Chromosome-based splits** are the standard fix: hold out entire chromosomes for validation and test. The recommended split for human genome models is to train on chromosomes 1–19 (or 1–18), validate on chr20 (or chr19), and test on chr21–22 + chrX. This guarantees no positional overlap between partitions and forces the model to generalize to genomic regions it has never seen.
+
+For protein models the analogous practice is **sequence identity clustering** — group all sequences at 30% identity (using MMseqs2 `--min-seq-id 0.3`), then split clusters into train/val/test. No protein in the test set shares a cluster with any training protein. Without this, models trained on closely related sequences achieve inflated benchmark scores that collapse when deployed on genuinely novel families.
+</Depth>
 
 ## Training Considerations for Biological Deep Learning
 

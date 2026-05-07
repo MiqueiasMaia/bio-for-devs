@@ -49,6 +49,16 @@ Um único TF mestre regula um conjunto de genes-alvo com nenhum outro regulador 
 
 Múltiplos TFs regulam o mesmo conjunto de genes-alvo. Cada alvo integra entradas de vários TFs — uma porta lógica implementada por combinações de sítios de ligação de TF em seu promotor.
 
+<Depth title="Por que loops feedforward são tão prevalentes: robustez contra ruído">
+A evolução selecionou loops feedforward porque eles implementam uma propriedade computacional específica que é útil em ambientes biológicos ruidosos: **filtragem de ruído**. Uma regulação de etapa única (A → C) significa que qualquer flutuação em A muda imediatamente C. Com um C1-FFL coerente (A → B → C, mais A → C, com lógica AND em C), flutuações breves em A não disparam a expressão de C — apenas sinais sustentados de A o fazem.
+
+O argumento quantitativo: se A tem uma flutuação de ruído típica de ~10 minutos de meia-vida, e B requer ~20 minutos para se acumular até o limiar, então qualquer pulso de A mais curto que ~20 minutos não produz saída de C. O FFL efetivamente filtra passa-baixa o sinal de entrada. No contexto da regulação gênica bacteriana, onde as concentrações de TF flutuam estocasticamente, isso evita a síntese desperdiçada de proteínas downstream em resposta ao ruído ambiental transitório.
+
+FFLs incoerentes resolvem um problema diferente: **adaptação**. Quando um sinal é ativado permanentemente, a célula frequentemente precisa de um surto transitório de resposta seguido de retorno à linha de base — não de uma resposta sustentada. O I1-FFL fornece isso: A ativa C imediatamente, mas também ativa B que reprime C, então após B se acumular a saída cai. Esta é a função de gerador de pulso vista na adaptação a estímulos sustentados.
+
+A razão pela qual motivos de rede aparecem mais do que o esperado por acaso não é apenas seleção funcional — também reflete o mecanismo de evolução regulatória gênica. TFs espalham seus sítios de ligação pelo genoma ao longo do tempo evolutivo; uma vez que um TF se liga perto do gene B e do gene C, existem bordas A→B e A→C, e se B também regula C (por razões independentes), o FFL emerge como subproduto de inovações regulatórias independentes.
+</Depth>
+
 ## Reguladores Mestres: Controlando a Identidade Celular
 
 Alguns TFs têm efeitos desproporcionalmente grandes no destino celular — eles ativam programas de expressão gênica inteiros que definem a identidade celular.
@@ -93,6 +103,22 @@ Limitação: WGCNA captura correlação, não causalidade. Um módulo correlacio
 
 A saída é uma matriz de atividade de regulon célula × TF, que pode ser usada para clustering e análise de trajetória com base em programas regulatórios em vez de níveis de expressão bruta.
 
+<Depth title="SCENIC e inferência de GRN de célula única: detalhes técnicos">
+**SCENIC** (Single-Cell rEgulatory Network Inference and Clustering) vale a pena entender em profundidade porque ilustra a natureza multicamadas da inferência de GRN a partir de dados de scRNA-seq.
+
+O pipeline tem três etapas:
+
+**1. Módulos de co-expressão (GRNBoost2 / GENIE3)**: Um modelo de árvore com gradient boosting prediz a expressão dos genes-alvo putativos de cada TF a partir da expressão de todos os outros genes. Genes com alto peso preditivo são candidatos a alvos. Esta etapa é puramente correlacional — diz "esses genes tendem a mudar junto com este TF."
+
+**2. Poda de regulons (RcisTarget)**: Os pares TF-alvo candidatos da etapa 1 são filtrados exigindo que o motivo de ligação do TF esteja enriquecido nas regiões cis-regulatórias dos genes-alvo. Isso converte co-expressão correlacional em uma relação regulatória suportada por motivo. Bancos de dados de motivos (JASPAR, TRANSFAC) e anotação do genoma são necessários.
+
+**3. Pontuação de atividade (AUCell)**: Para cada célula no conjunto de dados de scRNA-seq, a atividade de cada regulon (TF + seus alvos podados) é pontuada usando a AUC (Área Sob a Curva) da curva de recuperação para genes do regulon quando os genes são classificados por expressão. Isso dá uma pontuação de "atividade de regulon" por célula, independente da expressão do próprio TF.
+
+O resultado é uma **matriz regulon × célula** que pode ser usada para redução de dimensionalidade, clustering e inferência de trajetória — frequentemente revelando estrutura de estado celular invisível na matriz de expressão gênica bruta. Um insight prático: o clustering baseado em SCENIC às vezes separa células que parecem idênticas por expressão, mas têm diferentes programas regulatórios de TF ativos.
+
+Custo computacional: SCENIC é caro para grandes conjuntos de dados (>50.000 células). pySCENIC (implementação Python) e GRNBoost2 (uma alternativa mais rápida ao GENIE3) o tornam tratável.
+</Depth>
+
 ## Modelos Booleanos de GRNs
 
 Uma abordagem simplificada e poderosa: modele cada gene como **ligado** (1) ou **desligado** (0), e cada relação regulatória como uma função lógica (AND, OR, NOT).
@@ -113,6 +139,11 @@ No câncer, as GRNs são reconfiguradas. Mutações comuns:
 - **FUSÃO DE TF**: EWS-FLI1 no sarcoma de Ewing cria um TF quimérico com especificidade de ligação alterada
 
 Identificar **genes assinatura** — alvos do TF driver que refletem sua atividade — é útil para estratificação de tumor e desenvolvimento de biomarcadores.
+
+<Decoder
+  bio="As redes de regulação gênica são teias interconectadas de fatores de transcrição, enhancers e genes-alvo que controlam a identidade celular e a resposta a sinais. Elas exibem loops de feedback, biestabilidade e oscilações — comportamentos dinâmicos que emergem de interações moleculares simples."
+  dev="Uma rede de regulação gênica é uma máquina de estados distribuída com feedback. Fatores de transcrição são serviços que leem e escrevem em um armazenamento de configuração compartilhado (o genoma). Loops de feedback positivo criam biestabilidade — a célula trava em um de dois estados estáveis (ex: diferenciada vs. indiferenciada). O feedback negativo cria osciladores. Os comportamentos emergentes são os mesmos de qualquer sistema distribuído: deadlock, cascatas e auto-organização."
+/>
 
 ## Por Que as GRNs Importam para a Bioinformática
 

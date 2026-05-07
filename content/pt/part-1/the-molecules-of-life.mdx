@@ -50,6 +50,18 @@ Cada cromossomo é um arquivo-fonte separado. O genoma humano tem 23 pares de cr
 
 O RNA é de fita simples e de vida mais curta. É a **cópia de trabalho** — transcrita a partir do DNA, usada temporariamente, depois degradada. Diferentes tipos de RNA servem a diferentes funções: o mRNA leva a mensagem para os ribossomos, o tRNA traz o aminoácido correto durante a tradução, o rRNA faz parte do próprio ribossomo. Abordaremos isso em profundidade na Parte 2.
 
+<Depth title="Por que o DNA usa timina enquanto o RNA usa uracila">
+À primeira vista, trocar T por U no RNA parece arbitrário. Não é — há uma razão molecular direta ligada à estabilidade e à correção de erros.
+
+A citosina (C) se desaminiza espontaneamente — ela perde um grupo amino e se torna uracila a uma taxa mensurável (~100 vezes por célula por dia em células humanas à temperatura corporal). Se o DNA usasse uracila diretamente, não haveria como distinguir uma uracila legitimamente incorporada de uma que surgiu por desaminação de citosina. A maquinaria de reparo não teria sinal confiável.
+
+A solução: o DNA usa timina — que é uracila metilada (5-metiluracila). Quando C se desaminiza no DNA, a U resultante é reconhecida como estranha e excisada pela **uracila-DNA glicosilase (UDG)**. A célula pode então restaurar o C correto usando a fita complementar como molde. Esse caminho de reparo depende totalmente de T ser a base "normal" no DNA, de modo que U sempre sinaliza um erro.
+
+O RNA não precisa dessa proteção porque é uma cópia de trabalho de vida curta, não um arquivo de longo prazo. Usar uracila poupa à célula o custo de sintetizar e manter timina em um conjunto extra de moléculas. A troca é aceitável: se uma molécula de RNA tem um evento de desaminação C→U, a molécula é rapidamente degradada e substituída.
+
+Isso também explica por que o RNA é estruturalmente menos estável do que o DNA: o grupo 2'-OH na ribose (ausente na desoxirribose) torna o RNA suscetível à hidrólise. De novo, por design — você quer que a cópia de trabalho se degrade. Estabilidade seria um bug, não uma feature, para uma mensagem transitória.
+</Depth>
+
 ## Proteínas: Os Executáveis
 
 Se o DNA é código-fonte, as **proteínas** são os executáveis compilados. Elas fazem quase tudo na célula: catalisam reações, fornecem estrutura, transmitem sinais, regulam a expressão gênica, transportam moléculas pelas membranas e defendem contra patógenos.
@@ -109,6 +121,21 @@ Dois tipos de ligações químicas definem como as moléculas interagem na biolo
 
 A magia das interações não-covalentes é sua **reversibilidade**. Duas proteínas podem se ligar com força suficiente para funcionar juntas e depois se soltar sem danos. É assim que todo o reconhecimento molecular funciona — enzimas ligando substratos, proteínas ligando DNA, anticorpos ligando antígenos. É o equivalente biológico do **estado mutável**: ligação específica e temporária que pode ser ligada ou desligada.
 
+<Depth title="Como a afinidade de ligação é quantificada: Kd e suas implicações práticas">
+A força de uma interação não-covalente é descrita pela sua **constante de dissociação, Kd** — a concentração de ligante na qual 50% dos sítios de ligação estão ocupados no equilíbrio. Um Kd baixo significa ligação forte; um Kd alto significa ligação fraca.
+
+Para referência:
+- Interações anticorpo-antígeno: Kd ~ 10⁻⁹ a 10⁻¹¹ M (faixa nM a pM) — muito forte
+- Interações enzima-substrato: Kd ~ 10⁻⁴ a 10⁻⁷ M (faixa μM a mM) — moderada, projetada para rápido turnover
+- Ligação de fator de transcrição ao DNA: Kd ~ 10⁻⁸ a 10⁻¹⁰ M — forte o suficiente para ser específica, fraca o suficiente para ser regulada
+
+A relação entre Kd e energia livre é: ΔG° = RT·ln(Kd). Cada redução de 10 vezes no Kd corresponde a ~1,4 kcal/mol de ligação mais forte a 37°C. É por isso que uma única ligação de hidrogênio ou contato hidrofóbico pode influenciar significativamente se um fármaco funciona.
+
+Na descoberta de fármacos, isso importa enormemente. Um fármaco com Kd = 1 nM ocupa seu alvo em concentrações plasmáticas picomolares; um com Kd = 10 μM requer uma dose mil vezes maior. A diferença vem de quantos contatos não-covalentes o fármaco faz com o bolso de ligação da proteína-alvo — razão pela qual o design racional de fármacos baseado em estrutura é tão poderoso.
+
+O **IC₅₀** (a concentração que inibe 50% da atividade) está relacionado ao Kd, mas também depende das concentrações de substrato e das condições do ensaio — razão pela qual converter IC₅₀ em Kd requer a equação de Cheng-Prusoff. Confundir os dois é uma armadilha comum em bioinformática ao interpretar dados de ligação de diferentes sistemas experimentais.
+</Depth>
+
 <Analogy title="Tipos de Ligação como Classes de Armazenamento">
 Ligações covalentes são como dados gravados em disco — persistentes, de alta energia para escrever e apagar, estáveis em diferentes condições.
 
@@ -143,3 +170,8 @@ Esses quatro tipos interagem por interfaces específicas e definidas. O DNA é l
 Quando uma mutação altera uma sequência de DNA, ela pode alterar a sequência da proteína, que altera a forma da proteína, que altera quais outras moléculas ela pode ligar, que altera o comportamento celular. Isso é um erro de tipo se propagando pelo sistema — e dependendo de onde acontece e o que altera, as consequências variam de silenciosas (mutação sinônima) a catastróficas (perda de um supressor tumoral).
 
 Entender as moléculas é entender o sistema de tipos. Uma vez que você tem isso, o código começa a fazer sentido.
+
+<Decoder
+  bio="As quatro classes de biomoléculas — ácidos nucleicos, proteínas, lipídios e carboidratos — são os materiais de construção de todos os sistemas vivos. Cada classe tem uma estrutura distinta que determina sua função."
+  dev="Quatro tipos de dados, cada um com um uso diferente: DNA/RNA são armazenamento (strings), proteínas são código executável (funções e estruturas), lipídios são infraestrutura (membranas, isolamento), carboidratos são combustível e cache (armazenamento de energia, sinalização). O sistema inteiro roda em quatro tipos."
+/>

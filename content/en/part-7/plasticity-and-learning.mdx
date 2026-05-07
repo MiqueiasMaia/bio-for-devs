@@ -65,6 +65,16 @@ This asymmetric timing window implements a causal learning rule: synapses are st
 
 STDP is believed to underlie sequence learning, predictive coding, and the temporal precision of neural representations. It requires millisecond-scale coordination — suggesting that spike timing (not just firing rate) carries information in some circuits.
 
+<Depth title="STDP's asymmetric window and what it computes">
+The STDP learning rule is more nuanced than "pre before post = LTP." The learning window has a specific shape that differs by synapse type and brain region. In the canonical hippocampal CA1 rule: the potentiation window decays exponentially with a time constant of ~20 ms on the pre-before-post side; the depression window has a similar time constant on the post-before-pre side. The window is **asymmetric in magnitude** — LTP requires precise timing (the pre-before-post window is narrow and strong), while LTD is more forgiving.
+
+Why does this asymmetry matter computationally? The STDP window implements a version of **temporal credit assignment**: if neuron A fired just before neuron B, then A may have caused B's firing. The rule strengthens this causal synapse. The 20 ms window is not arbitrary — it matches the time scale over which a single excitatory postsynaptic potential (EPSP) decays, so a presynaptic spike arriving just before the soma spikes lands during the EPSP's peak contribution to triggering the output spike.
+
+The biological mechanism of the asymmetry involves **backpropagating action potentials (bAPs)**. When the axon hillock fires, the action potential propagates not only forward (down the axon) but also backward (up into the dendritic tree). This bAP arrives at a synapse ~1–5 ms after soma firing. If a presynaptic EPSP (from a recent presynaptic spike) is present when the bAP arrives at the dendritic spine, the NMDA receptor coincidence condition is met, and Ca²⁺ flows → LTP. This is the molecular implementation of "pre before post" detection — the bAP acts as a retrograde signal saying "the neuron just fired."
+
+For AI researchers: STDP is a local, online learning rule with no global error signal. It can learn temporal sequences and causal relationships, but cannot do the same credit assignment over long time horizons that backpropagation enables. This is the central tradeoff in biologically plausible learning research — and why spiking neural networks remain harder to train than standard ANNs on complex tasks.
+</Depth>
+
 ## Memory Consolidation: From Synapse to System
 
 A single memory is not stored in a single synapse. Memories involve distributed patterns of synaptic weights across circuits. How do these transient activity patterns become durable memories?
@@ -95,6 +105,16 @@ Hebbian plasticity is unstable by itself. If active synapses get stronger, they 
 
 These homeostatic mechanisms operate on timescales of hours to days, providing a slow stabilizing brake on fast Hebbian changes. The interplay between Hebbian (destabilizing, forms memories) and homeostatic (stabilizing, maintains function) plasticity is a major topic in theoretical neuroscience — the "Hebbian instability problem."
 
+<Depth title="Synaptic scaling: the multiplicative normalization the brain uses">
+Synaptic scaling is a particularly elegant homeostatic mechanism because of its **multiplicative** rather than additive nature. When a neuron is chronically silenced (e.g., by pharmacological blockade of activity), it does not add a fixed amount to each synapse; instead, it multiplies all synaptic weights by a common factor. This preserves the relative strengths — the pattern of who drives whom — while restoring the overall excitability level.
+
+The molecular mediator is primarily **TNF-alpha** (tumor necrosis factor), a cytokine released by astrocytes in response to reduced activity. TNF-alpha triggers insertion of AMPA receptors at synapses — a counterintuitive finding that an immune signaling molecule is a core plasticity regulator. This discovery (Stellwagen & Malenka, 2006) was an early clue that glia are active computational participants, not just support cells.
+
+The timescale matters: synaptic scaling operates over **hours to days**, which is much slower than Hebbian LTP/LTD (minutes). This temporal separation allows fast Hebbian learning to create new memory traces without immediately triggering homeostatic erasure. The slow homeostatic compensation brings firing rates back to a stable setpoint without overwriting the relative synaptic weight differences that encode memories.
+
+From a systems perspective, synaptic scaling solves the gain control problem: how do you keep a network in a dynamically useful operating range across a wide range of input levels? The brain uses a feedback loop with integral control — the integrator is the slow accumulation of AMPA receptors. Analogous mechanisms in engineered systems include automatic gain control (AGC) in radio receivers and layer normalization in neural networks — both normalize the magnitude of signals while preserving their relative structure.
+</Depth>
+
 ## Structural Plasticity
 
 Beyond synaptic weight changes, the brain also changes its physical structure:
@@ -118,3 +138,8 @@ Plasticity mechanisms have directly inspired or can improve AI:
 **Memory replay**: reinforcement learning algorithms that replay past experiences to stabilize learning (experience replay in DQN) were inspired by the hippocampal sharp-wave replay that consolidates memories during sleep.
 
 The gap between biological and artificial learning is shrinking, partly because AI researchers are paying closer attention to the principles that have made biological neural networks so efficient at stable, continual, low-energy learning.
+
+<Decoder
+  bio="Synaptic plasticity is the ability of synapses to strengthen or weaken based on activity patterns. Long-term potentiation (LTP) strengthens connections between co-active neurons; long-term depression (LTD) weakens them. This is the cellular mechanism underlying learning and memory."
+  dev="Synaptic plasticity is online learning with Hebbian update rules: neurons that fire together, wire together. LTP is gradient descent — the synapse increases its weight when both pre- and post-synaptic neurons are active simultaneously. LTD is the reverse gradient step — uncorrelated activity weakens the connection. The brain performs this update rule on ~100 trillion synapses in real time, without backpropagating a global error signal. Local rules, global intelligence."
+/>

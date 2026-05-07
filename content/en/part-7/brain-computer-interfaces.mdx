@@ -60,6 +60,18 @@ Penetrating arrays record from individual neurons and small populations within t
 
 **Neural interface degradation**: foreign body response causes gliosis and neuronal loss around electrode tracks over months to years, degrading signal quality. Materials science and coating strategies to reduce the immune response are an active research area.
 
+<Depth title="The foreign body response and next-generation flexible electrodes">
+When a rigid silicon or metal electrode is implanted in the brain, it creates a **mechanical mismatch**: the brain's Young's modulus is ~1 kPa (roughly the consistency of soft tofu), while silicon is ~170 GPa — a difference of eight orders of magnitude. The brain moves with every heartbeat and breath, but the rigid electrode does not. This micromotion causes continuous tissue damage, triggering a cascade: microglia activate, astrocytes form a glial scar around the electrode, neurons migrate away from the injury zone. Within 3–6 months, the recorded unit count typically falls by 50%; within 1–2 years, many sites lose all recordable units.
+
+The engineering response is a materials science problem: replace rigid electrodes with structures mechanically matched to brain tissue. Three approaches are active:
+
+- **Polymer-based probes** (SU-8, Parylene C, polyimide): Young's modulus ~3–5 GPa — still stiffer than brain, but 4–5 orders of magnitude softer than silicon. Neuralink's thread electrode uses polyimide. Shape memory polymers that are rigid at room temperature (for insertion) but soften at body temperature are also in development.
+- **Hydrogel-coated electrodes**: coat the metal with a hydrogel that matches brain compliance (~1 kPa) and can be functionalized with anti-inflammatory molecules or neurotrophic factors (BDNF) to promote neuron survival near the electrode.
+- **Injectable mesh electronics**: ultra-flexible conductive meshes injected through a syringe, which unfold in the brain and integrate with the tissue. The mesh moves with the brain, eliminating micromotion-induced damage.
+
+Understanding this problem is important for interpreting chronic neural recording data: signal quality is not stationary. A decoder trained on data from week 1 post-implant may degrade not just because the neural code drifts, but because the physical interface itself is changing. Adaptive decoders that continuously recalibrate are not just performance improvements — they are necessary for any long-term clinical system.
+</Depth>
+
 ### Neuralink and Commercial BCIs
 
 **Neuralink** (Elon Musk's company) developed the "N1 chip" — a 64-thread polymer electrode array implanted by a surgical robot, with on-chip amplification and wireless data transmission. First human implant (January 2024) enabled cursor control via motor imagery. The company aims for high-bandwidth neural communication, though current clinical capabilities are comparable to academic BCI systems.
@@ -143,6 +155,20 @@ Top invasive BCIs achieve: ~10 words/minute for handwriting decoding (Shenoy lab
 The most powerful BCIs are **closed-loop**: the user receives feedback (visual, auditory, somatosensory) about the BCI's interpretation, allowing real-time correction and, over time, neural adaptation to optimize signals for BCI control.
 
 Evidence shows that with closed-loop feedback, the motor cortex "remaps" — neurons that previously encoded arm movements begin encoding cursor movements, with the learning following Hebbian principles. This **cortical plasticity** can dramatically improve BCI performance and reduce user workload.
+
+<Depth title="Cortical remapping in closed-loop BCIs: learning by doing at the neural level">
+The cortical plasticity observed in closed-loop BCIs is not just performance optimization — it reveals something fundamental about how the motor cortex represents action. In a landmark series of experiments from the Shenoy and Donoghue labs, monkeys implanted with Utah arrays in motor cortex were trained to control a cursor using the outputs of a fixed set of neurons. Initially, the decoder used neurons that naturally encoded arm movements. Over days of closed-loop practice, neurons that previously had weak or irrelevant tuning became strongly tuned to the cursor task, while the original arm-movement neurons retained their arm coding.
+
+This **neural population reorganization** follows a computational logic: the animal is effectively learning to use its motor cortex as a general-purpose control signal. The neurons that happen to be recorded by the array become the control variables. The learning appears to follow the BCM (Bienenstock-Cooper-Munro) rule — a plasticity rule that modifies synaptic weights based on the correlation between activity and a "modification threshold" that itself depends on the neuron's recent activity history.
+
+For BCI engineers, this has concrete implications:
+
+- **Closed-loop training should be designed to facilitate neural remapping**, not just to calibrate a static decoder. Giving the user informative feedback during early training accelerates remapping.
+- **Decoders that adapt as the neural code changes** (Kalman filter with co-adaptive updates, recurrent decoders) outperform fixed decoders over long recording periods.
+- **Perturbation experiments** (intentionally shifting the decoder mapping and measuring how quickly the brain adapts back) can measure the rate and limits of neural plasticity — with implications for how much user training is feasible for a clinical device.
+
+The broader point: the brain is not a passive signal source that the BCI reads from. It is an active learning system that adapts to produce the signals the BCI needs. The best BCIs exploit this, turning the brain-device interface into a bidirectional learning loop.
+</Depth>
 
 **Neural stimulation BCIs** close the loop in the other direction: not only reading neural signals but writing them back. Cochlear implants are the oldest and most successful example — they stimulate the auditory nerve with electrical pulses encoding sound, restoring hearing to ~700,000 people worldwide. The same principle is being applied to:
 - Retinal prostheses (Argus II, Alpha IMS)

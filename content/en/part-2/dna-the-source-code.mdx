@@ -41,6 +41,16 @@ This is called **complementary base pairing**. Given the sequence of one strand,
 
 The G-C pair has three hydrogen bonds versus two for A-T. This is why DNA sequences with more G-C content are more thermally stable — this matters enormously in techniques like PCR, where you need to know at what temperature your DNA will "melt" (separate into single strands).
 
+<Depth title="Why exactly three bonds for G-C and two for A-T?">
+The number of hydrogen bonds comes from the geometry of the bases. Adenine and thymine fit together in a way that aligns exactly two donor-acceptor pairs across the helix axis. Guanine and cytosine have a third compatible pair — guanine's extra carbonyl oxygen and cytosine's extra amino group — that adenine and thymine lack.
+
+This asymmetry has real consequences:
+
+- **Tm (melting temperature)**: each G-C pair contributes ~3°C more stability than an A-T pair. A sequence that's 60% GC melts at roughly 85–90°C; a 40% GC sequence at 70–75°C. PCR primer design targets a specific Tm so all primers anneal at the same temperature.
+- **Reading frame fidelity**: the strict geometry of complementary pairing (A≠G, T≠C) is what makes replication accurate. A polymerase "feels" whether a base fits — mismatches distort the helix geometry, slowing the polymerase and triggering proofreading.
+- **Restriction enzyme recognition**: enzymes like EcoRI cut at specific palindromic sequences (GAATTC) partly because the hydrogen bond pattern is recognizable from the major groove — they read the bond donor/acceptor pattern without unwinding the helix.
+</Depth>
+
 <Analogy title="Double helix as RAID-1 storage">
 Think of the double helix as a RAID-1 mirror: every piece of information is stored twice, on complementary strands. If one strand is damaged — by UV radiation, a chemical mutagen, or a stalled replication fork — the intact complementary strand serves as the template for repair. The cell's DNA repair machinery reads the healthy strand and fills in the damaged region. Without this redundancy, mutations would accumulate catastrophically fast.
 </Analogy>
@@ -107,6 +117,11 @@ DNA's design reflects a set of engineering tradeoffs that any systems architect 
 - **Compression**: hierarchical chromatin packaging achieves extraordinary density without losing random access — specific regions can be unpacked and accessed when needed.
 
 In the next chapter, we will zoom in from the full genome to individual **genes** — the functional units of the source code, with their promoters, introns, and regulatory logic.
+
+<Decoder
+  bio="DNA is a double-stranded polymer with a 4-character alphabet (A, T, G, C). It is chemically stable, hierarchically packaged, and physically separated from the machinery that reads it. Two complementary strands provide built-in redundancy for error correction."
+  dev="DNA is a read-only, redundant, compressed data store. 2-bit encoding (A=00, T=01, G=10, C=11) packs ~3 billion base pairs into 750MB. RAID-1 mirroring via the complementary strand. Hierarchical compression (300,000:1) with random access — any region can be unpacked on demand."
+/>
 
 <Callout type="tip" title="Key numbers to remember">
 - Human genome: ~3 billion base pairs (3 × 10⁹ bp)

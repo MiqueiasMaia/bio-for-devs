@@ -30,6 +30,18 @@ Pense em cada origem de replicação como iniciando um `git clone --depth=1` em 
 
 As origens em eucariontes são reconhecidas por um complexo proteico chamado **Complexo de Reconhecimento de Origem (ORC)**, que recruta fatores adicionais para carregar a helicase. Esse carregamento acontece durante a fase G1. O disparo real das origens (quando a síntese começa) é controlado por quinases do ciclo celular que garantem que as origens não disparem duas vezes no mesmo ciclo celular.
 
+<Depth title="Tempo de replicação e sua relação com a organização do genoma">
+Nem todas as origens disparam ao mesmo tempo durante a fase S. O genoma é dividido em **domínios de tempo de replicação** — regiões de escala megabase que se replicam em uma ordem consistente do início ao fim. Regiões de replicação precoce são geralmente densas em genes, transcricionalmente ativas e associadas à cromatina aberta (eucromatina). Regiões de replicação tardia são pobres em genes, transcricionalmente silenciosas e compactadas em cromatina condensada (heterocromatina).
+
+Esse tempo é funcionalmente importante:
+
+- **A taxa de mutação é maior em regiões de replicação tardia.** O pool de nucleotídeos é depletado mais tarde na fase S, aumentando a incorporação incorreta. A maquinaria de reparo é menos ativa na cromatina condensada. Como resultado, regiões heterocromáticas de replicação tardia acumulam mutações a taxas mais altas em muitos tipos de câncer — um padrão bem documentado em estudos de genomas de câncer.
+- **O tempo de replicação correlaciona com a organização do genoma em 3D.** Regiões que se replicam em momentos semelhantes tendem a estar em contato físico no núcleo, organizadas no mesmo domínio de associação topológica (TAD). Essa organização espacial agora é mensurável por Hi-C e técnicas relacionadas. Mudanças no tempo de replicação são frequentemente acopladas a mudanças na organização do genoma em 3D durante a diferenciação.
+- **As origens não estão distribuídas aleatoriamente.** Em mamíferos, as origens de replicação tendem a se agrupar próximas aos promotores de genes ativamente transcritos e ilhas CpG. Isso significa que em células cancerosas com proliferação rápida sob estresse de replicação, as regiões próximas a genes ativos são particularmente vulneráveis ao estacionamento de forquilhas de replicação e formação de quebras de fita dupla — contribuindo para rearranjos estruturais próximos a oncogenes.
+
+Os dados de tempo de replicação (Repli-seq) estão disponíveis para muitos tipos celulares dos projetos ENCODE e Roadmap Epigenomics. Ao interpretar padrões de mutação em genomas de câncer ou entender pontos de quebra de variantes estruturais, sobrepor esses dados com o tempo de replicação pode revelar explicações mecanicistas.
+</Depth>
+
 ## A Forquilha de Replicação: Uma Linha de Montagem
 
 Em cada origem ativa, duas forquilhas de replicação se movem em direções opostas. Em cada forquilha, um conjunto coordenado de enzimas copia ambas as fitas simultaneamente:
@@ -77,6 +89,16 @@ Aqui está uma consequência inevitável do mecanismo da fita retardada: a próp
 
 **Telomerase** é uma transcriptase reversa que estende os telômeros sintetizando novas repetições. Ela carrega seu próprio molde de RNA. A telomerase está ativa em células germinativas, células-tronco e ~90% das células cancerosas — o câncer mantém o comprimento dos telômeros para permitir proliferação indefinida.
 
+<Depth title="Estrutura do telômero, shelterina e por que telômeros curtos parecem danos ao DNA">
+Uma extremidade nua de cromossomo — DNA de fita dupla terminando abruptamente — parece exatamente uma quebra de fita dupla para os sensores de dano da célula. Se desprotegida, ativaria os checkpoints de dano ao DNA, tentaria reparar unindo as extremidades dos cromossomos (fusões extremidade a extremidade) e impulsionaria instabilidade genômica. Os telômeros evitam isso dobrando-se em uma estrutura protetora e recrutando um complexo protetor dedicado.
+
+A repetição `TTAGGG` cria uma saliência 3' de fita simples (saliência G) na extremidade do cromossomo. Essa saliência pode se dobrar de volta e invadir a porção de fita dupla do telômero, formando um **T-loop** — uma estrutura que esconde a extremidade do cromossomo dos sensores de dano.
+
+O **complexo shelterina** (seis proteínas: TRF1, TRF2, POT1, TPP1, TIN2, RAP1) reveste o telômero e suprime ativamente a resposta ao dano ao DNA. TRF2, em particular, estabiliza o T-loop e impede a ativação da quinase ATM nas extremidades dos telômeros. Quando a shelterina é depletada ou quando os telômeros ficam criticamente curtos, os T-loops não podem mais se formar, ATM é ativada e a célula entra em crise — fusões extremidade a extremidade, ciclos de quebra-fusão-ponte e instabilidade genômica massiva.
+
+Na genômica do câncer, o **comprimento dos telômeros** é mensurável a partir de dados de sequenciamento de genoma completo usando ferramentas como TelomereHunter ou TELSEQ. Telômeros curtos em um tumor em relação ao tecido normal correspondente indicam que o tumor passou por uma crise — característica de tumores com alta instabilidade genômica. A via alternativa de alongamento de telômeros (ALT) — usada por ~10% dos cânceres que ativam um mecanismo baseado em recombinação em vez de telomerase — produz uma assinatura molecular distinta detectável em dados de sequenciamento.
+</Depth>
+
 ## Proofreading e Reparo: Múltiplas Camadas de Correção de Erros
 
 A taxa de erro final de ~1/10⁹ vem de múltiplas camadas independentes:
@@ -109,3 +131,36 @@ A replicação ocorre exclusivamente durante a **fase S** do ciclo celular. A en
 Se o DNA está danificado, o **checkpoint da fase S** interrompe a replicação até que o dano seja reparado. O sensor chave é a **quinase ATR**, que detecta DNA de fita simples exposto em forquilhas paradas e ativa **Chk1**, que bloqueia o disparo de origens e a progressão das forquilhas.
 
 A entrada aberrante na fase S — replicar o DNA sem licenciamento adequado e controle de checkpoint — é um dos eventos precoces na oncogênese. O **estresse de replicação induzido por oncogene** é um mecanismo chave que impulsiona a instabilidade genômica no câncer precoce.
+
+<Decoder
+  bio="A replicação do DNA desenrola a dupla hélice, usa cada fita como molde para sintetizar uma nova fita complementar e produz duas moléculas-filhas idênticas. A revisão reduz a taxa de erro para ~1 em 10 bilhões de bases."
+  dev="Replicação é um git clone distribuído com verificação de integridade embutida. A helicase é o descompressor, a DNA polimerase é o processo de escrita (5'→3' apenas — como um stream que só faz append), a fita líder é escrita sequencial, a fita tardia é chunked (fragmentos de Okazaki = escritas em lotes depois unidas). Taxa de erro após revisão: 1e-10 — melhor que a maioria dos checksums."
+/>
+
+<Lab title="Simulando a Replicação do DNA" code={`# Replicação do DNA: cada fita serve como molde para uma nova fita complementar.
+# O resultado são duas moléculas de fita dupla idênticas.
+
+def replicate(dna):
+    complement = {"A": "T", "T": "A", "G": "C", "C": "G"}
+    strand1 = dna
+    strand2 = "".join(complement[b] for b in dna)
+    new_strand1 = "".join(complement[b] for b in strand2)  # molde = fita2
+    new_strand2 = "".join(complement[b] for b in strand1)  # molde = fita1
+    return (strand1, new_strand1), (strand2, new_strand2)
+
+original = "ATCGATCGTTACG"
+daughter1, daughter2 = replicate(original)
+
+print("Dupla hélice original:")
+print("  5'-" + daughter1[0] + "-3'")
+print("  3'-" + daughter1[1][::-1] + "-5'")
+print()
+print("Molécula-filha 1 (idêntica ao original):")
+print("  5'-" + daughter1[0] + "-3'")
+print("  3'-" + daughter1[1][::-1] + "-5'")
+print()
+print("Molécula-filha 2 (idêntica ao original):")
+print("  5'-" + daughter2[1] + "-3'")
+print("  3'-" + daughter2[0][::-1] + "-5'")
+print()
+print("Ambas as filhas idênticas:", daughter1[0] == daughter2[1])`} />

@@ -108,6 +108,23 @@ RUN conda env create -f environment.yml
 
 **Best practice**: define your environment as a Dockerfile or Conda environment file, build the container, and record the image hash in your pipeline configuration. The image hash (SHA256) is an exact fingerprint of the software environment.
 
+<Depth title="Making Dockerfiles and container builds deterministic">
+A Docker image built from the same Dockerfile on two different days can produce different binaries if the base image tag (`ubuntu:22.04`) has been updated with security patches or if `apt-get install` resolves packages to newer versions. This defeats the purpose of containerization for reproducibility.
+
+**Pin everything in the base image**: use a digest-pinned base (`FROM ubuntu@sha256:abc123...`) rather than a tag. Tags are mutable; digests are immutable. For conda-based images, pin the miniconda installer checksum as well.
+
+**Layer caching is a reproducibility trap**: Docker's build cache reuses layers when the instructions haven't changed textually. But if the layer runs `apt-get update && apt-get install -y samtools`, the installed package version depends on the state of the apt repository at build time, not on the Dockerfile text. Subsequent builds with a warm cache skip the install entirely and reuse the old layer — giving you the old version. Subsequent builds with a cold cache fetch new packages — giving you a different version. The fix is to pin explicit package versions: `apt-get install -y samtools=1.17-1` or, better, install all tools through conda where versions are explicitly locked.
+
+**The gold standard workflow**:
+1. Write an `environment.yml` with all tools pinned to exact versions
+2. Build a Docker image: `conda env create -f environment.yml && conda clean -a`
+3. Record the resulting image digest: `docker inspect --format='{{index .RepoDigests 0}}' myimage:tag`
+4. Commit the digest (not just the tag) to your pipeline configuration
+5. Use `docker pull myimage@sha256:...` in CI/CD — this is guaranteed to be byte-for-byte identical regardless of when or where it runs
+
+**Singularity .sif files** provide an additional guarantee: once a `.sif` file is built, it is a single immutable archive. Archiving the `.sif` file alongside your data and code at submission is the most complete form of software environment preservation currently available.
+</Depth>
+
 <Callout type="info" title="Containers on HPC clusters">
 Most HPC clusters don't allow Docker (requires root), but do support Singularity/Apptainer. Nextflow and Snakemake both support Singularity natively: specify a container image per rule/process, and the workflow manager pulls and runs the container automatically. This is the recommended approach for pipeline portability across HPC systems.
 </Callout>
@@ -265,6 +282,25 @@ torch.cuda.manual_seed_all(SEED)
 ```
 
 Report the seed in methods. If the analysis is sensitive to seed choice, run with multiple seeds and report the distribution of results.
+
+<Depth title="Non-obvious sources of non-determinism in bioinformatics pipelines">
+Fixing `numpy.random.seed` and `torch.manual_seed` is necessary but not sufficient. Bioinformatics pipelines have several additional sources of non-determinism that are easy to miss.
+
+**Floating-point non-determinism**: GPU operations are non-deterministic by default because parallel reductions (summing many floats in parallel) produce different rounding errors depending on thread scheduling. PyTorch's `torch.use_deterministic_algorithms(True)` enforces deterministic CUDA kernels — at a performance cost. Some operations have no deterministic CUDA implementation and will raise an error, forcing a CPU fallback. BLAS/LAPACK routines on CPU also have threading-dependent summation order; set `OMP_NUM_THREADS=1` and `MKL_NUM_THREADS=1` for fully deterministic CPU linear algebra.
+
+**Tool parallelism**: STAR (RNA-seq aligner), BWA-MEM, and many other bioinformatics tools produce output where record order depends on thread scheduling when running with multiple cores. The BAM file contains the same reads, but in a different order — which can change the output of downstream tools that process records sequentially (e.g., `samtools markdup` in non-coordinate-sorted mode). Always sort BAM files by coordinate and use coordinate-sorted duplicate marking.
+
+**Hash map iteration order**: Python dicts preserve insertion order since 3.7, but many C extension libraries (pysam, pandas internals) use unordered hash maps for performance. Scripts that iterate over gene sets or annotation dictionaries without sorting can produce differently ordered output files that are logically equivalent but differ byte-for-byte, breaking checksum-based reproducibility checks.
+
+**Genome annotation version drift**: using `Homo_sapiens.GRCh38.dna.primary_assembly.fa` without recording the Ensembl release number (e.g., release 109) means re-downloading the "same" file later may give a different annotation. Always record the full URL with version, compute a SHA256 checksum on download, and store both in your pipeline configuration alongside data files.
+
+**Practical checklist for full determinism**:
+- Fix all random seeds (Python, NumPy, PyTorch, R `set.seed`)
+- Sort intermediate files (BAM, BED, VCF) before downstream steps
+- Pin genome/annotation versions with checksums
+- Use `torch.use_deterministic_algorithms(True)` for neural network training
+- Test reproducibility: run the pipeline twice and diff the outputs
+</Depth>
 
 ## Code Quality in Analysis
 

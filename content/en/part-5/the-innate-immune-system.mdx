@@ -49,6 +49,14 @@ TLRs are the canonical PRR family — 10 human TLRs, each recognizing different 
 
 TLR activation triggers a signaling cascade (through MyD88 or TRIF adaptors) that ultimately activates **NF-κB** and **IRF3/7** transcription factors, driving expression of pro-inflammatory cytokines and interferons.
 
+<Depth title="Why TLRs live in endosomes, not on the cell surface">
+The compartmentalization of TLRs is not incidental — it encodes a logical rule about where self-DNA ends and foreign-DNA begins. TLR3, TLR7, TLR8, and TLR9 all detect nucleic acids (dsRNA, ssRNA, CpG DNA), yet the host cell is full of its own RNA and DNA. Placing these receptors inside endosomes rather than on the plasma membrane is the solution: TLRs only encounter nucleic acids after a phagosome fuses with an endosome, meaning the nucleic acids came from something the cell engulfed. Self-nucleic acids that remain in the cytoplasm or nucleus never reach the endosomal lumen.
+
+This architecture has a known failure mode: in systemic lupus erythematosus (SLE), dying cells release nuclear material (DNA, RNA, ribonucleoproteins) into the extracellular space. Immune complexes containing these self-nucleic acids are taken up by plasmacytoid dendritic cells via Fc receptors — and delivered directly to endosomes containing TLR7 and TLR9. The result is persistent TLR activation against self-antigens, driving the strong interferon signature that characterizes lupus. The compartment-based filter fails when self-nucleic acids are delivered through the wrong route.
+
+A second layer of discrimination: the cGAS-STING pathway detects cytoplasmic DNA, which is another normally-empty compartment. Nuclear DNA is physically segregated behind the nuclear envelope; mitochondrial DNA is sequestered inside mitochondria. Cytoplasmic DNA implies either a viral infection or rupture of one of these organelles — both are danger signals worth responding to. This logic explains why cGAS-STING activation in aging cells (which have increasing mitochondrial DNA leakage and nuclear envelope instability) drives sterile inflammation — "inflammaging."
+</Depth>
+
 ## RIG-I and the Cytoplasmic RNA Sensors
 
 TLRs primarily detect extracellular or endosomal pathogens. For viruses that replicate in the cytoplasm, a separate family of sensors detects cytoplasmic viral RNA:
@@ -123,6 +131,19 @@ Inflammation is essential for clearing infection but must be terminated once the
 
 **Cytokine storm** occurs when innate immune activation becomes self-amplifying and uncontrolled: massive cytokine production → widespread endothelial damage → multi-organ failure. Seen in severe COVID-19, influenza, sepsis, and CAR-T cell therapy. Treating cytokine storm with IL-6 receptor blockers (tocilizumab) or JAK inhibitors (baricitinib) was a key discovery in COVID-19 management.
 
+<Depth title="Why cytokine storms are self-amplifying feedback loops">
+The cytokine storm is best understood as a positive-feedback control system that has lost its negative feedback. Under normal conditions, TNF-α, IL-1β, and IL-6 amplify the inflammatory response locally — recruiting more immune cells and increasing vascular permeability to deliver them. This is useful when the infection is contained. The shutdown signal comes when the pathogen is cleared: no more PAMPs → no more PRR activation → the amplifying loop loses its input and resolves.
+
+The breakdown occurs when the amplifying loop outpaces pathogen clearance. IL-6 induces more IL-6 via STAT3 autocrine signaling; TNF-α activates NF-κB which produces more TNF-α. Macrophage activation syndrome (MAS), a severe cytokine storm variant, involves hyperactivated macrophages that kill other immune cells (hemophagocytosis), releasing more cytokines from dying cells and perpetuating the loop. The pathogen may be entirely eliminated while the immune response continues destroying tissue — this is the pathophysiology of late-stage COVID-19 ARDS.
+
+The drug targets used clinically map directly onto the feedback structure:
+- **Tocilizumab** (anti-IL-6 receptor): breaks the IL-6 autocrine amplification loop
+- **Baricitinib** (JAK1/2 inhibitor): blocks downstream signaling from multiple cytokine receptors simultaneously, suppressing the whole amplification network at a choke point
+- **Dexamethasone**: a corticosteroid that broadly suppresses NF-κB and AP-1, reducing cytokine transcription across the board
+
+The reason these interventions must be timed carefully: suppressing innate immunity too early (while virus is still replicating) risks uncontrolled viral spread; too late, and the damage is already done. The inflammatory score at the time of treatment determines whether immunosuppression helps or harms — which is why clinical trials of tocilizumab showed benefit only in patients with elevated CRP (indicating active inflammation, not early infection).
+</Depth>
+
 ## NF-κB: The Master Inflammatory Transcription Factor
 
 **NF-κB** is the central transcriptional activator of the inflammatory response. It's activated by:
@@ -144,5 +165,10 @@ The evolutionary arms race between viruses and innate immunity has produced extr
 - **Depleting pattern recognition receptors**: proteases in some viruses cleave MAVS, cutting interferon signaling at the source
 - **Producing decoy molecules**: viral chemokine-binding proteins sequester chemokines, blocking immune cell recruitment
 - **Downregulating MHC-I**: to evade cytotoxic T cells — but this activates NK cells, leading to a counter-adaptation
+
+<Decoder
+  bio="The innate immune system is the body's first-line, non-specific defense against pathogens. It recognizes conserved molecular patterns shared across broad classes of microbes (PAMPs) using pattern recognition receptors (PRRs), triggering inflammation and activating the adaptive response."
+  dev="The innate immune system is a WAF (Web Application Firewall) with signature-based detection. PRRs are regex rules that match broad attack patterns (e.g., bacterial LPS = a known malicious header). When a pattern matches, it triggers the inflammatory response (DDoS mitigation: isolate the affected service, flood the zone with defenders). The innate system has no memory — every infection looks the same to it. That is the adaptive system's job."
+/>
 
 Studying these evasion mechanisms reveals fundamental innate immune biology and identifies vulnerabilities in both viral and host defenses. Understanding which viral proteins are interferon antagonists is immediately relevant for predicting which strains might cause more severe disease.

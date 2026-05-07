@@ -97,6 +97,18 @@ mTORC1
 
 **mTOR** (alvo mecanístico da rapamicina) integra sinais de nutrientes, energia e fatores de crescimento para controlar a síntese de proteínas e o crescimento celular. Inibidores de mTOR (análogos da rapamicina — rapalogs) são aprovados para vários cânceres (carcinoma de células renais, câncer de mama, tumores neuroendócrinos).
 
+<Depth title="Ciclo GTPase de RAS: o temporizador molecular e por que é difícil de atacar com medicamentos">
+As proteínas RAS operam como **interruptores moleculares binários** controlados pelo ciclo GTPase, e os detalhes desse ciclo explicam tanto por que RAS é tão importante quanto por que foi considerado indruggable por décadas.
+
+O ciclo: RAS-GDP (inativo) ↔ RAS-GTP (ativo). A troca é catalisada por **GEFs** (Fatores de Troca de Nucleotídeo de Guanina, como SOS1) que deslocam GDP e permitem que GTP se carregue (GTP é ~10× mais abundante que GDP nas células). A hidrólise de GTP é catalisada pela atividade GTPase intrínseca de RAS (lenta, ~0,02 min⁻¹) acelerada por **GAPs** (Proteínas Ativadoras de GTPase, como NF1/neurofibromina) em ~1.000 vezes.
+
+Mutações oncogênicas em G12 ou G13 ou Q61 prejudicam a hidrólise de GTP estimulada por GAP. O mecanismo: G12 e G13 são adjacentes à glutamina catalítica Q61, e mutações nessas posições bloqueiam estericamente o dedo arginina do GAP de entrar no sítio ativo. Sem a estimulação de GAP, RAS permanece ligado ao GTP por minutos em vez de milissegundos — ativação constitutiva.
+
+Por que RAS foi difícil de atacar com medicamentos? O bolso de ligação ao GTP tem **afinidade picomolar** por GTP e está presente em concentrações intracelulares milimolares de GTP. Competir com GTP por esse bolso requer moléculas com afinidade extraordinária.
+
+O avanço: KRAS G12C tem uma cisteína (incomum — cisteínas são quimicamente reativas) que pode ser direcionada por **inibidores covalentes irreversíveis**. Sotorasibe e adagrasibe travam KRAS G12C no estado ligado ao GDP (inativo) formando uma ligação covalente com C12. Isso só é possível para a mutação G12C — não G12D ou G12V — razão pela qual os medicamentos aprovados são específicos para mutação.
+</Depth>
+
 ## Crosstalk: Redes, Não Cascatas Lineares
 
 O termo "cascata" implica linearidade, mas as vias de sinalização extensivamente se cruzam:
@@ -162,6 +174,16 @@ Mecanismos de terminação:
 - **Internalização do receptor**: conforme descrito no capítulo de receptores, a dessensibilização e internalização de GPCR terminam a sinalização.
 - **Ubiquitinação e degradação**: transdutores de sinal podem ser marcados com ubiquitina e enviados ao proteassoma quando não são mais necessários.
 
+<Depth title="Ultrassensibilidade e biestabilidade em cascatas de quinases">
+Uma propriedade notável das cascatas de quinases de múltiplas camadas é que elas podem exibir **ultrassensibilidade** — uma resposta muito mais íngreme do que esperado da cinética simples de Michaelis-Menten. Uma cascata onde cada camada está operando próximo à saturação (cinética de ordem zero) pode teoricamente produzir uma resposta com um coeficiente de Hill efetivo de n ≫ 1, mudando de perto de zero para perto do máximo em uma pequena mudança na entrada.
+
+O mecanismo, descrito por Goldbeter e Koshland (1981), é a **ultrassensibilidade de ordem zero**: se tanto a quinase quanto a fosfatase agindo em um substrato estão operando próximas à saturação, pequenas mudanças na razão quinase:fosfatase produzem grandes mudanças no estado de fosforilação. Isso ocorre porque próximo à saturação, a taxa de uma enzima é insensível a pequenas mudanças no substrato — a transição entre "principalmente desfosforilado" e "principalmente fosforilado" torna-se semelhante a um interruptor.
+
+Quando uma cascata com ultrassensibilidade é combinada com feedback positivo (por exemplo, ERK fosforilando SOS, que ativa RAS, que ativa ERK), o sistema pode se tornar **biestável**: há dois estados estacionários estáveis, e o sistema muda entre eles de forma tudo-ou-nada. Uma vez ligado, o sistema pode permanecer ativo mesmo que o estímulo seja removido, até que um contraestímulo suficiente o redefina.
+
+Essa biestabilidade tem implicações para bioinformática: quando você vê uma distribuição bimodal de expressão de genes de sinalização em células em scRNA-seq, isso pode refletir um interruptor de sinalização biestável operando no nível de célula única, não apenas heterogeneidade populacional de diferenças extrínsecas entre células.
+</Depth>
+
 ## Sinalização em Bioinformática
 
 As vias de sinalização se conectam à bioinformática de múltiplas formas:
@@ -173,5 +195,10 @@ As vias de sinalização se conectam à bioinformática de múltiplas formas:
 **Mecanismo de medicamentos**: a maioria dos medicamentos oncológicos direcionados inibe quinases (imatinibe/BCR-ABL, erlotinibe/EGFR, vemurafenibe/BRAF). Entender qual cascata é o alvo explica os efeitos do medicamento e prediz mecanismos de resistência.
 
 **Mecanismos de resistência**: quando ERK é inibido por um inibidor de BRAF (vemurafenibe em melanoma com mutação BRAF), o tumor frequentemente desenvolve resistência por meio da ativação da via PI3K/AKT — uma rota de desvio. O pensamento em nível de rede sobre o crosstalk de sinalização é necessário para prever e superar a resistência.
+
+<Decoder
+  bio="Cascatas de sinalização são cadeias de eventos moleculares que amplificam e transmitem sinais da superfície celular para o núcleo ou outros efetores. Um único receptor ativado pode desencadear milhares de moléculas downstream através de etapas sequenciais de fosforilação e ativação."
+  dev="Uma cascata de sinalização é uma arquitetura de microsserviços orientada a eventos com amplificação em cada camada. O receptor dispara um evento; as quinases são os brokers de mensagens que o distribuem; cada etapa de fosforilação é uma chamada serviço a serviço que multiplica o sinal. O cross-talk entre vias é o mesmo que acoplamento entre serviços — mudanças em uma cascata podem ativar inadvertidamente outra. O câncer frequentemente envolve mutações que fazem um serviço emitir eventos independentemente da entrada upstream."
+/>
 
 O panorama das cascatas de sinalização é a arquitetura de tomada de decisões da célula. Entendê-la computacionalmente — por meio de fosfoproteômica, inferência de atividade de quinase, análise de vias e modelagem de redes — é onde a biologia de sinalização e a bioinformática se intersectam de forma mais direta.

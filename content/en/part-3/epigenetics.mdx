@@ -105,6 +105,16 @@ ATAC-seq identifies:
 
 Combined with gene expression data, ATAC-seq helps identify which regulatory elements drive gene expression changes in a given condition.
 
+<Depth title="How DNMT1 copies methylation patterns during DNA replication">
+Every time a cell divides, its 6 billion base pairs are replicated and the methylation pattern must be restored on the new strand. This is handled by **DNMT1** acting as a maintenance methyltransferase, with remarkably high fidelity (~99.9% per site per replication cycle).
+
+The mechanism: immediately after the replication fork passes, the new strand is unmethylated while the template strand retains its methyl marks. This **hemi-methylated** DNA is recognized by **UHRF1** (an E3 ubiquitin ligase that contains both a SET-and-RING finger domain and a tandem tudor domain). UHRF1 binds hemi-methylated CpGs via its SET-and-RING-Associated (SRA) domain and recruits DNMT1 to the replication fork through interaction with PCNA (the sliding clamp).
+
+DNMT1 then methylates the CpG on the new strand, restoring the symmetrical methylation pattern. The efficiency is high enough that methylation patterns are mitotically heritable — but not perfect, which is why methylation patterns gradually drift with cell age, contributing to the epigenetic clock signal.
+
+The de novo methyltransferases **DNMT3A** and **DNMT3B** establish new methylation during development and in response to specific signals. They work in complex with **DNMT3L**, a catalytically inactive paralog that stimulates their activity by recognizing H3K4 unmethylated tails — meaning de novo methylation is preferentially targeted to regions where H3K4 is not methylated (i.e., not active promoters). This is part of how the epigenetic and histone codes are coordinated.
+</Depth>
+
 ## Polycomb and Trithorax: The Two-State System
 
 Two protein complexes maintain gene silencing and activation states through development:
@@ -114,6 +124,18 @@ Two protein complexes maintain gene silencing and activation states through deve
 **Trithorax/COMPASS complexes** maintain active states through H3K4 methylation and H3K36 methylation. They antagonize Polycomb and keep developmental genes active.
 
 The interplay between Polycomb and Trithorax creates a bistable system — genes are either "on" (Trithorax-dominated) or "off" (Polycomb-dominated), with sharp transitions. This bistability contributes to the robustness of cell identity: once a cell type is established, it maintains its gene expression program stably through thousands of cell divisions.
+
+<Depth title="The bivalent chromatin state: poised genes in stem cells">
+Embryonic stem cells (ESCs) need to be ready to activate any developmental gene rapidly upon receiving the right differentiation signal. They achieve this through a chromatin state called **bivalency**: key developmental regulator genes simultaneously carry both the activating mark H3K4me3 and the repressive mark H3K27me3 at their promoters.
+
+These bivalent genes are transcriptionally silent but "poised" — held in a low-activity state that can be quickly resolved in either direction. When a stem cell differentiates toward a particular lineage:
+- Lineage-appropriate genes lose H3K27me3 (Polycomb repression is removed) → become fully active (H3K4me3 alone)
+- Genes for competing lineages gain additional H3K27me3, lose H3K4me3 → become stably silenced
+
+The bivalency model was established by ChIP-seq studies in mouse ESCs and is conserved in human pluripotent cells. About 2,000–3,000 developmental genes are bivalent in ESCs, representing a pre-configured developmental potential encoded in chromatin state.
+
+A practical note for scRNA-seq analysis: bivalent genes are lowly expressed but not absent in stem cells. If you're analyzing iPSCs or primary stem cells and see low, noisy expression of developmental TFs (GATA1, NKX2-5, Neurog2, etc.), this likely reflects bivalent chromatin, not random noise or contamination. The cells are primed, not committed.
+</Depth>
 
 ## Imprinting: Parent-of-Origin Epigenetics
 
@@ -125,6 +147,11 @@ Disorders of imprinting are medically important:
 - **Prader-Willi syndrome**: loss of paternal 15q11-q13 (or maternal uniparental disomy of chr15)
 - **Angelman syndrome**: loss of maternal 15q11-q13 (or paternal uniparental disomy)
 - Different syndromes from the same chromosomal deletion because different genes in the region are imprinted in opposite directions.
+
+<Decoder
+  bio="Epigenetics refers to heritable changes in gene expression that do not involve changes to the DNA sequence. DNA methylation silences genes; histone modifications compact or open chromatin. These marks can persist through cell division and, in some cases, across generations."
+  dev="Epigenetic marks are runtime configuration that persists across process forks. DNA methylation is a comment-out that survives replication — the code stays in the genome but the flag says 'do not execute.' Histone modifications are filesystem permissions on the genome: acetylation = read/execute, methylation = no access. The same source code, different runtime behavior, heritable across generations."
+/>
 
 ## Epigenetics in Bioinformatics Practice
 

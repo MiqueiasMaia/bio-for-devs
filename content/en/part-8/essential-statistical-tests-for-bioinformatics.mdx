@@ -143,6 +143,23 @@ Used in clinical genomics: does high expression of a gene predict worse overall 
 
 In TCGA (The Cancer Genome Atlas) analyses, Cox regression with gene expression as a continuous variable tests prognostic value across thousands of genes simultaneously — requiring FDR correction.
 
+<Depth title="The proportional hazards assumption and when survival curves cross">
+The Cox model's most important assumption is **proportional hazards (PH)**: the hazard ratio between groups is constant over time. If a drug initially reduces mortality by 40% but its effect wanes after 3 years, the hazard ratio is not constant — it changes over time — and the Cox model's single HR estimate is a misleading average.
+
+The most visible indication of PH violation is **crossing survival curves**: if the Kaplan-Meier curves for two groups cross, the group that starts worse ends up better (or vice versa), which is definitionally incompatible with a constant hazard ratio. The log-rank test also loses power and becomes unreliable when PH is violated.
+
+Practical diagnostics for PH violation:
+- **Schoenfeld residuals test** (`cox.zph()` in R): tests whether the scaled Schoenfeld residuals are correlated with time. A significant p-value indicates that the effect of a covariate changes over time — PH violation.
+- **Log-log survival plot**: if -log(-log(S(t))) curves are parallel, PH holds. Non-parallel curves indicate violation.
+
+When PH is violated, alternatives include:
+- **Restricted mean survival time (RMST)**: reports the expected survival time up to a specified time horizon. Interpretable as area under the survival curve to time τ. Does not require PH.
+- **Time-varying Cox models**: allow the hazard ratio to change over time by including time-interaction terms.
+- **Flexible parametric models** (Royston-Parmar): model the baseline hazard with splines, allowing flexible modeling of time-varying effects.
+
+In immunotherapy clinical trials, PH violation is common: immunotherapy responders have a slow onset of benefit that eventually surpasses chemotherapy, but early responders may die before the benefit kicks in — producing curves that separate late and cross early. Reporting only the log-rank p-value from such a trial conceals the actual treatment dynamic.
+</Depth>
+
 ## Correlation
 
 ### Pearson Correlation
@@ -187,3 +204,15 @@ A p-value tells you whether an effect exists; it doesn't tell you whether it mat
 - **AUC (AUROC)**: discriminative ability of a biomarker. AUC = 0.5 is random; AUC > 0.75 is clinically useful; AUC > 0.9 is excellent.
 
 Reporting both p-value and effect size, with confidence intervals, is increasingly required by journals and is scientifically necessary for interpreting results. A fold change of 1.1 with p = 10⁻¹⁰ (from a huge transcriptomics study) may not be biologically relevant. A fold change of 3 with p = 0.04 (from a small study) may be very important but poorly replicated.
+
+<Depth title="Why the background set choice dominates gene set enrichment results">
+Hypergeometric and Fisher's exact tests for gene set enrichment are highly sensitive to the choice of **background** (also called the "universe" or reference set). The test asks: given m genes in the universe, K in the pathway, n in my query set, and k in the overlap — is the overlap significant? If m is wrong, every result changes.
+
+The common mistake: using all 20,000 protein-coding genes as the background for a test where only 12,000 were expressed (detected above noise) in your dataset. The unexpressed genes cannot possibly be in your differentially expressed set, so they inflate the background while contributing no real signal. Using all 20,000 as background makes every enrichment test more conservative than it should be — you're testing against a universe that includes genes that couldn't have been detected.
+
+The correct background is **all genes that were tested** — meaning all genes that passed your expression filter and were included in the differential expression analysis. If you tested 12,000 expressed genes, your background is 12,000.
+
+A second subtlety: pathway databases differ enormously in gene set sizes. KEGG pathways average ~50–100 genes; Reactome pathways can contain thousands of genes. Large gene sets are almost always "significant" by hypergeometric test because with thousands of genes, even a random query will overlap them substantially. Many practitioners filter to pathways with 10–500 genes to focus on specific, biologically interpretable categories.
+
+The most interpretable enrichment approach is often **Gene Set Enrichment Analysis (GSEA)**, which doesn't use a binary significant/not-significant split of genes. Instead, it uses the entire ranked list of genes (by fold change or p-value) and tests whether the genes in a pathway are enriched at the top or bottom of the ranking. GSEA is less sensitive to the threshold choice and captures the directional enrichment (pathway up- or downregulated) rather than just overlap significance.
+</Depth>

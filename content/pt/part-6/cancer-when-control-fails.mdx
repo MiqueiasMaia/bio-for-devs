@@ -110,6 +110,19 @@ Isso tem implicações críticas para o tratamento do câncer:
 
 A perspectiva de **evolução do câncer**, pioneirada por Mel Greaves e Charles Swanton, vê o tratamento do câncer como medicina evolutiva — projetada para prevenir a resistência em vez de apenas matar células.
 
+<Depth title="Reconstruindo a evolução tumoral a partir de distribuições de VAF">
+A fração de alelo variante (VAF) — a proporção de leituras de sequenciamento em uma posição que carregam o alelo alternativo — codifica a estrutura clonal diretamente. Em um tumor sem contaminação de células normais e sem alterações de número de cópia, uma mutação clonal (presente em todas as células cancerosas) aparece com VAF ≈ 0,5 (heterozigoto) ou VAF ≈ 1,0 (homozigoto). Uma mutação subclonal (presente apenas em uma fração das células cancerosas) aparece com VAF < 0,5.
+
+A distribuição de VAFs em todas as mutações somáticas é, portanto, uma impressão digital da arquitetura clonal. Uma distribuição de VAF bimodal — um pico próximo a 0,5 (clonal) e um pico próximo a 0,1–0,2 (subclonal) — sugere um clone dominante mais um ou mais subclones. Ferramentas como PyClone e MOBSTER usam modelos de mistura de processo de Dirichlet para agrupar mutações por seu VAF corrigido (levando em conta pureza tumoral e número de cópias local), inferindo o número e o tamanho dos subclones.
+
+A reconstrução filogenética a partir desses agrupamentos revela a história evolutiva do tumor: quais mutações vieram primeiro (elas devem estar presentes em todos os subclones — drivers "truncais") e quais surgiram mais tarde (presentes apenas em alguns subclones — evolução "ramificada"). Essa filogenia tem implicações terapêuticas:
+
+- **Drivers truncais** estão presentes em todas as células cancerosas — são os melhores alvos, já que a resistência exigiria que o câncer perdesse exatamente a mutação que impulsiona seu crescimento.
+- **Drivers ramificados** estão apenas em subclones — direcioná-los pode matar um subclone enquanto deixa outros intactos.
+
+O estudo TRACERx (laboratório Swanton) aplicou esse framework ao câncer de pulmão, mostrando que alta heterogeneidade intratumoral no diagnóstico previa mau prognóstico — mais substrato evolutivo para que a resistência se desenvolva. Este tipo de sequenciamento multirregional + análise filogenética é cada vez mais usado para estratificar pacientes e projetar estratégias terapêuticas racionais.
+</Depth>
+
 ## O Panorama do Genoma do Câncer
 
 Grandes projetos de sequenciamento do genoma do câncer (TCGA, ICGC, PCAWG) revelaram padrões consistentes:
@@ -139,6 +152,20 @@ No câncer, se o tumor perdeu o gene A (por exemplo, BRCA1), e o gene B é neces
 
 A abordagem computacional para encontrar letalidades sintéticas: screens de CRISPR em linhagens celulares de câncer (quais genes são essenciais em células cancerosas mas não em células normais?), combinado com análise genômica de quais supressores de tumor estão perdidos em quais cânceres.
 
+<Depth title="Como screens de CRISPR em escala genômica identificam vulnerabilidades específicas do câncer">
+Um screen de perda de função de CRISPR em escala genômica funciona transduzindo uma linhagem celular com uma biblioteca agrupada de RNAs guia (tipicamente 5–10 guias por gene, cobrindo ~20.000 genes), depois contando quais guias são depletados ou enriquecidos após uma pressão de seleção definida (proliferação, tratamento com droga, co-cultura com células imunes). A depleção de um guia significa que o knockdown daquele gene reduziu o fitness celular — ele é essencial. O enriquecimento significa que o knockdown melhorou o fitness — é um supressor de crescimento.
+
+O pipeline computacional:
+1. **Normalização de contagem de leituras**: contagens de UMI por RNA guia são normalizadas entre amostras (normalização por tamanho de biblioteca, opcionalmente transformada em log).
+2. **Cálculo de fold-change**: guias em amostras tratadas vs. controle são comparados, ou ponto final vs. ponto inicial em screens de crescimento competitivo.
+3. **Agregação em nível de gene**: fold-changes log por guia são agregados por gene usando estimadores robustos (agregação de rank robusto do MAGeCK; abordagem de fator de Bayes do BAGEL).
+4. **Pontuação de essencialidade**: MAGeCK RRA, BAGEL2 e o modelo CERES do DepMap tratam o problema de forma ligeiramente diferente — o CERES adicionalmente corrige artefatos de amplificação de número de cópias (regiões amplificadas têm mais corte de Cas9 → depleção artificial de guia independentemente da função do gene).
+
+O projeto DepMap (Mapa de Dependência do Câncer) realizou screens em mais de 1.000 linhagens celulares de câncer, produzindo uma matriz gene-por-linhagem celular de essencialidade. Combinado com caracterização genômica (mutações, número de cópias, expressão), isso permite a descoberta de biomarcadores de dependência: "quais tumores, definidos por quais mutações, são especificamente dependentes do gene X?" Essa é exatamente a estrutura de dados necessária para priorizar alvos letais sintéticos e para prever populações de pacientes que se beneficiariam de uma determinada droga.
+
+A principal limitação: screens em linhagens celulares não capturam o microambiente tumoral, a exclusão imune ou as restrições metabólicas de tumores mal vascularizados. Screens in vivo (bibliotecas de sgRNA agrupadas entregues a modelos de camundongo) abordam algumas dessas lacunas, mas adicionam confundidores da dinâmica clonal no animal intacto.
+</Depth>
+
 ## Por Que os Cânceres São Difíceis de Curar
 
 Três razões fundamentais:
@@ -152,3 +179,8 @@ Três razões fundamentais:
 A imunoterapia contorna parcialmente o terceiro problema alavancando a capacidade do sistema imune de discriminar (reconhecendo neoantigenos que não existem em células normais), mas os tumores também encontram maneiras de evadir a imunidade.
 
 O objetivo da genômica do câncer é entender a biologia tumoral bem o suficiente para enganar a pressão evolutiva — identificar combinações de vulnerabilidades que o tumor não pode evadir simultaneamente, dadas as restrições de seu panorama de mutações.
+
+<Decoder
+  bio="O câncer surge quando mutações se acumulam em genes que controlam o crescimento e a divisão celular. Oncogenes (aceleradores) tornam-se constitutivamente ativos; supressores tumorais (freios) são perdidos. O resultado é proliferação irrestrita, instabilidade genômica e eventualmente invasão de outros tecidos."
+  dev="O câncer é um sistema distribuído que escapou de sua camada de governança. Mutações em oncogenes são pedais de acelerador travados — o sinal de crescimento dispara continuamente independentemente da entrada upstream (emissor de eventos sempre ativo). Mutações em supressores tumorais removem os circuit breakers (health checks desativados, sem rate limiting). A instabilidade genômica amplifica a taxa de mutação, acelerando a busca por variantes de escape. A metástase é movimento lateral pela rede."
+/>

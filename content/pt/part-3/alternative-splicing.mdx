@@ -58,6 +58,19 @@ O splicing alternativo não é aleatório — é precisamente controlado por **p
 
 A **concentração relativa** de proteínas SR vs. hnRNP difere entre tipos de células, resultando em padrões de splicing diferentes para os mesmos pré-mRNAs. Isso é um mecanismo fundamental de identidade de tipo celular.
 
+<Depth title="O código de splicing: como proteínas de ligação ao RNA leem o contexto de sequência">
+A decisão de incluir ou pular um éxon é governada por uma lógica combinatória de elementos curtos de sequência de RNA e suas proteínas de ligação — análoga a um código cis-regulatório, mas operando no pré-mRNA em vez do DNA.
+
+**Proteínas SR** (SRSF1–SRSF12) tipicamente se ligam a ESEs (Enhancers de Splicing Exônico) e recrutam U1 snRNP para o sítio de splicing 5' upstream e U2AF para o sítio 3' downstream, estabilizando a montagem do spliceossomo. **Proteínas hnRNP** (hnRNP A1, A2, C, H, F) tipicamente se ligam a ESSs e ISSs e antagonizam a função SR, competindo pelo mesmo sítio de ligação ou enrolando o éxon por interações proteína-proteína.
+
+A **razão de concentração e atividade** de proteínas SR vs. hnRNP varia sistematicamente entre tecidos. Por exemplo:
+- Neurônios expressam NOVA1/2 e RBFOX1/2 em altos níveis — essas RBPs controlam centenas de eventos de splicing específicos de neurônios (NRXN, SHANK, SYNGAP)
+- Células musculares expressam MBNL1 — sua perda (por sequestro em RNA de repetição CUG na distrofia miotônica) causa desregulação generalizada do splicing
+- Células T regulam positivamente hnRNP LL durante a ativação, o que altera a produção de isoformas de CD45
+
+Um ponto subestimado: a **taxa de transcrição afeta os resultados do splicing** por acoplamento cinético. Elongação lenta da RNA polimerase favorece a inclusão de éxons fracos (mais tempo para montagem do spliceossomo no transcrito nascente); elongação rápida favorece o skipping. É por isso que a estrutura da cromatina e as marcas de histonas (que afetam a velocidade da Pol II) podem influenciar padrões de splicing — mais um elo entre epigenética e regulação pós-transcricional.
+</Depth>
+
 ## Consequências Funcionais do Splicing Alternativo
 
 Isoformas diferentes de proteínas criadas pelo splicing alternativo podem ter:
@@ -94,6 +107,19 @@ O splicing tornou-se um alvo terapêutico:
 
 **Pequenas moléculas**: risdiplam (atrofia muscular espinhal) modifica o splicing do SMN2 para incluir o éxon 7 por ligação a uma proteína SR.
 
+<Depth title="Degradação mediada por nonsense: a camada de vigilância downstream do splicing">
+Nem todas as isoformas criadas pelo splicing alternativo produzem proteínas funcionais. Muitas isoformas criadas por retenção de íntron, skipping de éxon que muda o quadro de leitura, ou ativação de sítios crípticos contêm **códons de terminação prematura (PTCs)** — códons de parada que aparecem antes do códon de parada normal. Esses transcritos aberrantes são detectados e degradados pela **degradação de mRNA mediada por nonsense (NMD)**.
+
+A regra do NMD: se um códon de parada está localizado mais de ~55 nucleotídeos upstream da última junção éxon-éxon, o mRNA é marcado para degradação. Isso ocorre porque os **complexos de junção de éxon (EJCs)** — complexos proteicos depositados 20–24 nt upstream de cada junção de splice durante o splicing — não são removidos durante a primeira rodada de tradução se um PTC faz o ribossomo terminar cedo. A presença de um EJC restante downstream do códon de parada aciona o NMD pelo complexo UPF1/UPF2/UPF3.
+
+O NMD não é apenas um sistema de controle de qualidade. É ativamente usado para regulação gênica:
+- Aproximadamente 10% das isoformas com splicing alternativo contêm PTCs e são substratos de NMD — um mecanismo chamado **splicing e tradução improdutivos regulados (RUST)** ou **AS-NMD**
+- As proteínas SR podem autorregular seus próprios níveis: altas concentrações de proteína SR promovem o splicing de seu próprio pré-mRNA em isoformas sensíveis a NMD, reduzindo a produção
+- Durante estresse ou diferenciação, a eficiência do próprio NMD é modulada
+
+Para interpretação de variantes: uma variante que destrói um ESE pode não apenas afetar o splicing, mas acionar o NMD do transcrito aberrante resultante — fazendo parecer que o gene não está expresso em vez de mal processado.
+</Depth>
+
 ## Medindo o Splicing Alternativo
 
 O RNA-seq pode detectar isoformas alternativas:
@@ -103,6 +129,11 @@ O RNA-seq pode detectar isoformas alternativas:
 **Evento de nível de éxon**: para cada evento de splicing candidato, PSI (Percent Spliced In) mede a proporção de transcritos que incluem o éxon: `PSI = reads de inclusão / (reads de inclusão + reads de exclusão)`.
 
 Ferramentas de análise de splicing diferencial: rMATS, SUPPA2, DEXSeq.
+
+<Decoder
+  bio="O splicing alternativo permite que um único gene produza múltiplas proteínas diferentes, incluindo ou excluindo diferentes éxons durante o processamento do RNA. Cerca de 95% dos genes humanos com múltiplos éxons sofrem splicing alternativo, expandindo dramaticamente o proteoma além dos ~20.000 genes."
+  dev="O splicing alternativo é polimorfismo em tempo de compilação a partir de um único arquivo-fonte. Um gene, muitas isoformas — como uma função que retorna tipos diferentes com base em flags de contexto definidos no momento da transcrição. O spliceossomo é o compilador que seleciona quais éxons (blocos de código) incluir. ~95% dos genes humanos usam isso: 20.000 genes produzem mais de 100.000 proteínas distintas. É o equivalente biológico de template metaprogramming."
+/>
 
 ## Por Que o Splicing Alternativo Importa para a Bioinformática
 

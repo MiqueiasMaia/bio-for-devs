@@ -41,6 +41,16 @@ Isso é chamado de **emparelhamento de bases complementar**. Dada a sequência d
 
 O par G-C tem três ligações de hidrogênio versus dois para A-T. É por isso que sequências de DNA com mais conteúdo G-C são termicamente mais estáveis — isso importa enormemente em técnicas como PCR, onde você precisa saber em que temperatura seu DNA vai "derreter" (separar-se em fitas simples).
 
+<Depth title="Por que exatamente três ligações para G-C e duas para A-T?">
+O número de ligações de hidrogênio vem da geometria das bases. Adenina e timina se encaixam de um jeito que alinha exatamente dois pares doador-aceptor ao longo do eixo da hélice. Guanina e citosina têm um terceiro par compatível — o oxigênio carbonila extra da guanina e o grupo amino extra da citosina — que adenina e timina não possuem.
+
+Essa assimetria tem consequências reais:
+
+- **Tm (temperatura de fusão)**: cada par G-C contribui com ~3°C a mais de estabilidade do que um par A-T. Uma sequência com 60% GC derrete a ~85–90°C; uma com 40% GC a ~70–75°C. O design de primers de PCR mira uma Tm específica para que todos os primers se aneiem na mesma temperatura.
+- **Fidelidade do quadro de leitura**: a geometria estrita do emparelhamento complementar (A≠G, T≠C) é o que torna a replicação precisa. Uma polimerase "sente" se uma base encaixa — incompatibilidades distorcem a geometria da hélice, desacelerando a polimerase e acionando a revisão.
+- **Reconhecimento de enzimas de restrição**: enzimas como EcoRI cortam em sequências palindrômicas específicas (GAATTC) em parte porque o padrão de ligações de hidrogênio é reconhecível a partir do sulco maior — elas leem o padrão doador/aceptor sem desenrolar a hélice.
+</Depth>
+
 <Analogy title="Dupla hélice como armazenamento RAID-1">
 Pense na dupla hélice como um espelho RAID-1: cada pedaço de informação é armazenado duas vezes, em fitas complementares. Se uma fita for danificada — por radiação UV, um mutagênico químico ou uma forquilha de replicação parada — a fita complementar intacta serve como molde para reparo. A maquinaria de reparo do DNA da célula lê a fita saudável e preenche a região danificada. Sem essa redundância, as mutações se acumulariam catastroficamente rápido.
 </Analogy>
@@ -107,6 +117,11 @@ O design do DNA reflete um conjunto de trade-offs de engenharia que qualquer arq
 - **Compressão**: o empacotamento hierárquico de cromatina alcança densidade extraordinária sem perder acesso aleatório — regiões específicas podem ser desempacotadas e acessadas quando necessário.
 
 No próximo capítulo, vamos dar zoom do genoma completo para os **genes** individuais — as unidades funcionais do código-fonte, com seus promotores, íntrons e lógica regulatória.
+
+<Decoder
+  bio="O DNA é um polímero de fita dupla com um alfabeto de 4 caracteres (A, T, G, C). É quimicamente estável, hierarquicamente empacotado e fisicamente separado da maquinaria que o lê. As duas fitas complementares fornecem redundância integrada para correção de erros."
+  dev="DNA é um armazenamento de dados somente leitura, redundante e comprimido. Codificação 2 bits (A=00, T=01, G=10, C=11) compacta ~3 bilhões de pares de bases em 750MB. Espelhamento RAID-1 via fita complementar. Compressão hierárquica (300.000:1) com acesso aleatório — qualquer região pode ser desempacotada sob demanda."
+/>
 
 <Callout type="tip" title="Números-chave para lembrar">
 - Genoma humano: ~3 bilhões de pares de bases (3 × 10⁹ pb)

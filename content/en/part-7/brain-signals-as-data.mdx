@@ -41,6 +41,18 @@ Signal amplitude: 10–100 μV. Frequency content: mostly 0.1–100 Hz (useful r
 
 **What does EEG measure?** Primarily the synchronous postsynaptic currents (not spikes) of large cortical ensembles. Action potentials are too brief and asynchronous to produce measurable scalp signals. Deep sources (hippocampus, brainstem) are hard to detect because the signal attenuates with distance and is blurred by the skull (which is a poor electrical conductor).
 
+<Depth title="Volume conduction and the reference electrode problem in EEG">
+Every EEG channel records a voltage **difference** between an active electrode and a reference electrode. The choice of reference is not neutral — it determines what structure you see in the data. Common reference schemes:
+
+- **Linked mastoids**: average of two electrodes behind the ears. Approximately neutral for hemispheric asymmetry studies, but the mastoids themselves pick up some neural signal from temporal cortex and muscle.
+- **Average reference**: subtract the mean of all electrode signals. Works well for dense arrays (64+ channels) where the spatial average approximates zero potential. Fails for sparse arrays — if one hemisphere has a large signal, subtracting the average contaminates all channels.
+- **Laplacian (CSD)**: computes the second spatial derivative of the scalp potential, acting as a spatial high-pass filter. Emphasizes local, superficial sources; largely eliminates volume-conducted signals from distant sources. Useful for motor imagery BCIs where you want to localize lateralized motor cortex signals.
+
+**Volume conduction** is the propagation of electrical currents through conductive tissue. Because the head is a volume conductor (though inhomogeneous — brain, CSF, skull, scalp all have different conductivities), any neural source creates a spatially spread potential across all electrodes simultaneously. A seizure focus in the right temporal lobe produces measurable potentials at every scalp electrode, decreasing with distance. This means EEG channels are not independent — they share substantial amounts of common signal. Independent Component Analysis (ICA) exploits this structure: it finds spatial filters (components) that maximize statistical independence, effectively unmixing the superimposed source signals.
+
+For signal processing practitioners: the volume conduction problem is why you should never interpret EEG channel-by-channel without source analysis. The "frontal" signal in channel Fp1 contains contributions from frontal, temporal, and occipital sources simultaneously. Source localization methods (LORETA, beamforming) model the forward problem (how sources project to electrodes) and invert it — computationally expensive but necessary for any spatial claims about neural generators.
+</Depth>
+
 ### EEG Frequency Bands
 
 The oscillatory structure of EEG carries interpretable information:
@@ -122,6 +134,16 @@ Each modality produces data with characteristic properties that determine valid 
 | **Multiple comparisons** | ~64–256 channels | ~50,000 voxels | ~500–5000 neurons |
 
 The multiple comparisons problem is severe in brain data: testing 50,000 voxels or 5000 neurons at p < 0.05 produces ~2500 or ~250 false positives by chance. Corrections (FWE, FDR, permutation testing) are essential.
+
+<Depth title="Non-stationarity in neural time series: why windowed analysis matters">
+Neural signals are **non-stationary** — their statistical properties (mean, variance, spectral composition) change over time. The brain's oscillatory state shifts with attention, drowsiness, task engagement, and internally generated dynamics. This creates a fundamental mismatch with spectral analysis methods (FFT, power spectral density) that assume stationarity over the analysis window.
+
+The Short-Time Fourier Transform (STFT) addresses this by computing spectra in overlapping windows (e.g., 1-second windows, stepped every 500 ms). The resulting **time-frequency representation** (spectrogram) shows how frequency content evolves over time. Choosing window length involves a time-frequency trade-off: long windows give high frequency resolution but poor temporal resolution; short windows resolve time but smear frequencies.
+
+**Wavelet analysis** (specifically the Morlet wavelet) resolves this trade-off adaptively: at high frequencies, the wavelet is narrow in time (good temporal resolution, moderate frequency resolution); at low frequencies, it is wider (better frequency resolution, moderate temporal resolution). This matches the brain's signal properties: gamma oscillations (~40 Hz) need temporal resolution to track rapid modulations; delta oscillations (~2 Hz) need frequency resolution to distinguish from theta.
+
+The stationarity problem also affects connectivity analysis. When you compute the correlation between two EEG channels over 10 minutes of recording, you're assuming the correlation is stable throughout. In practice, connectivity fluctuates on a timescale of seconds to minutes — particularly in resting-state data where the default mode network and task-positive networks anti-correlate but not at every moment. **Dynamic functional connectivity** methods use sliding-window correlations or hidden Markov models to track these fluctuations, but their statistical interpretation is complicated by the fact that windows of neural data are not independent observations.
+</Depth>
 
 ## Clinical Applications
 

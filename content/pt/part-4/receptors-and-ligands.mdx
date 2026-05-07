@@ -80,6 +80,16 @@ Receptores nucleares incluem: receptor de estrogênio (ER), receptor de androgê
 
 ER é o alvo do tamoxifeno e dos inibidores da aromatase no câncer de mama. AR é o alvo da enzalutamida no câncer de próstata. GR é o alvo dos glicocorticoides (dexametasona) na inflamação. Receptores nucleares estão entre os alvos de medicamentos mais tratáveis porque o domínio de ligação ao ligante é bem definido.
 
+<Depth title="Biologia estrutural de GPCRs e por que o dobramento 7TM permite tanta diversidade de ligantes">
+Os GPCRs são estruturalmente notáveis: ~800 proteínas evolutivamente relacionadas que usam um feixe conservado de 7 hélices transmembrana para detectar ligantes que vão de um único fóton (rodopsina) a grandes hormônios glicoproteicos (receptor de TSH, receptor de FSH) a lipídeos (receptores S1P) a moléculas odorantes (receptores olfativos). Como um único dobramento pode acomodar tal diversidade?
+
+A resposta está no que varia versus o que é conservado. As **hélices transmembrana** e os **loops intracelulares** (a superfície de acoplamento à proteína G) são altamente conservados — cada GPCR usa aproximadamente o mesmo mecanismo para ativar sua proteína G. O que varia enormemente é a **superfície extracelular**: os loops extracelulares e o domínio N-terminal. Ligantes de pequenas moléculas (aminas biogênicas, lipídeos) se ligam dentro do feixe transmembrana entre as hélices. Ligantes grandes (hormônios glicoproteicos, quimiocinas) interagem principalmente com os domínios extracelulares.
+
+A mudança conformacional mediante a ligação do ligante é uma rotação e translação sutil da hélice transmembrana 6 (~3–4 Å de movimento na face citoplasmática), que abre uma cavidade que acomoda a subunidade Gα. Isso foi diretamente imageado em 2011 (Rasmussen et al., Nature) — a primeira estrutura cristalina de um GPCR ativo em complexo com uma proteína G.
+
+O **viés de GPCR** — a observação de que diferentes agonistas podem ativar preferencialmente a sinalização de proteína G vs. β-arrestina do mesmo receptor — tornou-se terapeuticamente importante. Agonistas viesiados no receptor µ-opioide que ativam proteína G (analgesia) mas não β-arrestina (depressão respiratória, constipação) foram um grande objetivo no desenvolvimento de medicamentos para dor.
+</Depth>
+
 ## Cinética de Receptor e Relação Dose-Resposta
 
 A relação quantitativa entre a concentração do ligante e a resposta do receptor segue a cinética de **ligação de saturação**:
@@ -112,6 +122,20 @@ Os receptores não permanecem ativos indefinidamente. Após exposição sustenta
 
 Esta é a base molecular da **tolerância a medicamentos**: a estimulação prolongada do receptor por um medicamento leva à dessensibilização e regulação negativa, exigindo doses mais altas para o mesmo efeito. Ela está por trás da tolerância a opioides, benzodiazepínicos e muitos outros medicamentos.
 
+<Depth title="Cooperatividade de receptor e coeficiente de Hill: decodificando a forma da curva dose-resposta">
+A curva dose-resposta hiperbólica simples assume ligação independente do ligante a sítios de receptor equivalentes. Receptores reais frequentemente desviam disso — mostrando **cooperatividade** (um evento de ligação muda a afinidade das ligações subsequentes) ou **populações heterogêneas de receptores**.
+
+A **equação de Hill** generaliza a curva dose-resposta: `Fração ocupada = [L]^n / (K^n + [L]^n)`, onde `n` é o coeficiente de Hill.
+
+- `n = 1`: ligação independente (hipérbole simples)
+- `n > 1`: **cooperatividade positiva** — a ligação da primeira molécula de ligante aumenta a afinidade pelas subsequentes. A curva dose-resposta é sigmoidal (mais íngreme que hiperbólica). Exemplo clássico: hemoglobina ligando O₂ (n ≈ 2,8 na faixa fisiológica)
+- `n < 1`: **cooperatividade negativa** — a primeira ligação diminui a afinidade subsequente. Rara, mas vista em algumas cinéticas de ligação do receptor de insulina
+
+A cooperatividade importa para sinalização porque cria **ultrassensibilidade** — um limiar de resposta mais íngreme. Um sistema com n = 2 muda de 10% para 90% de ativação em uma mudança de 9 vezes na concentração do ligante, versus uma mudança de 81 vezes para n = 1. Essa ultrassensibilidade é usada em decisões celulares de tipo interruptor (por exemplo, a ativação cooperativa do checkpoint de montagem do fuso, cascatas de ativação de MAP quinase).
+
+No desenvolvimento de medicamentos, o coeficiente de Hill é praticamente importante: uma curva dose-resposta plana (n < 1) significa que o efeito do medicamento aumenta lentamente com a dose (janela terapêutica ampla, mas potencialmente eficácia fraca), enquanto uma curva íngreme (n > 1) significa que uma faixa estreita de concentração separa a ineficácia do efeito completo — exigindo controle cuidadoso de dose.
+</Depth>
+
 ## Expressão de Receptores em Bioinformática
 
 A biologia dos receptores se intersecta com a bioinformática em vários pontos:
@@ -123,5 +147,10 @@ A biologia dos receptores se intersecta com a bioinformática em vários pontos:
 **Análise de interação ligante-receptor**: ferramentas como CellChat, NicheNet e LIANA inferem comunicação célula-célula a partir de dados de célula única, identificando quais células expressam ligantes e receptores complementares. Isso revela como as células em um microambiente tumoral ou tecido em desenvolvimento se comunicam.
 
 **Bancos de dados de GPCRs**: GPCRdb fornece dados estruturais, farmacológicos e de sequência para todos os GPCRs. Os bancos de dados Drugbank e ChEMBL ligam receptores a medicamentos conhecidos e atividades farmacológicas.
+
+<Decoder
+  bio="Receptores são proteínas de membrana que ligam ligantes específicos com alta seletividade, desencadeando mudanças conformacionais que iniciam a sinalização intracelular. A interação receptor-ligante é governada pela afinidade de ligação — quanto mais justo o encaixe, menor a concentração necessária para ativar o receptor."
+  dev="Um receptor é um event listener tipado com uma camada de autenticação. O ligante é a única mensagem com a chave certa; todo o resto é ignorado. A afinidade de ligação é a relação sinal-ruído: alta afinidade significa que o receptor dispara em baixas concentrações de ligante (sensível), baixa afinidade requer inundar o receptor (grosseiro). A downregulação do receptor após ativação sustentada é rate limiting automático — o sistema se dessensibiliza para evitar sinalização desenfreada."
+/>
 
 O panorama de interação receptor-ligante é denso em biologia clinicamente relevante — entendê-lo fornece a base mecanística para interpretar os efeitos de medicamentos, comportamentos de tipos celulares e comunicação intercelular em tecidos complexos.

@@ -60,6 +60,18 @@ O **consórcio BrainGate** demonstrou as primeiras BCIs intracorticais de alto d
 
 **Degradação da interface neural**: a resposta ao corpo estranho causa gliose e perda neuronal ao redor das trilhas de eletrodos ao longo de meses a anos, degradando a qualidade do sinal. A ciência de materiais e as estratégias de revestimento para reduzir a resposta imune são uma área de pesquisa ativa.
 
+<Depth title="A resposta ao corpo estranho e eletrodos flexíveis de próxima geração">
+Quando um eletrodo rígido de silício ou metal é implantado no cérebro, cria uma **incompatibilidade mecânica**: o módulo de Young do cérebro é ~1 kPa (aproximadamente a consistência de tofu mole), enquanto o silício é ~170 GPa — uma diferença de oito ordens de grandeza. O cérebro se move a cada batimento cardíaco e respiração, mas o eletrodo rígido não. Essa micromoção causa dano tecidual contínuo, desencadeando uma cascata: a micróglia se ativa, os astrócitos formam uma cicatriz glial ao redor do eletrodo, e os neurônios migram para longe da zona de lesão. Em 3–6 meses, o número de unidades registradas tipicamente cai em 50%; em 1–2 anos, muitos sítios perdem todas as unidades registráveis.
+
+A resposta de engenharia é um problema de ciência de materiais: substituir eletrodos rígidos por estruturas mecanicamente compatíveis com o tecido cerebral. Três abordagens estão ativas:
+
+- **Sondas baseadas em polímero** (SU-8, Parylene C, poliimida): módulo de Young ~3–5 GPa — ainda mais rígido do que o cérebro, mas 4–5 ordens de magnitude mais mole do que o silício. O eletrodo de fio da Neuralink usa poliimida. Polímeros com memória de forma que são rígidos à temperatura ambiente (para inserção), mas amolecem na temperatura corporal também estão em desenvolvimento.
+- **Eletrodos revestidos com hidrogel**: revestir o metal com um hidrogel que corresponde à complacência cerebral (~1 kPa) e pode ser funcionalizado com moléculas anti-inflamatórias ou fatores neurotróficos (BDNF) para promover a sobrevivência de neurônios perto do eletrodo.
+- **Eletrônicos de malha injetáveis**: malhas condutoras ultra-flexíveis injetadas através de uma seringa, que se desdobram no cérebro e se integram ao tecido. A malha se move com o cérebro, eliminando o dano induzido por micromoção.
+
+Compreender esse problema é importante para interpretar dados de gravação neural crônica: a qualidade do sinal não é estacionária. Um decodificador treinado em dados da semana 1 pós-implante pode degradar não apenas porque o código neural deriva, mas porque a própria interface física está mudando. Decodificadores adaptativos que se recalibram continuamente não são apenas melhorias de desempenho — são necessários para qualquer sistema clínico de longo prazo.
+</Depth>
+
 ### Neuralink e BCIs Comerciais
 
 A **Neuralink** (empresa de Elon Musk) desenvolveu o "chip N1" — um array de eletrodos de polímero com 64 fios implantado por um robô cirúrgico, com amplificação no chip e transmissão de dados sem fio. O primeiro implante humano (janeiro de 2024) permitiu controle de cursor via imagem motora. A empresa visa comunicação neural de alta largura de banda, embora as capacidades clínicas atuais sejam comparáveis aos sistemas acadêmicos de BCI.
@@ -143,6 +155,20 @@ As melhores BCIs invasivas alcançam: ~10 palavras/minuto para decodificação d
 As BCIs mais poderosas são de **malha fechada**: o usuário recebe feedback (visual, auditivo, somatossensorial) sobre a interpretação da BCI, permitindo correção em tempo real e, ao longo do tempo, adaptação neural para otimizar os sinais para o controle da BCI.
 
 Evidências mostram que com feedback de malha fechada, o córtex motor "remapeia" — neurônios que anteriormente codificavam movimentos do braço começam a codificar movimentos do cursor, com o aprendizado seguindo princípios Hebbianos. Essa **plasticidade cortical** pode melhorar dramaticamente o desempenho da BCI e reduzir a carga do usuário.
+
+<Depth title="Remapeamento cortical em BCIs de malha fechada: aprendendo ao nível neural">
+A plasticidade cortical observada em BCIs de malha fechada não é apenas otimização de desempenho — ela revela algo fundamental sobre como o córtex motor representa a ação. Em uma série marcante de experimentos dos laboratórios Shenoy e Donoghue, macacos implantados com Utah Arrays no córtex motor foram treinados para controlar um cursor usando as saídas de um conjunto fixo de neurônios. Inicialmente, o decodificador usava neurônios que naturalmente codificavam movimentos do braço. Ao longo de dias de prática em malha fechada, neurônios que anteriormente tinham ajuste fraco ou irrelevante tornaram-se fortemente ajustados à tarefa do cursor, enquanto os neurônios originais de movimento do braço retinham sua codificação de braço.
+
+Essa **reorganização da população neural** segue uma lógica computacional: o animal está efetivamente aprendendo a usar seu córtex motor como um sinal de controle de propósito geral. Os neurônios que acontecem de ser registrados pelo array se tornam as variáveis de controle. O aprendizado parece seguir a regra BCM (Bienenstock-Cooper-Munro) — uma regra de plasticidade que modifica os pesos sinápticos com base na correlação entre atividade e um "limiar de modificação" que por si só depende do histórico de atividade recente do neurônio.
+
+Para engenheiros de BCI, isso tem implicações concretas:
+
+- **O treinamento em malha fechada deve ser projetado para facilitar o remapeamento neural**, não apenas para calibrar um decodificador estático. Fornecer feedback informativo ao usuário durante o treinamento inicial acelera o remapeamento.
+- **Decodificadores que se adaptam conforme o código neural muda** (filtro de Kalman com atualizações co-adaptativas, decodificadores recorrentes) superam decodificadores fixos ao longo de longos períodos de gravação.
+- **Experimentos de perturbação** (deslocar intencionalmente o mapeamento do decodificador e medir com que rapidez o cérebro se adapta de volta) podem medir a taxa e os limites da plasticidade neural — com implicações para quanto treinamento do usuário é viável para um dispositivo clínico.
+
+O ponto mais amplo: o cérebro não é uma fonte de sinal passiva que a BCI lê. É um sistema de aprendizado ativo que se adapta para produzir os sinais de que a BCI precisa. As melhores BCIs exploram isso, transformando a interface cérebro-dispositivo em um loop de aprendizado bidirecional.
+</Depth>
 
 **BCIs de estimulação neural** fecham o loop na direção oposta: não apenas lendo sinais neurais, mas escrevendo-os de volta. Os implantes cocleares são o exemplo mais antigo e bem-sucedido — eles estimulam o nervo auditivo com pulsos elétricos codificando som, restaurando a audição para ~700.000 pessoas em todo o mundo. O mesmo princípio está sendo aplicado a:
 - Próteses retinianas (Argus II, Alpha IMS)
