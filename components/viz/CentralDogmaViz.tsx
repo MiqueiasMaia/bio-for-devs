@@ -1,0 +1,260 @@
+"use client";
+
+// Color tokens
+const G = "#00ff9d";
+const G40 = "rgba(0,255,157,0.40)";
+const G20 = "rgba(0,255,157,0.20)";
+const G06 = "rgba(0,255,157,0.06)";
+const MUTED = "rgba(255,255,255,0.22)";
+const MUTED_BRIGHT = "rgba(255,255,255,0.38)";
+
+const N = 10; // base/node count per layer
+const PITCH = 22; // spacing between nodes
+const X0 = 8; // left origin
+const STRAND_W = X0 + (N - 1) * PITCH; // rightmost node x
+
+const particles = [0, 0.6, 1.2, 1.8];
+
+function FlowParticles({ path, dur = 2.4 }: { path: string; dur?: number }) {
+  return (
+    <>
+      {particles.map((delay) => (
+        <circle key={delay} r="1.5" fill={G}>
+          <animateMotion
+            dur={`${dur}s`}
+            repeatCount="indefinite"
+            begin={`${delay}s`}
+            path={path}
+          />
+          <animate
+            attributeName="opacity"
+            values="0;1;1;0"
+            keyTimes="0;0.12;0.88;1"
+            dur={`${dur}s`}
+            repeatCount="indefinite"
+            begin={`${delay}s`}
+          />
+        </circle>
+      ))}
+    </>
+  );
+}
+
+function Arrow({ x, y1, y2 }: { x: number; y1: number; y2: number }) {
+  return (
+    <>
+      <line x1={x} y1={y1} x2={x} y2={y2 - 6} stroke={G} strokeWidth="0.75" opacity="0.28" />
+      <polygon
+        points={`${x - 4},${y2 - 6} ${x},${y2} ${x + 4},${y2 - 6}`}
+        fill={G}
+        opacity="0.40"
+      />
+    </>
+  );
+}
+
+export default function CentralDogmaViz() {
+  return (
+    <svg
+      viewBox="0 0 238 392"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      style={{ fontFamily: "ui-monospace, monospace" }}
+    >
+      <defs>
+        <style>{`
+          @keyframes cdPulseTop {
+            0%,100%{opacity:.28} 50%{opacity:.65}
+          }
+          @keyframes cdPulseBot {
+            0%,100%{opacity:.15} 50%{opacity:.45}
+          }
+          @keyframes cdPulseRna {
+            0%,100%{opacity:.35} 50%{opacity:.75}
+          }
+          @keyframes cdPulseProt {
+            0%,100%{opacity:.30} 50%{opacity:.60}
+          }
+          .cd-dt{animation:cdPulseTop 4s ease-in-out infinite}
+          .cd-db{animation:cdPulseBot 4s ease-in-out infinite; animation-direction:reverse}
+          .cd-rn{animation:cdPulseRna 3s ease-in-out infinite}
+          .cd-pr{animation:cdPulseProt 3.5s ease-in-out infinite}
+        `}</style>
+      </defs>
+
+      {/* ── DNA ─────────────────────────────────────── */}
+      <text x={X0} y="13" fill={MUTED_BRIGHT} fontSize="7.5" letterSpacing="3">DNA</text>
+      <line x1={X0 + 30} y1="10" x2={STRAND_W + 9} y2="10" stroke={G20} strokeWidth="0.4" />
+
+      {/* 5′ / 3′ markers */}
+      <text x={X0 - 1} y="30" fill={G20} fontSize="6">5′</text>
+      <text x={STRAND_W + 11} y="30" fill={G20} fontSize="6">3′</text>
+      <text x={X0 - 1} y="57" fill={G20} fontSize="6">3′</text>
+      <text x={STRAND_W + 11} y="57" fill={G20} fontSize="6">5′</text>
+
+      {/* Coding strand */}
+      {Array.from({ length: N }, (_, i) => (
+        <rect
+          key={`dt${i}`}
+          x={X0 + i * PITCH}
+          y={20}
+          width={11}
+          height={11}
+          fill={G06}
+          stroke={G}
+          strokeWidth="0.75"
+          className="cd-dt"
+          style={{ animationDelay: `${i * 0.28}s` }}
+        />
+      ))}
+
+      {/* Base-pair connectors */}
+      {Array.from({ length: N }, (_, i) => (
+        <line
+          key={`bp${i}`}
+          x1={X0 + i * PITCH + 5.5}
+          y1={31}
+          x2={X0 + i * PITCH + 5.5}
+          y2={47}
+          stroke={G}
+          strokeWidth="0.5"
+          opacity={i % 3 === 1 ? 0.30 : 0.14}
+          strokeDasharray={i % 4 === 0 ? "2 2" : undefined}
+        />
+      ))}
+
+      {/* Template strand */}
+      {Array.from({ length: N }, (_, i) => (
+        <rect
+          key={`db${i}`}
+          x={X0 + i * PITCH}
+          y={47}
+          width={11}
+          height={11}
+          fill={G06}
+          stroke={G}
+          strokeWidth="0.75"
+          className="cd-db"
+          style={{ animationDelay: `${i * 0.28 + 0.14}s` }}
+        />
+      ))}
+
+      {/* Caption */}
+      <text x={X0} y="74" fill={MUTED} fontSize="6.5" letterSpacing="1.5">
+        3×10⁹ bp · double-stranded · read-only
+      </text>
+
+      {/* ── TRANSCRIPTION ───────────────────────────── */}
+      <Arrow x={119} y1={82} y2={134} />
+      <FlowParticles path="M 119,82 L 119,128" />
+
+      <text x={131} y="104" fill={G40} fontSize="7.5" letterSpacing="2">TRANSCRIPTION</text>
+      <text x={131} y="116" fill={MUTED} fontSize="6.5">RNA polymerase · T→U</text>
+
+      {/* ── mRNA ────────────────────────────────────── */}
+      <text x={X0} y="150" fill={MUTED_BRIGHT} fontSize="7.5" letterSpacing="3">mRNA</text>
+      <line x1={X0 + 38} y1="147" x2={STRAND_W + 9} y2="147" stroke={G20} strokeWidth="0.4" />
+
+      {/* Single strand backbone */}
+      <line
+        x1={X0 + 5.5}
+        y1="166"
+        x2={STRAND_W + 5.5}
+        y2="166"
+        stroke={G}
+        strokeWidth="0.4"
+        opacity="0.12"
+      />
+
+      <text x={X0 - 1} y="169" fill={G20} fontSize="6">5′</text>
+      <text x={STRAND_W + 11} y="169" fill={G20} fontSize="6">3′</text>
+
+      {Array.from({ length: N }, (_, i) => (
+        <circle
+          key={`rn${i}`}
+          cx={X0 + i * PITCH + 5.5}
+          cy={166}
+          r={5.5}
+          fill={G06}
+          stroke={G}
+          strokeWidth="0.75"
+          className="cd-rn"
+          style={{ animationDelay: `${i * 0.2}s` }}
+        />
+      ))}
+
+      <text x={X0} y="185" fill={MUTED} fontSize="6.5" letterSpacing="1.5">
+        single-stranded · codons · transient
+      </text>
+
+      {/* ── TRANSLATION ─────────────────────────────── */}
+      <Arrow x={119} y1={193} y2={244} />
+      <FlowParticles path="M 119,193 L 119,238" dur={2.2} />
+
+      <text x={131} y="215" fill={G40} fontSize="7.5" letterSpacing="2">TRANSLATION</text>
+      <text x={131} y="227" fill={MUTED} fontSize="6.5">ribosome · 3 bases/codon</text>
+
+      {/* ── PROTEIN ─────────────────────────────────── */}
+      <text x={X0} y="260" fill={MUTED_BRIGHT} fontSize="7.5" letterSpacing="3">PROTEIN</text>
+      <line x1={X0 + 50} y1="257" x2={STRAND_W + 9} y2="257" stroke={G20} strokeWidth="0.4" />
+
+      {/* Chain backbone */}
+      <line
+        x1={X0 + 5.5}
+        y1="276"
+        x2={STRAND_W + 5.5}
+        y2="276"
+        stroke={G}
+        strokeWidth="0.4"
+        opacity="0.12"
+      />
+
+      <text x={X0 - 1} y="279" fill={G20} fontSize="6">N</text>
+      <text x={STRAND_W + 11} y="279" fill={G20} fontSize="6">C</text>
+
+      {/* Amino acid nodes — varied radii simulate residue diversity */}
+      {Array.from({ length: N }, (_, i) => {
+        const r = [5.5, 6.5, 4.5, 7, 5, 6, 4, 6.5, 5.5, 5][i];
+        return (
+          <circle
+            key={`pr${i}`}
+            cx={X0 + i * PITCH + 5.5}
+            cy={276}
+            r={r}
+            fill={G06}
+            stroke={G}
+            strokeWidth="0.75"
+            className="cd-pr"
+            style={{ animationDelay: `${i * 0.18}s` }}
+          />
+        );
+      })}
+
+      <text x={X0} y="296" fill={MUTED} fontSize="6.5" letterSpacing="1.5">
+        N→C · 3D fold · executable
+      </text>
+
+      {/* ── CODE ANNOTATION ─────────────────────────── */}
+      <line x1={X0} y1="312" x2={STRAND_W + 14} y2="312" stroke={G20} strokeWidth="0.4" />
+
+      {[
+        "// central_dogma.py",
+        "dna.transcribe()  →  mrna",
+        "mrna.translate()  →  protein",
+        "protein.fold()    →  structure",
+      ].map((line, i) => (
+        <text
+          key={i}
+          x={X0}
+          y={326 + i * 14}
+          fill={i === 0 ? G20 : G40}
+          fontSize={i === 0 ? 7 : 7.5}
+          letterSpacing="0.5"
+        >
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
