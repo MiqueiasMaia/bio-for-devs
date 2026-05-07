@@ -6,12 +6,15 @@ import remarkGfm from "remark-gfm";
 import { getTranslations } from "next-intl/server";
 import { loadChapter } from "@/lib/mdx";
 import { findChapter, getAdjacentChapters, CURRICULUM } from "@/lib/chapters";
-import { mdxComponents } from "@/components/mdx";
+import { getMdxComponents } from "@/components/mdx";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ReadingProgress from "@/components/chapter/ReadingProgress";
 import TableOfContents from "@/components/chapter/TableOfContents";
 import ChapterNav from "@/components/chapter/ChapterNav";
+import { findGlossaryEntriesInContent } from "@/lib/glossary";
+import { GlossaryProvider } from "@/components/glossary/GlossaryProvider";
+import GlossaryPanel from "@/components/glossary/GlossaryPanel";
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
@@ -52,14 +55,17 @@ export default async function ChapterPage({ params }: Props) {
 
   const { prev, next } = getAdjacentChapters(slug);
   const { frontmatter, content, headings } = data;
+  const glossaryEntries = findGlossaryEntriesInContent(content, locale);
+  const mdxComponents = getMdxComponents(locale);
 
   return (
     <>
       <ReadingProgress />
       <Navbar />
 
+      <GlossaryProvider entries={glossaryEntries} locale={locale}>
       <div className="mx-auto max-w-6xl px-4 pt-24 pb-16 md:px-6">
-        <div className="grid grid-cols-1 gap-16 lg:grid-cols-[1fr_240px]">
+        <div className="grid grid-cols-1 gap-16 lg:grid-cols-[1fr_280px]">
           {/* Main content */}
           <main className="min-w-0">
             {/* Chapter header */}
@@ -152,10 +158,17 @@ export default async function ChapterPage({ params }: Props) {
                 headings={headings}
                 label={t("tableOfContents")}
               />
+              <div className="mt-8">
+                <GlossaryPanel />
+              </div>
             </div>
           </aside>
         </div>
       </div>
+      <div className="lg:hidden">
+        <GlossaryPanel />
+      </div>
+      </GlossaryProvider>
 
       <Footer />
     </>

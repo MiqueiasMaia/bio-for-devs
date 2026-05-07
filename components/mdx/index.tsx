@@ -3,8 +3,10 @@ import Analogy from "./Analogy";
 import InPractice from "./InPractice";
 import Callout from "./Callout";
 import React from "react";
+import { renderGlossaryText } from "@/components/glossary/renderGlossaryText";
 
-export const mdxComponents = {
+export function getMdxComponents(locale: string) {
+  return {
   // Named MDX components
   Analogy,
   InPractice,
@@ -65,7 +67,7 @@ export const mdxComponents = {
       style={{ color: "var(--color-text-secondary)" }}
       {...props}
     >
-      {children}
+      {renderGlossaryText(children, locale)}
     </p>
   ),
   ul: ({ children, ...props }: React.HTMLAttributes<HTMLUListElement>) => (
@@ -88,7 +90,7 @@ export const mdxComponents = {
   ),
   li: ({ children, ...props }: React.HTMLAttributes<HTMLLIElement>) => (
     <li className="leading-[1.7]" {...props}>
-      {children}
+      {renderGlossaryText(children, locale)}
     </li>
   ),
   blockquote: ({ children, ...props }: React.HTMLAttributes<HTMLQuoteElement>) => (
@@ -100,7 +102,7 @@ export const mdxComponents = {
       }}
       {...props}
     >
-      {children}
+      {renderGlossaryText(children, locale)}
     </blockquote>
   ),
   strong: ({ children, ...props }: React.HTMLAttributes<HTMLElement>) => (
@@ -109,7 +111,7 @@ export const mdxComponents = {
       style={{ color: "var(--color-text-primary)" }}
       {...props}
     >
-      {children}
+      {renderGlossaryText(children, locale)}
     </strong>
   ),
   a: ({ children, href, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
@@ -131,4 +133,5 @@ export const mdxComponents = {
       style={{ borderColor: "var(--color-border)" }}
     />
   ),
-};
+  };
+}
