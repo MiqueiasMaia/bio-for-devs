@@ -67,7 +67,7 @@ The key insight: **co-evolutionary information is structural information**. If t
 
 AlphaFold Database now contains predicted structures for >200 million proteins. In practice:
 - Look up any UniProt protein → get a structure prediction in seconds
-- Per-residue confidence scores (pLDDT) indicate reliability (> 70 = reliable; < 50 = disordered or uncertain)
+- Per-residue confidence scores (pLDDT) indicate reliability (&gt; 70 = reliable; &lt; 50 = disordered or uncertain)
 - PAE (predicted aligned error) maps indicate domain-relative confidence — useful for multi-domain proteins and protein-protein interfaces
 
 **AlphaFold 3** (2024): extended to protein-DNA, protein-RNA, protein-small molecule complexes. Enables in silico prediction of drug-protein and nucleic acid-protein interactions.
@@ -79,7 +79,7 @@ AlphaFold Database now contains predicted structures for >200 million proteins. 
 - Novel de novo designed proteins (no evolutionary history)
 
 <Callout type="info" title="Using AlphaFold in practice">
-When interpreting AlphaFold structures, always check the per-residue pLDDT score (colored on the structure in the AF-DB viewer). Blue regions (pLDDT > 90) are high-confidence; yellow/orange (50–70) are less reliable; red (< 50) should be treated as structurally uncharacterized. Low-confidence regions often correspond to biologically meaningful disordered regions — not prediction failures.
+When interpreting AlphaFold structures, always check the per-residue pLDDT score (colored on the structure in the AF-DB viewer). Blue regions (pLDDT &gt; 90) are high-confidence; yellow/orange (50–70) are less reliable; red (&lt; 50) should be treated as structurally uncharacterized. Low-confidence regions often correspond to biologically meaningful disordered regions — not prediction failures.
 </Callout>
 
 ## Protein Language Models (PLMs)
@@ -172,7 +172,7 @@ The power of this paradigm: once a model is trained, you can predict the effect 
 
 Standard random train/test splits are invalid for sequence data — homologous sequences in train and test lead to data leakage.
 
-**For protein models**: split by sequence identity. Test set proteins should share <30% identity with any training protein. Use tools like MMseqs2 for clustering.
+**For protein models**: split by sequence identity. Test set proteins should share &lt;30% identity with any training protein. Use tools like MMseqs2 for clustering.
 
 **For genomic models**: split by chromosome. Train on chromosomes 1–18; validate on chr19; test on chr20–22 and chrX. This ensures no positional overlap between train and test.
 

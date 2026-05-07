@@ -67,7 +67,7 @@ A percepção-chave: **a informação co-evolutiva é informação estrutural**.
 
 O Banco de Dados AlphaFold agora contém estruturas previstas para >200 milhões de proteínas. Na prática:
 - Procure qualquer proteína UniProt → obtenha uma predição de estrutura em segundos
-- As pontuações de confiança por resíduo (pLDDT) indicam confiabilidade (> 70 = confiável; < 50 = desordenado ou incerto)
+- As pontuações de confiança por resíduo (pLDDT) indicam confiabilidade (&gt; 70 = confiável; &lt; 50 = desordenado ou incerto)
 - Os mapas PAE (erro alinhado previsto) indicam confiança relativa ao domínio — útil para proteínas de múltiplos domínios e interfaces proteína-proteína
 
 **AlphaFold 3** (2024): estendido para complexos proteína-DNA, proteína-RNA, proteína-molécula pequena. Permite a predição in silico de interações medicamento-proteína e proteína-ácido nucleico.
@@ -79,7 +79,7 @@ O Banco de Dados AlphaFold agora contém estruturas previstas para >200 milhões
 - Proteínas de novo projetadas (sem histórico evolutivo)
 
 <Callout type="info" title="Usando AlphaFold na prática">
-Ao interpretar estruturas AlphaFold, sempre verifique a pontuação pLDDT por resíduo (colorida na estrutura no visualizador AF-DB). Regiões azuis (pLDDT > 90) têm alta confiança; amarelo/laranja (50–70) são menos confiáveis; vermelho (< 50) deve ser tratado como estruturalmente não caracterizado. As regiões de baixa confiança frequentemente correspondem a regiões desordenadas biologicamente significativas — não a falhas de predição.
+Ao interpretar estruturas AlphaFold, sempre verifique a pontuação pLDDT por resíduo (colorida na estrutura no visualizador AF-DB). Regiões azuis (pLDDT &gt; 90) têm alta confiança; amarelo/laranja (50–70) são menos confiáveis; vermelho (&lt; 50) deve ser tratado como estruturalmente não caracterizado. As regiões de baixa confiança frequentemente correspondem a regiões desordenadas biologicamente significativas — não a falhas de predição.
 </Callout>
 
 ## Modelos de Linguagem de Proteínas (PLMs)
@@ -172,7 +172,7 @@ O poder desse paradigma: uma vez que um modelo é treinado, você pode prever o 
 
 As divisões padrão aleatórias de treinamento/teste são inválidas para dados de sequência — sequências homólogas em treinamento e teste levam ao vazamento de dados.
 
-**Para modelos de proteínas**: dividir por identidade de sequência. As proteínas do conjunto de teste devem compartilhar <30% de identidade com qualquer proteína de treinamento. Use ferramentas como MMseqs2 para agrupamento.
+**Para modelos de proteínas**: dividir por identidade de sequência. As proteínas do conjunto de teste devem compartilhar &lt;30% de identidade com qualquer proteína de treinamento. Use ferramentas como MMseqs2 para agrupamento.
 
 **Para modelos genômicos**: dividir por cromossomo. Treinar nos cromossomos 1–18; validar no chr19; testar no chr20–22 e chrX. Isso garante que não haja sobreposição posicional entre treino e teste.
 
