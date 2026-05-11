@@ -55,7 +55,8 @@ export default async function AboutPage({
                 className="font-mono text-xs uppercase tracking-widest"
                 style={{ color: "var(--color-accent-green)" }}
               >
-                // {t("heading")}
+                {"// "}
+                {t("heading")}
               </span>
               <h1
                 className="font-mono text-4xl font-bold tracking-tight"
@@ -97,6 +98,22 @@ export default async function AboutPage({
                 style={{ color: "var(--color-text-secondary)" }}
               >
                 {t("why")}
+              </p>
+            </section>
+
+            {/* Bibliographic reference */}
+            <section className="flex flex-col gap-4">
+              <span
+                className="font-mono text-xs uppercase tracking-widest"
+                style={{ color: "var(--color-accent-green)" }}
+              >
+                {t("referenceHeading")}
+              </span>
+              <p
+                className="text-sm leading-relaxed max-w-[68ch]"
+                style={{ color: "var(--color-text-secondary)" }}
+              >
+                {t("reference")}
               </p>
             </section>
 
