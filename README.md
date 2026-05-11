@@ -1,36 +1,107 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bio for Devs
 
-## Getting Started
+Bio for Devs é um guia de biologia molecular e celular para pessoas desenvolvedoras de software. A proposta do projeto é traduzir conceitos biológicos para um vocabulário familiar a quem pensa em sistemas: DNA como código-fonte, RNA como bytecode, proteínas como executáveis, membranas como firewalls, evolução como otimização e redes biológicas como grafos.
 
-First, run the development server:
+O site combina explicações conceituais, analogias computacionais e exemplos práticos de bioinformática em Python para apoiar quem está entrando em biotecnologia, genômica, healthtech, biologia computacional, neurociência computacional ou ML aplicado à biologia.
+
+## Funcionalidades do Site
+
+- Internacionalização com `next-intl`, com conteúdo e interface em inglês (`/en`) e português (`/pt`).
+- Currículo estruturado em MDX, organizado em partes e capítulos em `content/en` e `content/pt`.
+- Componentes MDX customizados para enriquecer o conteúdo: `Callout`, `Analogy`, `InPractice`, `Decoder`, `Depth`, `Lab` e blocos de código estilizados.
+- Exemplos realistas com ferramentas do ecossistema de bioinformática e ciência de dados, incluindo Biopython, pandas, NetworkX e MNE-Python.
+- Capítulos "In Practice" ao final de várias partes, com código aplicado a bases biológicas, sequências, redes, sinais cerebrais, variantes e pipelines de RNA-seq.
+- Code Labs interativos com Python no navegador via Pyodide, sem instalação local para o leitor.
+- Páginas de capítulos com progresso de leitura, sumário lateral, navegação anterior/próximo capítulo, glossário contextual e visualizações por tema.
+- Metadados, sitemap, robots e URLs localizadas preparados para publicação em `biofor.dev`.
+
+## Resumo do Conteúdo
+
+- **Parte 0 — Por que isso importa**: apresenta o gap entre desenvolvimento de software e biologia, explica como ler o site e mostra o mapa geral do currículo.
+- **Parte 1 — A Infraestrutura da Vida**: introduz a célula como máquina, as moléculas da vida, a membrana celular e bancos de dados biológicos como NCBI.
+- **Parte 2 — O Código Genético**: cobre DNA, genes, replicação, RNA, proteínas e o Dogma Central, culminando em fundamentos práticos de Biopython.
+- **Parte 3 — Controle e Regulação**: explora expressão gênica, epigenética, splicing alternativo e redes de regulação gênica, com prática usando NetworkX e STRING.
+- **Parte 4 — Comunicação e Sinalização**: aborda receptores, ligantes, cascatas de sinalização, ciclo celular, apoptose e modelagem de vias.
+- **Parte 5 — Virologia e Imunologia**: apresenta vírus, mecanismos de infecção, imunidade inata e adaptativa, vacinas, terapias e BLAST com sequências virais.
+- **Parte 6 — Variação, Evolução e Doenças**: trata mutações, variantes, câncer, evolução como otimização, doenças genéticas e análise de arquivos VCF.
+- **Parte 7 — Neurociência Computacional**: discute neurônios como unidades computacionais, redes neurais biológicas, plasticidade, sinais cerebrais, BCI e análise de EEG com MNE-Python.
+- **Parte 8 — Bioestatística e ML Aplicado à Biologia**: cobre testes estatísticos, expressão diferencial, clustering, redução de dimensionalidade, aprendizado supervisionado, deep learning, reprodutibilidade e um pipeline completo de RNA-seq em Python.
+
+## Instruções Técnicas
+
+### Requisitos
+
+- Node.js `>= 20.9`, requisito mínimo indicado pela documentação local do Next.js 16.
+- npm, usado pelo `package-lock.json` deste repositório.
+
+### Instalação
+
+```bash
+npm install
+```
+
+### Desenvolvimento
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+O script executa `next dev`. No Next.js 16, o Turbopack é o bundler padrão para desenvolvimento.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Depois de iniciar o servidor, acesse:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+http://localhost:3000
+```
 
-## Learn More
+### Build de Produção
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Para servir o build localmente:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run start
+```
 
-## Deploy on Vercel
+### Lint
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run lint
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Stack Tecnológica
+
+- Next.js `16.2.4` com App Router.
+- React `19.2.4`.
+- TypeScript 5.
+- Tailwind CSS 4 via `@tailwindcss/postcss`.
+- MDX com `next-mdx-remote`, `@next/mdx`, `remark-gfm` e `rehype-slug`.
+- `next-intl` para internacionalização.
+- Pyodide para execução de labs Python no navegador.
+- `gray-matter` para frontmatter dos capítulos.
+
+## Estrutura Principal
+
+```text
+app/                 Rotas, layouts, metadados, sitemap e robots
+components/          Componentes de layout, seções, capítulos, MDX, glossário e visualizações
+content/en/          Capítulos em inglês
+content/pt/          Capítulos em português
+i18n/                Configuração de rotas e navegação internacionalizada
+lib/                 Currículo, carregamento de MDX, glossário, tema e Pyodide
+messages/            Textos da interface em inglês e português
+public/              Assets públicos
+```
+
+## Diretrizes para Agentes
+
+Este repositório inclui um `AGENTS.md` com um aviso importante para qualquer agente de código que trabalhe no projeto:
+
+> # This is NOT the Next.js you know
+>
+> This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
+
+Antes de alterar código Next.js neste projeto, leia a documentação local relevante em `node_modules/next/dist/docs/` e confira as convenções atuais do repositório.
