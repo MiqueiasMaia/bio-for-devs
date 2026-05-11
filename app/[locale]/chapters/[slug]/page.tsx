@@ -12,6 +12,8 @@ import Footer from "@/components/layout/Footer";
 import ReadingProgress from "@/components/chapter/ReadingProgress";
 import TableOfContents from "@/components/chapter/TableOfContents";
 import ChapterNav from "@/components/chapter/ChapterNav";
+import ChapterViz from "@/components/chapter/ChapterViz";
+import PartVizSection from "@/components/chapter/PartVizSection";
 import { findGlossaryEntriesInContent } from "@/lib/glossary";
 import { GlossaryProvider } from "@/components/glossary/GlossaryProvider";
 import GlossaryPanel from "@/components/glossary/GlossaryPanel";
@@ -70,6 +72,8 @@ export default async function ChapterPage({ params }: Props) {
           <main className="min-w-0">
             {/* Chapter header */}
             <header className="mb-10 border-b pb-8" style={{ borderColor: "var(--color-border)" }}>
+              <div className="flex items-start gap-6">
+              <div className="min-w-0 flex-1">
               <div className="mb-3 flex flex-wrap items-center gap-3">
                 <span
                   className="font-mono text-xs uppercase tracking-widest"
@@ -125,10 +129,14 @@ export default async function ChapterPage({ params }: Props) {
                   ))}
                 </div>
               )}
+              </div>
+              <ChapterViz part={meta.part.number} />
+              </div>
             </header>
 
             {/* MDX body */}
             <article className="max-w-[68ch]">
+              <PartVizSection part={meta.part.number} slug={slug} />
               <MDXRemote
                 source={content}
                 components={mdxComponents}
