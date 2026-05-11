@@ -1,3 +1,4 @@
+import { setRequestLocale } from "next-intl/server";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Hero from "@/components/sections/Hero";
@@ -5,7 +6,17 @@ import WhatIsThis from "@/components/sections/WhatIsThis";
 import ChapterList from "@/components/sections/ChapterList";
 import Audience from "@/components/sections/Audience";
 
-export default function HomePage() {
+export function generateStaticParams() {
+  return [{ locale: "en" }, { locale: "pt" }];
+}
+
+export default async function HomePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   return (
     <>
       <Navbar />

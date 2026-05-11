@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { loadChapter } from "@/lib/mdx";
 import { findChapter, getAdjacentChapters, CURRICULUM } from "@/lib/chapters";
 import { getMdxComponents } from "@/components/mdx";
@@ -47,6 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ChapterPage({ params }: Props) {
   const { locale, slug } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations("chapter");
 
   const data = await loadChapter(slug, locale);

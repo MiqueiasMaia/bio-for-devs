@@ -1,9 +1,19 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ChapterList from "@/components/sections/ChapterList";
 
-export default async function ChaptersPage() {
+export function generateStaticParams() {
+  return [{ locale: "en" }, { locale: "pt" }];
+}
+
+export default async function ChaptersPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations("chapters");
 
   return (

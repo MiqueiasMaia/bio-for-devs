@@ -33,8 +33,17 @@ export const metadata: Metadata = {
     "Python bioinformatics",
     "computational neuroscience",
     "machine learning biology",
+    "Miqueias Maia",
+    "Manoel Miqueias Maia",
+    "M.M. Maia",
+    "Miqueias Maia bioinformatics",
+    "Miqueias Maia fiocruz ceará",
+    "Fiocruz Ceará",
   ],
-  authors: [{ name: "Miqueias Maia", url: BASE_URL }],
+  authors: [
+    { name: "Miqueias Maia", url: BASE_URL },
+    { name: "Manoel Miqueias Maia" },
+  ],
   creator: "Miqueias Maia",
   openGraph: {
     type: "website",
@@ -67,10 +76,11 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: BASE_URL,
+    canonical: `${BASE_URL}/en`,
     languages: {
       en: `${BASE_URL}/en`,
       pt: `${BASE_URL}/pt`,
+      "x-default": `${BASE_URL}/en`,
     },
   },
 };
@@ -89,6 +99,69 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html: `try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch(e){}`,
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Person",
+                  "@id": `${BASE_URL}/#author`,
+                  name: "Miqueias Maia",
+                  alternateName: [
+                    "Manoel Miqueias Maia",
+                    "M.M. Maia",
+                    "M.M. MAIA",
+                    "MM Maia",
+                    "Maia, M.M.",
+                    "MAIA, M.M.",
+                    "Maia, Miqueias",
+                    "MAIA, Miqueias",
+                    "Maia, Manoel Miqueias",
+                    "MAIA, Manoel Miqueias",
+                    "Maia MM",
+                  ],
+                  url: BASE_URL,
+                  jobTitle: "Software Engineer",
+                  knowsAbout: [
+                    "Bioinformatics",
+                    "Computational Biology",
+                    "Molecular Biology",
+                    "Software Engineering",
+                    "Machine Learning in Biology",
+                  ],
+                  sameAs: [
+                    "https://scholar.google.com/citations?user=Nk5txOoAAAAJ&hl=en",
+                    "https://orcid.org/0000-0001-6712-0769",
+                    "https://www.researchgate.net/profile/Manoel-Maia-2",
+                    "http://lattes.cnpq.br/3930766444584126",
+                    "https://github.com/MiqueiasMaia",
+                    "https://www.linkedin.com/in/miqueias-maia",
+                  ],
+                },
+                {
+                  "@type": "WebSite",
+                  "@id": `${BASE_URL}/#website`,
+                  name: "Bio for Devs",
+                  url: BASE_URL,
+                  description:
+                    "A complete guide to molecular and cell biology for software developers — with computational analogies and real code examples throughout.",
+                  author: { "@id": `${BASE_URL}/#author` },
+                  inLanguage: ["en", "pt-BR"],
+                  potentialAction: {
+                    "@type": "SearchAction",
+                    target: {
+                      "@type": "EntryPoint",
+                      urlTemplate: `${BASE_URL}/en/chapters`,
+                    },
+                    "query-input": "required name=search_term_string",
+                  },
+                },
+              ],
+            }),
           }}
         />
       </head>

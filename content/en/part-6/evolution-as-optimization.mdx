@@ -46,16 +46,16 @@ The key relationship: the strength of genetic drift relative to selection is det
 Most amino acid changes in proteins are **nearly neutral** — they have very small fitness effects that are dominated by drift, especially in populations with small Ne (humans, large mammals). This is the basis of **neutral theory** (Kimura, 1968): most observed sequence variation is selectively neutral, maintained or eliminated by drift.
 
 Practical implication: when comparing homologous genes between species, synonymous substitution rate (dS) reflects drift (neutral), while nonsynonymous substitution rate (dN) reflects selection + drift. The ratio **dN/dS** (ω):
-- ω < 1: purifying selection (most amino acid changes are deleterious; removed by selection)
+- ω &lt; 1: purifying selection (most amino acid changes are deleterious; removed by selection)
 - ω ≈ 1: neutral evolution
-- ω > 1: positive selection (amino acid changes are beneficial; actively accumulated)
+- ω &gt; 1: positive selection (amino acid changes are beneficial; actively accumulated)
 
 dN/dS analysis is used to identify proteins under positive selection (rapidly evolving under adaptive pressure) and to test whether specific codons in an alignment are under adaptive evolution.
 
 <Depth title="Why dN/dS > 1 is rare and what it actually means">
-ω > 1 (positive selection) is much rarer in practice than textbook descriptions suggest — and when you see it, it requires careful interpretation. The reason it's rare: a gene where most amino acid changes are beneficial doesn't persist long at ω > 1. Once the beneficial variants are fixed, selective pressure returns to purifying. What dN/dS actually measures is the **average** over all sites in the gene and all branches in the phylogeny — so a gene that was under strong positive selection transiently, or at a few sites, will average ω < 1 across the whole protein.
+ω &gt; 1 (positive selection) is much rarer in practice than textbook descriptions suggest — and when you see it, it requires careful interpretation. The reason it's rare: a gene where most amino acid changes are beneficial doesn't persist long at ω &gt; 1. Once the beneficial variants are fixed, selective pressure returns to purifying. What dN/dS actually measures is the **average** over all sites in the gene and all branches in the phylogeny — so a gene that was under strong positive selection transiently, or at a few sites, will average ω &lt; 1 across the whole protein.
 
-This is why site-specific models (PAML M7/M8, HyPhy FUBAR, MEME) outperform gene-wide ω estimates. They allow ω to vary across codon positions, identifying the subset of sites with ω > 1 against a background of purifying selection. The classic application: viral surface proteins (influenza hemagglutinin, HIV gp120) under immune escape selection. The receptor-binding domain accumulates amino acid changes as the immune system recognizes it; the interior structural core remains conserved (ω << 1 at those positions).
+This is why site-specific models (PAML M7/M8, HyPhy FUBAR, MEME) outperform gene-wide ω estimates. They allow ω to vary across codon positions, identifying the subset of sites with ω &gt; 1 against a background of purifying selection. The classic application: viral surface proteins (influenza hemagglutinin, HIV gp120) under immune escape selection. The receptor-binding domain accumulates amino acid changes as the immune system recognizes it; the interior structural core remains conserved (ω &lt;&lt; 1 at those positions).
 
 Two confounds to watch for in practice:
 - **Alignment quality**: indels in an alignment produce frameshifts in the multiple sequence alignment that generate artifactual dN > dS signals. Always filter for gapless, in-frame alignments before dN/dS analysis.
@@ -123,7 +123,7 @@ BEAST, MrBayes: incorporate prior distributions on parameters and sample from th
 NextStrain (nextstrain.org) maintains real-time phylogenetic analyses of influenza, SARS-CoV-2, Ebola, Zika, and dozens of other pathogens. It updates automatically as new sequences are deposited.
 
 The pipeline (Augur + Auspice) runs MAFFT for alignment, IQ-TREE for phylogenetic inference, and TreeTime for molecular clock dating, then renders an interactive visualization. During COVID-19, this pipeline was how the global scientific community tracked the spread of variants and the emergence of new lineages in near-real-time.
-</Analogy>
+</Callout>
 
 ## Positive Selection in the Human Genome
 

@@ -46,16 +46,16 @@ A relação-chave: a força da deriva genética em relação à seleção é det
 A maioria das mudanças de aminoácidos em proteínas é **quase neutra** — elas têm efeitos de fitness muito pequenos que são dominados pela deriva, especialmente em populações com Ne pequeno (humanos, grandes mamíferos). Esta é a base da **teoria neutra** (Kimura, 1968): a maior parte da variação de sequência observada é seletivamente neutra, mantida ou eliminada pela deriva.
 
 Implicação prática: ao comparar genes homólogos entre espécies, a taxa de substituição sinônima (dS) reflete a deriva (neutra), enquanto a taxa de substituição não sinônima (dN) reflete a seleção + deriva. A razão **dN/dS** (ω):
-- ω < 1: seleção purificadora (a maioria das mudanças de aminoácidos é deletéria; removida pela seleção)
+- ω &lt; 1: seleção purificadora (a maioria das mudanças de aminoácidos é deletéria; removida pela seleção)
 - ω ≈ 1: evolução neutra
-- ω > 1: seleção positiva (as mudanças de aminoácidos são benéficas; ativamente acumuladas)
+- ω &gt; 1: seleção positiva (as mudanças de aminoácidos são benéficas; ativamente acumuladas)
 
 A análise de dN/dS é usada para identificar proteínas sob seleção positiva (evoluindo rapidamente sob pressão adaptativa) e para testar se códons específicos em um alinhamento estão sob evolução adaptativa.
 
 <Depth title="Por que dN/dS > 1 é raro e o que realmente significa">
-ω > 1 (seleção positiva) é muito mais raro na prática do que as descrições em livros didáticos sugerem — e quando você o vê, requer interpretação cuidadosa. A razão pela qual é raro: um gene onde a maioria das mudanças de aminoácidos são benéficas não persiste por muito tempo com ω > 1. Uma vez que as variantes benéficas são fixadas, a pressão seletiva retorna à purificação. O que dN/dS realmente mede é a **média** em todos os sítios do gene e todos os ramos da filogenia — portanto, um gene que estava sob forte seleção positiva transitoriamente, ou em poucos sítios, terá ω < 1 ao longo de toda a proteína.
+ω &gt; 1 (seleção positiva) é muito mais raro na prática do que as descrições em livros didáticos sugerem — e quando você o vê, requer interpretação cuidadosa. A razão pela qual é raro: um gene onde a maioria das mudanças de aminoácidos são benéficas não persiste por muito tempo com ω &gt; 1. Uma vez que as variantes benéficas são fixadas, a pressão seletiva retorna à purificação. O que dN/dS realmente mede é a **média** em todos os sítios do gene e todos os ramos da filogenia — portanto, um gene que estava sob forte seleção positiva transitoriamente, ou em poucos sítios, terá ω &lt; 1 ao longo de toda a proteína.
 
-É por isso que modelos específicos por sítio (PAML M7/M8, HyPhy FUBAR, MEME) superam as estimativas de ω de um gene inteiro. Eles permitem que ω varie entre as posições de códon, identificando o subconjunto de sítios com ω > 1 contra um fundo de seleção purificadora. A aplicação clássica: proteínas de superfície viral (hemaglutinina da influenza, gp120 do HIV) sob seleção de escape imune. O domínio de ligação ao receptor acumula mudanças de aminoácidos à medida que o sistema imune o reconhece; o núcleo estrutural interno permanece conservado (ω << 1 naquelas posições).
+É por isso que modelos específicos por sítio (PAML M7/M8, HyPhy FUBAR, MEME) superam as estimativas de ω de um gene inteiro. Eles permitem que ω varie entre as posições de códon, identificando o subconjunto de sítios com ω &gt; 1 contra um fundo de seleção purificadora. A aplicação clássica: proteínas de superfície viral (hemaglutinina da influenza, gp120 do HIV) sob seleção de escape imune. O domínio de ligação ao receptor acumula mudanças de aminoácidos à medida que o sistema imune o reconhece; o núcleo estrutural interno permanece conservado (ω &lt;&lt; 1 naquelas posições).
 
 Dois confundidores para monitorar na prática:
 - **Qualidade do alinhamento**: indels em um alinhamento produzem frameshifts no alinhamento de múltiplas sequências que geram sinais artificiais de dN > dS. Sempre filtre por alinhamentos sem gaps e em quadro antes da análise de dN/dS.

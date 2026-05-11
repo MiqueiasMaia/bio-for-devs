@@ -1,11 +1,21 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import { Link } from "@/i18n/navigation";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { CURRICULUM } from "@/lib/chapters";
 
-export async function generateMetadata(): Promise<Metadata> {
+export function generateStaticParams() {
+  return [{ locale: "en" }, { locale: "pt" }];
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations("labs");
   return {
     title: `${t("heading")} — Bio for Devs`,
@@ -19,6 +29,7 @@ export default async function LabsPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations("labs");
   const isEn = locale === "en";
 
