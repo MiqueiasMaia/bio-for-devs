@@ -1,11 +1,11 @@
 "use client";
 
-const G = "#00ff9d";
-const G40 = "rgba(0,255,157,0.40)";
-const G20 = "rgba(0,255,157,0.20)";
-const G06 = "rgba(0,255,157,0.06)";
-const MUTED = "rgba(255,255,255,0.22)";
-const MUTED_BRIGHT = "rgba(255,255,255,0.38)";
+const G = "var(--color-accent-green)";
+const G40 = "color-mix(in srgb, var(--color-accent-green) 40%, transparent)";
+const G20 = "color-mix(in srgb, var(--color-accent-green) 20%, transparent)";
+const G06 = "color-mix(in srgb, var(--color-accent-green) 6%, transparent)";
+const MUTED = "var(--color-text-muted)";
+const MUTED_BRIGHT = "var(--color-text-secondary)";
 
 function FlowParticles({ path, dur = 2.4, n = 2, begin = 0 }: {
   path: string; dur?: number; n?: number; begin?: number;
