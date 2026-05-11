@@ -139,5 +139,57 @@ export function getMdxComponents(locale: string) {
       style={{ borderColor: "var(--color-border)" }}
     />
   ),
+  table: ({ children, ...props }: React.HTMLAttributes<HTMLTableElement>) => (
+    <div className="my-6 w-full overflow-x-auto">
+      <table
+        className="w-full border-collapse text-sm"
+        style={{ borderColor: "var(--color-border)" }}
+        {...props}
+      >
+        {children}
+      </table>
+    </div>
+  ),
+  thead: ({ children, ...props }: React.HTMLAttributes<HTMLTableSectionElement>) => (
+    <thead
+      style={{ backgroundColor: "var(--color-surface)", borderBottom: "2px solid var(--color-accent-green)" }}
+      {...props}
+    >
+      {children}
+    </thead>
+  ),
+  tbody: ({ children, ...props }: React.HTMLAttributes<HTMLTableSectionElement>) => (
+    <tbody {...props}>{children}</tbody>
+  ),
+  tr: ({ children, ...props }: React.HTMLAttributes<HTMLTableRowElement>) => (
+    <tr
+      className="border-b transition-colors even:bg-[rgba(0,255,157,0.03)] hover:bg-[rgba(0,255,157,0.06)]"
+      style={{ borderColor: "var(--color-border)" }}
+      {...props}
+    >
+      {children}
+    </tr>
+  ),
+  th: ({ children, ...props }: React.HTMLAttributes<HTMLTableCellElement>) => (
+    <th
+      className="px-4 py-2.5 text-left font-mono text-xs uppercase tracking-wider"
+      style={{ color: "var(--color-accent-green)" }}
+      {...props}
+    >
+      {children}
+    </th>
+  ),
+  td: ({ children, ...props }: React.HTMLAttributes<HTMLTableCellElement>) => (
+    <td
+      className="px-4 py-2.5 leading-relaxed"
+      style={{
+        color: "var(--color-text-secondary)",
+        borderLeft: "1px solid var(--color-border)",
+      }}
+      {...props}
+    >
+      {children}
+    </td>
+  ),
   };
 }
