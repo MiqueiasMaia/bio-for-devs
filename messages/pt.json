@@ -75,7 +75,7 @@
   },
   "footer": {
     "madeBy": "Feito por",
-    "author": "Miqueias Maia",
+    "author": "Manoel Miqueias Maia",
     "tagline": "Biologia para quem pensa em código",
     "github": "GitHub",
     "switchLanguage": "EN"
@@ -89,8 +89,8 @@
   },
   "about": {
     "heading": "Sobre",
-    "name": "Miqueias Maia",
-    "role": "Doutorando · Professor · Desenvolvedor Full Stack",
+    "name": "Manoel Miqueias Maia",
+    "role": "Doutorando · Professor · Desenvolvedor",
     "bioHeading": "// formação",
     "bio": "Sou graduado em Sistemas de Informação e mestre em Biotecnologia em Saúde, com pesquisa voltada ao desenvolvimento e validação de dispositivos médicos e protótipos. Atualmente curso doutorado em Biociências e Biotecnologia pela Fiocruz Ceará, em co-tutela com o Instituto Carlos Chagas (Fiocruz Paraná), onde estudo aprendizado de máquina e realidade virtual aplicada à neuroreabilitação de pacientes pós-AVC. Também sou professor da graduação em Análise e Desenvolvimento de Sistemas pela Universidade de Fortaleza.",
     "whyHeading": "// por que este site?",

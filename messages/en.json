@@ -75,7 +75,7 @@
   },
   "footer": {
     "madeBy": "Made by",
-    "author": "Miqueias Maia",
+    "author": "Manoel Miqueias Maia",
     "tagline": "Biology for people who think in code",
     "github": "GitHub",
     "switchLanguage": "PT"
@@ -89,8 +89,8 @@
   },
   "about": {
     "heading": "About",
-    "name": "Miqueias Maia",
-    "role": "PhD Candidate · Professor · Full Stack Developer",
+    "name": "ManoelMiqueias Maia",
+    "role": "PhD Candidate · Professor · Developer",
     "bioHeading": "// background",
     "bio": "I hold a degree in Information Systems and a Master's in Health Biotechnology, with research focused on the development and validation of medical devices and prototypes. I'm currently pursuing a PhD in Biosciences and Biotechnology at Fiocruz Ceará, in co-tutelle with Instituto Carlos Chagas (Fiocruz Paraná), where I study machine learning and virtual reality applied to neurorehabilitation of post-stroke patients. I also teach undergraduate courses in Systems Analysis and Development at Universidade de Fortaleza.",
     "whyHeading": "// why this site?",

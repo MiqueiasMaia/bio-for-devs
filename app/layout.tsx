@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     { name: "Miqueias Maia", url: BASE_URL },
     { name: "Manoel Miqueias Maia" },
   ],
-  creator: "Miqueias Maia",
+  creator: "Manoel Miqueias Maia",
   openGraph: {
     type: "website",
     siteName: "Bio for Devs",
