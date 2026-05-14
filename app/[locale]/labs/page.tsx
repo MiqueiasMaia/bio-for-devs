@@ -4,6 +4,11 @@ import { Link } from "@/i18n/navigation";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { CURRICULUM } from "@/lib/chapters";
+import {
+  localizedAlternates,
+  localizedUrl,
+  openGraphLocale,
+} from "@/lib/seo";
 
 export function generateStaticParams() {
   return [{ locale: "en" }, { locale: "pt" }];
@@ -17,9 +22,19 @@ export async function generateMetadata({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("labs");
+  const title = t("heading");
+  const description = t("description");
+
   return {
-    title: `${t("heading")} — Bio for Devs`,
-    description: t("description"),
+    title,
+    description,
+    alternates: localizedAlternates(locale, "/labs"),
+    openGraph: {
+      title,
+      description,
+      url: localizedUrl(locale, "/labs"),
+      locale: openGraphLocale(locale),
+    },
   };
 }
 

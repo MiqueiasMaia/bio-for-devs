@@ -4,9 +4,8 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { ThemeProvider } from "@/lib/theme";
+import { openGraphLocale } from "@/lib/seo";
 import LangSetter from "@/components/layout/LangSetter";
-
-const BASE_URL = "https://www.biofor.dev";
 
 const DESCRIPTIONS: Record<string, string> = {
   en: "A complete guide to molecular and cell biology for software developers — with computational analogies and real code examples throughout.",
@@ -27,17 +26,9 @@ export async function generateMetadata({
 
   return {
     description,
-    alternates: {
-      canonical: `${BASE_URL}/${locale}`,
-      languages: {
-        en: `${BASE_URL}/en`,
-        pt: `${BASE_URL}/pt`,
-        "x-default": `${BASE_URL}/en`,
-      },
-    },
     openGraph: {
       description,
-      locale: locale === "pt" ? "pt_BR" : "en_US",
+      locale: openGraphLocale(locale),
     },
   };
 }

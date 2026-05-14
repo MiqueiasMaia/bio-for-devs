@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { JetBrains_Mono } from "next/font/google";
+import { BASE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({
@@ -12,8 +13,6 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
 });
-
-const BASE_URL = "https://www.biofor.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -73,14 +72,6 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-    },
-  },
-  alternates: {
-    canonical: `${BASE_URL}/en`,
-    languages: {
-      en: `${BASE_URL}/en`,
-      pt: `${BASE_URL}/pt`,
-      "x-default": `${BASE_URL}/en`,
     },
   },
 };

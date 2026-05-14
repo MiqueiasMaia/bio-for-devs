@@ -2,6 +2,16 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import {
+  localizedAlternates,
+  localizedUrl,
+  openGraphLocale,
+} from "@/lib/seo";
+
+const DESCRIPTIONS: Record<string, string> = {
+  en: "About Manoel Miqueias Maia, creator of Bio for Devs, and the academic background behind this biology-for-developers guide.",
+  pt: "Sobre Manoel Miqueias Maia, criador do Bio for Devs, e a trajetoria academica por tras deste guia de biologia para desenvolvedores.",
+};
 
 export function generateStaticParams() {
   return [{ locale: "en" }, { locale: "pt" }];
@@ -15,8 +25,18 @@ export async function generateMetadata({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("about");
+  const description = DESCRIPTIONS[locale] ?? DESCRIPTIONS.en;
+
   return {
-    title: `${t("heading")} — Bio for Devs`,
+    title: t("heading"),
+    description,
+    alternates: localizedAlternates(locale, "/about"),
+    openGraph: {
+      title: t("heading"),
+      description,
+      url: localizedUrl(locale, "/about"),
+      locale: openGraphLocale(locale),
+    },
   };
 }
 

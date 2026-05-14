@@ -17,6 +17,11 @@ import PartVizSection from "@/components/chapter/PartVizSection";
 import { findGlossaryEntriesInContent } from "@/lib/glossary";
 import { GlossaryProvider } from "@/components/glossary/GlossaryProvider";
 import GlossaryPanel from "@/components/glossary/GlossaryPanel";
+import {
+  localizedAlternates,
+  localizedUrl,
+  openGraphLocale,
+} from "@/lib/seo";
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
@@ -39,9 +44,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const data = await loadChapter(slug, locale);
   if (!data) return {};
+  const path = `/chapters/${slug}`;
+
   return {
     title: data.frontmatter.title,
     description: data.frontmatter.description,
+    alternates: localizedAlternates(locale, path),
+    openGraph: {
+      type: "article",
+      title: data.frontmatter.title,
+      description: data.frontmatter.description,
+      url: localizedUrl(locale, path),
+      locale: openGraphLocale(locale),
+    },
   };
 }
 
