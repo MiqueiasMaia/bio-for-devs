@@ -3,14 +3,20 @@ import type { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import {
+  BASE_URL,
   localizedAlternates,
   localizedUrl,
   openGraphLocale,
 } from "@/lib/seo";
 
+const TITLES: Record<string, string> = {
+  en: "About Manoel Miqueias Maia",
+  pt: "Sobre Manoel Miqueias Maia",
+};
+
 const DESCRIPTIONS: Record<string, string> = {
-  en: "About Manoel Miqueias Maia, creator of Bio for Devs, and the academic background behind this biology-for-developers guide.",
-  pt: "Sobre Manoel Miqueias Maia, criador do Bio for Devs, e a trajetoria academica por tras deste guia de biologia para desenvolvedores.",
+  en: "About Manoel Miqueias Maia — PhD candidate at Fiocruz Ceará, professor, and developer. Creator of Bio for Devs, a biology guide for software developers.",
+  pt: "Sobre Manoel Miqueias Maia — doutorando na Fiocruz Ceará, professor e desenvolvedor. Criador do Bio for Devs, um guia de biologia para desenvolvedores.",
 };
 
 export function generateStaticParams() {
@@ -24,18 +30,31 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("about");
+  const title = TITLES[locale] ?? TITLES.en;
   const description = DESCRIPTIONS[locale] ?? DESCRIPTIONS.en;
 
   return {
-    title: t("heading"),
+    title,
     description,
+    keywords: [
+      "Manoel Miqueias Maia",
+      "Miqueias Maia",
+      "M.M. Maia",
+      "Fiocruz Ceará",
+      "bioinformatics",
+      "computational biology",
+      "bio for devs",
+    ],
     alternates: localizedAlternates(locale, "/about"),
     openGraph: {
-      title: t("heading"),
+      type: "profile",
+      title,
       description,
       url: localizedUrl(locale, "/about"),
       locale: openGraphLocale(locale),
+      firstName: "Manoel Miqueias",
+      lastName: "Maia",
+      username: "miqueiasmaia",
     },
   };
 }
@@ -62,8 +81,28 @@ export default async function AboutPage({
   setRequestLocale(locale);
   const t = await getTranslations("about");
 
+  const pageUrl = localizedUrl(locale, "/about");
+  const title = TITLES[locale] ?? TITLES.en;
+  const description = DESCRIPTIONS[locale] ?? DESCRIPTIONS.en;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: title,
+    description,
+    inLanguage: locale === "pt" ? "pt-BR" : "en",
+    isPartOf: { "@id": `${BASE_URL}/#website` },
+    mainEntity: { "@id": `${BASE_URL}/#author` },
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Navbar />
       <div className="mx-auto max-w-6xl px-4 pt-32 pb-24 md:px-6">
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-[1fr_300px]">

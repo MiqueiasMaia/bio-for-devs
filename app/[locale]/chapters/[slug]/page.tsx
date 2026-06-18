@@ -18,6 +18,7 @@ import { findGlossaryEntriesInContent } from "@/lib/glossary";
 import { GlossaryProvider } from "@/components/glossary/GlossaryProvider";
 import GlossaryPanel from "@/components/glossary/GlossaryPanel";
 import {
+  BASE_URL,
   localizedAlternates,
   localizedUrl,
   openGraphLocale,
@@ -56,6 +57,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: data.frontmatter.description,
       url: localizedUrl(locale, path),
       locale: openGraphLocale(locale),
+      authors: [localizedUrl(locale, "/about")],
     },
   };
 }
@@ -76,8 +78,27 @@ export default async function ChapterPage({ params }: Props) {
   const glossaryEntries = findGlossaryEntriesInContent(content, locale);
   const mdxComponents = getMdxComponents(locale);
 
+  const pageUrl = localizedUrl(locale, `/chapters/${slug}`);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${pageUrl}#article`,
+    headline: frontmatter.title,
+    description: frontmatter.description,
+    url: pageUrl,
+    inLanguage: locale === "pt" ? "pt-BR" : "en",
+    keywords: frontmatter.tags?.join(", "),
+    author: { "@id": `${BASE_URL}/#author` },
+    publisher: { "@id": `${BASE_URL}/#website` },
+    isPartOf: { "@id": `${BASE_URL}/#website` },
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <ReadingProgress />
       <Navbar />
 

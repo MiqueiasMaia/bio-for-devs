@@ -6,7 +6,7 @@ import Hero from "@/components/sections/Hero";
 import WhatIsThis from "@/components/sections/WhatIsThis";
 import ChapterList from "@/components/sections/ChapterList";
 import Audience from "@/components/sections/Audience";
-import { localizedAlternates, localizedUrl } from "@/lib/seo";
+import { BASE_URL, localizedAlternates, localizedUrl } from "@/lib/seo";
 
 export function generateStaticParams() {
   return [{ locale: "en" }, { locale: "pt" }];
@@ -34,8 +34,29 @@ export default async function HomePage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+
+  const pageUrl = localizedUrl(locale);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: "Bio for Devs",
+    description:
+      locale === "pt"
+        ? "Um guia completo de biologia molecular e celular para desenvolvedores de software — com analogias computacionais e exemplos de código reais."
+        : "A complete guide to molecular and cell biology for software developers — with computational analogies and real code examples throughout.",
+    inLanguage: locale === "pt" ? "pt-BR" : "en",
+    author: { "@id": `${BASE_URL}/#author` },
+    isPartOf: { "@id": `${BASE_URL}/#website` },
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Navbar />
       <main>
         <Hero />
