@@ -77,7 +77,7 @@ export default function PartVizSection({ part, slug }: { part: number; slug: str
         <Viz />
       </div>
       <figcaption
-        className="font-mono text-[10px] text-center leading-snug"
+        className="font-brand text-[10px] text-center leading-snug"
         style={{ color: "var(--color-text-muted)" }}
       >
         {CAPTIONS[part]}

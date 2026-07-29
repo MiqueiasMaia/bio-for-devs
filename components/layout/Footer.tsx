@@ -16,13 +16,13 @@ export default function Footer() {
           {/* Brand */}
           <div className="flex flex-col items-center gap-2 md:items-start">
             <span
-              className="font-mono text-sm font-bold"
+              className="font-brand text-sm font-bold"
               style={{ color: "var(--color-accent-green)" }}
             >
               bio-for-devs_
             </span>
             <p
-              className="font-mono text-xs"
+              className="font-brand text-xs"
               style={{ color: "var(--color-text-muted)" }}
             >
               {t("tagline")}
@@ -32,7 +32,7 @@ export default function Footer() {
           {/* Links */}
           <div className="flex items-center gap-6">
             <span
-              className="font-mono text-xs"
+              className="font-brand text-xs"
               style={{ color: "var(--color-text-muted)" }}
             >
               {t("madeBy")}{" "}
@@ -45,7 +45,7 @@ export default function Footer() {
               href="https://github.com/miqueiasmaia"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-xs transition-colors hover:opacity-100"
+              className="font-brand text-xs transition-colors hover:opacity-100"
               style={{ color: "var(--color-text-muted)" }}
             >
               {t("github")}
@@ -54,7 +54,7 @@ export default function Footer() {
             <Link
               href="/"
               locale={otherLocale}
-              className="font-mono text-xs border px-2 py-1 transition-colors hover:opacity-80"
+              className="font-brand text-xs border px-2 py-1 transition-colors hover:opacity-80"
               style={{
                 color: "var(--color-text-muted)",
                 borderColor: "var(--color-border-bright)",

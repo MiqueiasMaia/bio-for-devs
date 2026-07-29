@@ -60,7 +60,7 @@ export default async function ChaptersPage({
         >
           <div className="mx-auto max-w-6xl">
             <h1
-              className="font-mono text-3xl font-bold"
+              className="font-brand text-3xl font-bold"
               style={{ color: "var(--color-text-primary)" }}
             >
               {t("heading")}

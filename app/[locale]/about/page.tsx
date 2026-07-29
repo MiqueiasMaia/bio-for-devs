@@ -111,19 +111,19 @@ export default async function AboutPage({
             {/* Header */}
             <header className="flex flex-col gap-3 border-b pb-10" style={{ borderColor: "var(--color-border)" }}>
               <span
-                className="font-mono text-xs uppercase tracking-widest"
+                className="font-brand text-xs uppercase tracking-widest"
                 style={{ color: "var(--color-accent-green)" }}
               >
                 {"// "}
                 {t("heading")}
               </span>
               <h1
-                className="font-mono text-4xl font-bold tracking-tight"
+                className="font-brand text-4xl font-bold tracking-tight"
                 style={{ color: "var(--color-text-primary)" }}
               >
                 {t("name")}
               </h1>
-              <p className="font-mono text-sm" style={{ color: "var(--color-text-muted)" }}>
+              <p className="font-brand text-sm" style={{ color: "var(--color-text-muted)" }}>
                 {t("role")}
               </p>
             </header>
@@ -131,7 +131,7 @@ export default async function AboutPage({
             {/* Background */}
             <section className="flex flex-col gap-4">
               <span
-                className="font-mono text-xs uppercase tracking-widest"
+                className="font-brand text-xs uppercase tracking-widest"
                 style={{ color: "var(--color-accent-green)" }}
               >
                 {t("bioHeading")}
@@ -147,7 +147,7 @@ export default async function AboutPage({
             {/* Why this site */}
             <section className="flex flex-col gap-4">
               <span
-                className="font-mono text-xs uppercase tracking-widest"
+                className="font-brand text-xs uppercase tracking-widest"
                 style={{ color: "var(--color-accent-green)" }}
               >
                 {t("whyHeading")}
@@ -163,7 +163,7 @@ export default async function AboutPage({
             {/* Bibliographic reference */}
             <section className="flex flex-col gap-4">
               <span
-                className="font-mono text-xs uppercase tracking-widest"
+                className="font-brand text-xs uppercase tracking-widest"
                 style={{ color: "var(--color-accent-green)" }}
               >
                 {t("referenceHeading")}
@@ -179,13 +179,13 @@ export default async function AboutPage({
             {/* Built with */}
             <section className="flex flex-col gap-4">
               <span
-                className="font-mono text-xs uppercase tracking-widest"
+                className="font-brand text-xs uppercase tracking-widest"
                 style={{ color: "var(--color-accent-green)" }}
               >
                 {t("stackHeading")}
               </span>
               <p
-                className="font-mono text-sm"
+                className="font-brand text-sm"
                 style={{ color: "var(--color-text-muted)" }}
               >
                 {t("stack")}
@@ -200,7 +200,7 @@ export default async function AboutPage({
               style={{ borderColor: "var(--color-border)" }}
             >
               <span
-                className="font-mono text-xs uppercase tracking-widest"
+                className="font-brand text-xs uppercase tracking-widest"
                 style={{ color: "var(--color-accent-green)" }}
               >
                 {t("contactHeading")}
@@ -212,23 +212,23 @@ export default async function AboutPage({
                   href={GITHUB_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-3 font-mono text-sm transition-opacity hover:opacity-80"
+                  className="group flex items-center gap-3 font-brand text-sm transition-opacity hover:opacity-80"
                   style={{ color: "var(--color-text-secondary)" }}
                 >
                   <GithubIcon />
                   {t("github")}
-                  <span className="ml-auto font-mono text-xs" style={{ color: "var(--color-text-muted)" }}>↗</span>
+                  <span className="ml-auto font-brand text-xs" style={{ color: "var(--color-text-muted)" }}>↗</span>
                 </a>
                 <a
                   href={LINKEDIN_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-3 font-mono text-sm transition-opacity hover:opacity-80"
+                  className="group flex items-center gap-3 font-brand text-sm transition-opacity hover:opacity-80"
                   style={{ color: "var(--color-text-secondary)" }}
                 >
                   <LinkedinIcon />
                   {t("linkedin")}
-                  <span className="ml-auto font-mono text-xs" style={{ color: "var(--color-text-muted)" }}>↗</span>
+                  <span className="ml-auto font-brand text-xs" style={{ color: "var(--color-text-muted)" }}>↗</span>
                 </a>
               </div>
 
@@ -238,7 +238,7 @@ export default async function AboutPage({
               {/* Academic profiles */}
               <div className="flex flex-col gap-1">
                 <span
-                  className="font-mono text-[10px] uppercase tracking-widest mb-2"
+                  className="font-brand text-[10px] uppercase tracking-widest mb-2"
                   style={{ color: "var(--color-text-muted)" }}
                 >
                   academic
@@ -254,12 +254,12 @@ export default async function AboutPage({
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer me"
-                    className="flex items-center gap-3 font-mono text-sm transition-opacity hover:opacity-80"
+                    className="flex items-center gap-3 font-brand text-sm transition-opacity hover:opacity-80"
                     style={{ color: "var(--color-text-secondary)" }}
                   >
                     {icon}
                     {label}
-                    <span className="ml-auto font-mono text-xs" style={{ color: "var(--color-text-muted)" }}>↗</span>
+                    <span className="ml-auto font-brand text-xs" style={{ color: "var(--color-text-muted)" }}>↗</span>
                   </a>
                 ))}
               </div>
@@ -273,7 +273,7 @@ export default async function AboutPage({
                   <a
                     key={email}
                     href={`mailto:${email}`}
-                    className="font-mono text-xs break-all transition-opacity hover:opacity-80"
+                    className="font-brand text-xs break-all transition-opacity hover:opacity-80"
                     style={{ color: "var(--color-text-muted)" }}
                   >
                     {email}
@@ -288,7 +288,7 @@ export default async function AboutPage({
               style={{ borderColor: "var(--color-accent-green)", backgroundColor: "var(--color-accent-green-dim)" }}
             >
               <span
-                className="font-mono text-xs uppercase tracking-widest"
+                className="font-brand text-xs uppercase tracking-widest"
                 style={{ color: "var(--color-accent-green)" }}
               >
                 {t("collabHeading")}

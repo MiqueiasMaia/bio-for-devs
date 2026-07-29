@@ -34,7 +34,7 @@ export default function ChapterList() {
           className="flex flex-col gap-2 mb-12"
         >
           <span
-            className="font-mono text-xs uppercase tracking-widest"
+            className="font-brand text-xs uppercase tracking-widest"
             style={{ color: "var(--color-accent-green)" }}
           >
             // {t("heading")}
@@ -67,7 +67,7 @@ export default function ChapterList() {
                 >
                   {/* Part number */}
                   <span
-                    className="font-mono text-xs tabular-nums shrink-0"
+                    className="font-brand text-xs tabular-nums shrink-0"
                     style={{ color: "var(--color-text-muted)" }}
                   >
                     {String(part.number).padStart(2, "0")}
@@ -77,7 +77,7 @@ export default function ChapterList() {
                   <motion.span
                     animate={{ rotate: isOpen ? 90 : 0 }}
                     transition={{ duration: 0.2 }}
-                    className="font-mono text-xs shrink-0"
+                    className="font-brand text-xs shrink-0"
                     style={{ color: "var(--color-accent-green)" }}
                   >
                     ▶
@@ -85,7 +85,7 @@ export default function ChapterList() {
 
                   {/* Title */}
                   <span
-                    className="font-mono text-sm font-bold flex-1 text-left"
+                    className="font-brand text-sm font-bold flex-1 text-left"
                     style={{ color: "var(--color-text-primary)" }}
                   >
                     {partTitle}
@@ -93,7 +93,7 @@ export default function ChapterList() {
 
                   {/* Chapter count */}
                   <span
-                    className="font-mono text-xs shrink-0 hidden sm:block"
+                    className="font-brand text-xs shrink-0 hidden sm:block"
                     style={{ color: "var(--color-text-muted)" }}
                   >
                     {t("chaptersCount", { count: part.chapters.length })}
@@ -135,7 +135,7 @@ export default function ChapterList() {
                             >
                               {/* Chapter number */}
                               <span
-                                className="font-mono text-xs tabular-nums shrink-0 w-8"
+                                className="font-brand text-xs tabular-nums shrink-0 w-8"
                                 style={{ color: "var(--color-text-muted)" }}
                               >
                                 {chapter.number}
@@ -160,7 +160,7 @@ export default function ChapterList() {
                               {/* Code badge */}
                               {chapter.hasCode && (
                                 <span
-                                  className="font-mono text-[10px] uppercase tracking-wider border px-1.5 py-0.5 shrink-0 hidden sm:block"
+                                  className="font-brand text-[10px] uppercase tracking-wider border px-1.5 py-0.5 shrink-0 hidden sm:block"
                                   style={{
                                     color: "var(--color-accent-cyan)",
                                     borderColor: "var(--color-accent-cyan-dim)",
@@ -174,7 +174,7 @@ export default function ChapterList() {
 
                               {/* Read time */}
                               <span
-                                className="font-mono text-xs shrink-0 hidden md:block"
+                                className="font-brand text-xs shrink-0 hidden md:block"
                                 style={{ color: "var(--color-text-muted)" }}
                               >
                                 {chapter.estimatedMinutes}m

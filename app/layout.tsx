@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { JetBrains_Mono } from "next/font/google";
+import { Stack_Sans_Text } from "next/font/google";
 import { BASE_URL } from "@/lib/seo";
 import "./globals.css";
 
@@ -12,6 +13,15 @@ const inter = Inter({
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
+});
+
+// Brand wordmark and headings only — a bold professional sans, replacing
+// the old monospace "terminal" treatment (JetBrains Mono stays loaded above
+// for genuine code blocks).
+const stackSansText = Stack_Sans_Text({
+  variable: "--font-brand",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -84,7 +94,7 @@ export default function RootLayout({
   return (
     <html
       suppressHydrationWarning
-      className={`${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${inter.variable} ${jetbrainsMono.variable} ${stackSansText.variable}`}
     >
       <head>
         <script

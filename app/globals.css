@@ -66,6 +66,7 @@
 
   --font-body: var(--font-inter, "Inter", sans-serif);
   --font-mono: var(--font-mono, "JetBrains Mono", monospace);
+  --font-brand: var(--font-brand, "Stack Sans Text", "Inter", sans-serif);
 
   --radius: var(--radius);
   --radius-lg: var(--radius-lg);
@@ -82,9 +83,9 @@ body {
   font-family: var(--font-body);
 }
 
-/* Monospace headings */
+/* Bold brand-sans headings */
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-mono);
+  font-family: var(--font-brand);
   letter-spacing: -0.02em;
 }
 
@@ -127,7 +128,7 @@ h1, h2, h3, h4, h5, h6 {
 .prose h3,
 .prose h4 {
   color: var(--color-text-primary);
-  font-family: var(--font-mono);
+  font-family: var(--font-brand);
 }
 
 .prose h2 {

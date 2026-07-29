@@ -71,7 +71,7 @@ export default function Hero() {
           {/* Title */}
           <motion.div variants={FADE_UP} className="flex flex-col gap-3">
             <h1
-              className="font-mono text-5xl font-bold leading-none tracking-tight md:text-7xl"
+              className="font-brand text-5xl font-bold leading-none tracking-tight md:text-7xl"
               style={{ color: "var(--color-text-primary)" }}
             >
               {t("title")}
@@ -79,7 +79,7 @@ export default function Hero() {
                 _
               </span>
             </h1>
-            <p className="font-mono text-lg md:text-2xl" style={{ color: "var(--color-accent-green)" }}>
+            <p className="font-brand text-lg md:text-2xl" style={{ color: "var(--color-accent-green)" }}>
               {t("tagline")}
             </p>
           </motion.div>
@@ -97,7 +97,7 @@ export default function Hero() {
           <motion.div variants={FADE_UP} className="flex flex-wrap gap-3">
             <Link
               href={`/chapters/${firstSlug}`}
-              className="font-mono text-sm font-bold px-6 py-3 border transition-all hover:opacity-80 active:scale-95"
+              className="font-brand text-sm font-bold px-6 py-3 border transition-all hover:opacity-80 active:scale-95"
               style={{
                 color: "var(--color-background)",
                 backgroundColor: "var(--color-accent-green)",
@@ -108,7 +108,7 @@ export default function Hero() {
             </Link>
             <Link
               href="/chapters"
-              className="font-mono text-sm px-6 py-3 border transition-all hover:opacity-80"
+              className="font-brand text-sm px-6 py-3 border transition-all hover:opacity-80"
               style={{
                 color: "var(--color-text-secondary)",
                 borderColor: "var(--color-border-bright)",
@@ -127,13 +127,13 @@ export default function Hero() {
             ].map((stat) => (
               <div key={stat.label} className="flex items-baseline gap-1.5">
                 <span
-                  className="font-mono text-xl font-bold"
+                  className="font-brand text-xl font-bold"
                   style={{ color: "var(--color-accent-green)" }}
                 >
                   {stat.value}
                 </span>
                 <span
-                  className="font-mono text-xs uppercase tracking-widest"
+                  className="font-brand text-xs uppercase tracking-widest"
                   style={{ color: "var(--color-text-muted)" }}
                 >
                   {stat.label}
@@ -168,7 +168,7 @@ export default function Hero() {
         className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
       >
         <span
-          className="font-mono text-xs uppercase tracking-widest"
+          className="font-brand text-xs uppercase tracking-widest"
           style={{ color: "var(--color-text-muted)" }}
         >
           scroll

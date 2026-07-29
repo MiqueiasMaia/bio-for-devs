@@ -7,7 +7,7 @@ interface DecoderProps {
 export default function Decoder({ bio, dev, title }: DecoderProps) {
   return (
     <div
-      className="my-8 border font-mono text-sm"
+      className="my-8 border font-brand text-sm"
       style={{ borderColor: "var(--color-border-bright)" }}
     >
       {/* Header */}

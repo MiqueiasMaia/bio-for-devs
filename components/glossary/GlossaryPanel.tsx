@@ -37,7 +37,7 @@ export default function GlossaryPanel() {
         type="button"
         onClick={() => setOpenMobile((value) => !value)}
         aria-expanded={openMobile}
-        className="fixed bottom-4 right-4 z-[75] border px-3 py-2 font-mono text-xs uppercase tracking-widest lg:hidden"
+        className="fixed bottom-4 right-4 z-[75] border px-3 py-2 font-brand text-xs uppercase tracking-widest lg:hidden"
         style={{
           backgroundColor: "var(--color-background)",
           borderColor: "var(--color-border-bright)",
@@ -57,7 +57,7 @@ export default function GlossaryPanel() {
         >
           <div className="mb-3 flex items-center justify-between">
             <p
-              className="font-mono text-xs uppercase tracking-widest"
+              className="font-brand text-xs uppercase tracking-widest"
               style={{ color: "var(--color-text-muted)" }}
             >
               {labels.title}
@@ -65,7 +65,7 @@ export default function GlossaryPanel() {
             <button
               type="button"
               onClick={() => setOpenMobile(false)}
-              className="font-mono text-xs uppercase"
+              className="font-brand text-xs uppercase"
               style={{ color: "var(--color-text-muted)" }}
             >
               {labels.close}
@@ -103,7 +103,7 @@ function PanelContent({
   return (
     <div className="space-y-4">
       <p
-        className="font-mono text-xs uppercase tracking-widest"
+        className="font-brand text-xs uppercase tracking-widest"
         style={{ color: "var(--color-text-muted)" }}
       >
         {labels.chapterTerms}
@@ -117,7 +117,7 @@ function PanelContent({
               key={entry.id}
               type="button"
               onClick={() => onSelect(entry.id)}
-              className="flex w-full items-center justify-between border-b px-3 py-2 text-left font-mono text-xs"
+              className="flex w-full items-center justify-between border-b px-3 py-2 text-left font-brand text-xs"
               style={{
                 borderColor: "var(--color-border)",
                 color: selected ? "var(--color-accent-green)" : "var(--color-text-secondary)",
@@ -136,7 +136,7 @@ function PanelContent({
       {activeEntry && (
         <div className="space-y-3 border p-3" style={{ borderColor: "var(--color-border)" }}>
           <p
-            className="font-mono text-xs uppercase tracking-widest"
+            className="font-brand text-xs uppercase tracking-widest"
             style={{ color: "var(--color-accent-green)" }}
           >
             {activeEntry.label}
@@ -160,7 +160,7 @@ function PanelSection({
   return (
     <div>
       <p
-        className="mb-1 font-mono text-[10px] uppercase tracking-widest"
+        className="mb-1 font-brand text-[10px] uppercase tracking-widest"
         style={{ color: "var(--color-text-muted)" }}
       >
         {label}

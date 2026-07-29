@@ -26,7 +26,7 @@ export default function Navbar() {
         {/* Logo */}
         <Link
           href="/"
-          className="font-mono text-sm font-bold tracking-tight transition-colors"
+          className="font-brand text-sm font-bold tracking-tight transition-colors"
           style={{ color: "var(--color-accent-green)" }}
         >
           bio-for-devs
@@ -42,21 +42,21 @@ export default function Navbar() {
         <div className="hidden items-center gap-6 md:flex">
           <Link
             href="/chapters"
-            className="font-mono text-xs uppercase tracking-widest transition-colors hover:opacity-100"
+            className="font-brand text-xs uppercase tracking-widest transition-colors hover:opacity-100"
             style={{ color: "var(--color-text-muted)" }}
           >
             {t("chapters")}
           </Link>
           <Link
             href="/labs"
-            className="font-mono text-xs uppercase tracking-widest transition-colors hover:opacity-100"
+            className="font-brand text-xs uppercase tracking-widest transition-colors hover:opacity-100"
             style={{ color: "var(--color-text-muted)" }}
           >
             {t("labs")}
           </Link>
           <Link
             href="/about"
-            className="font-mono text-xs uppercase tracking-widest transition-colors"
+            className="font-brand text-xs uppercase tracking-widest transition-colors"
             style={{ color: "var(--color-text-muted)" }}
           >
             {t("about")}
@@ -66,7 +66,7 @@ export default function Navbar() {
           <Link
             href={pathname}
             locale={otherLocale}
-            className="font-mono text-xs uppercase tracking-widest border px-2 py-1 transition-colors"
+            className="font-brand text-xs uppercase tracking-widest border px-2 py-1 transition-colors"
             style={{
               color: "var(--color-text-muted)",
               borderColor: "var(--color-border-bright)",
@@ -88,7 +88,7 @@ export default function Navbar() {
           {/* CTA */}
           <Link
             href="/chapters"
-            className="font-mono text-xs font-bold px-4 py-2 border transition-all hover:opacity-80"
+            className="font-brand text-xs font-bold px-4 py-2 border transition-all hover:opacity-80"
             style={{
               color: "var(--color-background)",
               backgroundColor: "var(--color-accent-green)",
@@ -160,7 +160,7 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="border-b py-3 font-mono text-xs uppercase tracking-widest"
+                className="border-b py-3 font-brand text-xs uppercase tracking-widest"
                 style={{
                   color: "var(--color-text-muted)",
                   borderColor: "var(--color-border)",
@@ -173,7 +173,7 @@ export default function Navbar() {
               <Link
                 href={pathname}
                 locale={otherLocale}
-                className="font-mono text-xs uppercase tracking-widest"
+                className="font-brand text-xs uppercase tracking-widest"
                 style={{ color: "var(--color-text-muted)" }}
               >
                 {t("switchLanguage")}
@@ -181,7 +181,7 @@ export default function Navbar() {
               <Link
                 href="/chapters"
                 onClick={() => setMenuOpen(false)}
-                className="font-mono text-xs font-bold px-4 py-2"
+                className="font-brand text-xs font-bold px-4 py-2"
                 style={{
                   color: "var(--color-background)",
                   backgroundColor: "var(--color-accent-green)",

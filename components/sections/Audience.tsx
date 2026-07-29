@@ -49,7 +49,7 @@ export default function Audience() {
           className="flex flex-col gap-2 mb-12"
         >
           <span
-            className="font-mono text-xs uppercase tracking-widest"
+            className="font-brand text-xs uppercase tracking-widest"
             style={{ color: "var(--color-accent-green)" }}
           >
             // {t("heading")}
@@ -100,7 +100,7 @@ export default function Audience() {
               {/* Content */}
               <div className="flex flex-col gap-1.5">
                 <h3
-                  className="font-mono text-sm font-bold"
+                  className="font-brand text-sm font-bold"
                   style={{ color: `var(${accentVar})` }}
                 >
                   {t(`${key}.title` as Parameters<typeof t>[0])}

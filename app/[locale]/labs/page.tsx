@@ -62,13 +62,13 @@ export default async function LabsPage({
         {/* Header */}
         <div className="mb-16">
           <p
-            className="mb-3 font-mono text-xs uppercase tracking-widest"
+            className="mb-3 font-brand text-xs uppercase tracking-widest"
             style={{ color: "var(--color-accent-green)" }}
           >
             {t("eyebrow")}
           </p>
           <h1
-            className="mb-4 font-mono text-3xl font-bold tracking-tight md:text-4xl"
+            className="mb-4 font-brand text-3xl font-bold tracking-tight md:text-4xl"
             style={{ color: "var(--color-text-primary)" }}
           >
             {t("heading")}
@@ -82,7 +82,7 @@ export default async function LabsPage({
 
           {/* Meta row */}
           <div
-            className="mt-6 flex flex-wrap gap-6 border-t pt-6 font-mono text-xs uppercase tracking-widest"
+            className="mt-6 flex flex-wrap gap-6 border-t pt-6 font-brand text-xs uppercase tracking-widest"
             style={{
               borderColor: "var(--color-border)",
               color: "var(--color-text-muted)",
@@ -109,7 +109,7 @@ export default async function LabsPage({
                 style={{ borderColor: "var(--color-border)" }}
               >
                 <span
-                  className="font-mono text-xs uppercase tracking-widest"
+                  className="font-brand text-xs uppercase tracking-widest"
                   style={{ color: "var(--color-text-muted)" }}
                 >
                   {t("part")} {part.number}
@@ -130,20 +130,20 @@ export default async function LabsPage({
                   >
                     <div className="flex items-start gap-4">
                       <span
-                        className="mt-0.5 shrink-0 font-mono text-xs"
+                        className="mt-0.5 shrink-0 font-brand text-xs"
                         style={{ color: "var(--color-text-muted)" }}
                       >
                         {chapter.number}
                       </span>
                       <div>
                         <p
-                          className="font-mono text-sm font-medium transition-colors group-hover:opacity-80"
+                          className="font-brand text-sm font-medium transition-colors group-hover:opacity-80"
                           style={{ color: "var(--color-text-primary)" }}
                         >
                           {isEn ? chapter.titleEn : chapter.titlePt}
                         </p>
                         <p
-                          className="mt-1 font-mono text-xs uppercase tracking-widest"
+                          className="mt-1 font-brand text-xs uppercase tracking-widest"
                           style={{ color: "var(--color-accent-green)" }}
                         >
                           {t("labAvailable")}
@@ -152,7 +152,7 @@ export default async function LabsPage({
                     </div>
 
                     <span
-                      className="mt-0.5 shrink-0 font-mono text-xs uppercase tracking-widest transition-opacity group-hover:opacity-100"
+                      className="mt-0.5 shrink-0 font-brand text-xs uppercase tracking-widest transition-opacity group-hover:opacity-100"
                       style={{ color: "var(--color-text-muted)", opacity: 0.4 }}
                     >
                       {t("open")} →

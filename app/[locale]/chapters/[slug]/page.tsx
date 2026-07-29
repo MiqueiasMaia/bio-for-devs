@@ -113,21 +113,21 @@ export default async function ChapterPage({ params }: Props) {
               <div className="min-w-0 flex-1">
               <div className="mb-3 flex flex-wrap items-center gap-3">
                 <span
-                  className="font-mono text-xs uppercase tracking-widest"
+                  className="font-brand text-xs uppercase tracking-widest"
                   style={{ color: "var(--color-accent-green)" }}
                 >
                   {t("part")} {meta.part.number}
                 </span>
                 <span style={{ color: "var(--color-border-bright)" }}>·</span>
                 <span
-                  className="font-mono text-xs"
+                  className="font-brand text-xs"
                   style={{ color: "var(--color-text-muted)" }}
                 >
                   {meta.chapter.number}
                 </span>
                 <span style={{ color: "var(--color-border-bright)" }}>·</span>
                 <span
-                  className="font-mono text-xs"
+                  className="font-brand text-xs"
                   style={{ color: "var(--color-text-muted)" }}
                 >
                   {frontmatter.estimatedMinutes} {t("estimatedRead")}
@@ -135,7 +135,7 @@ export default async function ChapterPage({ params }: Props) {
               </div>
 
               <h1
-                className="font-mono text-3xl font-bold leading-tight tracking-tight md:text-4xl"
+                className="font-brand text-3xl font-bold leading-tight tracking-tight md:text-4xl"
                 style={{ color: "var(--color-text-primary)" }}
               >
                 {frontmatter.title}
@@ -155,7 +155,7 @@ export default async function ChapterPage({ params }: Props) {
                   {frontmatter.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="font-mono text-[10px] uppercase tracking-wider border px-2 py-0.5"
+                      className="font-brand text-[10px] uppercase tracking-wider border px-2 py-0.5"
                       style={{
                         color: "var(--color-text-muted)",
                         borderColor: "var(--color-border-bright)",

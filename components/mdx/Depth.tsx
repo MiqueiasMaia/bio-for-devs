@@ -12,7 +12,7 @@ export default function Depth({ title, children }: DepthProps) {
 
   return (
     <div
-      className="my-6 border font-mono text-sm"
+      className="my-6 border font-brand text-sm"
       style={{ borderColor: "var(--color-border)" }}
     >
       <button

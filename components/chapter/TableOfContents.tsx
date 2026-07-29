@@ -38,7 +38,7 @@ export default function TableOfContents({ headings, label }: Props) {
   return (
     <nav aria-label={label}>
       <p
-        className="mb-4 font-mono text-xs uppercase tracking-widest"
+        className="mb-4 font-brand text-xs uppercase tracking-widest"
         style={{ color: "var(--color-text-muted)" }}
       >
         {label}
@@ -50,7 +50,7 @@ export default function TableOfContents({ headings, label }: Props) {
             <li key={h.id} style={{ paddingLeft: h.level === 2 ? 0 : "0.75rem" }}>
               <a
                 href={`#${h.id}`}
-                className="block border-l py-1.5 pl-3 font-mono text-xs transition-all"
+                className="block border-l py-1.5 pl-3 font-brand text-xs transition-all"
                 style={{
                   borderColor: isActive
                     ? "var(--color-accent-green)"

@@ -76,7 +76,7 @@ export default function GlossaryTerm({ entry, children }: GlossaryTermProps) {
           }}
         >
           <span
-            className="font-mono text-xs font-bold uppercase tracking-widest"
+            className="font-brand text-xs font-bold uppercase tracking-widest"
             style={{ color: "var(--color-accent-green)" }}
           >
             {entry.label}
@@ -107,7 +107,7 @@ function GlossaryPopoverSection({
   return (
     <span className="block">
       <span
-        className="mb-1 block font-mono text-[10px] uppercase tracking-widest"
+        className="mb-1 block font-brand text-[10px] uppercase tracking-widest"
         style={{ color: "var(--color-text-muted)" }}
       >
         {label}

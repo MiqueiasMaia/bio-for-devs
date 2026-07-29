@@ -27,7 +27,7 @@ export default function Callout({ children, type = "info", title }: CalloutProps
       }}
     >
       <div
-        className="mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-widest"
+        className="mb-2 flex items-center gap-2 font-brand text-xs uppercase tracking-widest"
         style={{ color: `var(${cfg.colorVar})` }}
       >
         <span>{cfg.icon}</span>

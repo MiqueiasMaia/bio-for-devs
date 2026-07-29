@@ -36,7 +36,7 @@ export function getMdxComponents(locale: string) {
   h2: ({ children, id, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h2
       id={id}
-      className="font-mono text-xl font-bold mt-12 mb-4 pb-3 border-b"
+      className="font-brand text-xl font-bold mt-12 mb-4 pb-3 border-b"
       style={{
         color: "var(--color-text-primary)",
         borderColor: "var(--color-border)",
@@ -50,7 +50,7 @@ export function getMdxComponents(locale: string) {
   h3: ({ children, id, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h3
       id={id}
-      className="font-mono text-base font-bold mt-8 mb-3"
+      className="font-brand text-base font-bold mt-8 mb-3"
       style={{ color: "var(--color-accent-green)", scrollMarginTop: "5rem" }}
       {...props}
     >
@@ -60,7 +60,7 @@ export function getMdxComponents(locale: string) {
   h4: ({ children, id, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h4
       id={id}
-      className="font-mono text-sm font-bold mt-6 mb-2 uppercase tracking-wider"
+      className="font-brand text-sm font-bold mt-6 mb-2 uppercase tracking-wider"
       style={{ color: "var(--color-text-muted)", scrollMarginTop: "5rem" }}
       {...props}
     >
@@ -172,7 +172,7 @@ export function getMdxComponents(locale: string) {
   ),
   th: ({ children, ...props }: React.HTMLAttributes<HTMLTableCellElement>) => (
     <th
-      className="px-4 py-2.5 text-left font-mono text-xs uppercase tracking-wider"
+      className="px-4 py-2.5 text-left font-brand text-xs uppercase tracking-wider"
       style={{ color: "var(--color-accent-green)" }}
       {...props}
     >

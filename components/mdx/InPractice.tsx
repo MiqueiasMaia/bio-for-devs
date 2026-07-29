@@ -13,7 +13,7 @@ export default function InPractice({ children, tool }: InPracticeProps) {
       }}
     >
       <div
-        className="mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-widest"
+        className="mb-2 flex items-center gap-2 font-brand text-xs uppercase tracking-widest"
         style={{ color: "var(--color-accent-cyan)" }}
       >
         <span>{"</>"}</span>

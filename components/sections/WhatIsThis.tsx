@@ -44,7 +44,7 @@ export default function WhatIsThis() {
         >
           <motion.div variants={FADE_UP} className="flex flex-col gap-2">
             <span
-              className="font-mono text-xs uppercase tracking-widest"
+              className="font-brand text-xs uppercase tracking-widest"
               style={{ color: "var(--color-accent-green)" }}
             >
               // {t("heading")}
@@ -89,7 +89,7 @@ export default function WhatIsThis() {
                 </div>
                 <div className="flex flex-col gap-2">
                   <h3
-                    className="font-mono text-sm font-bold"
+                    className="font-brand text-sm font-bold"
                     style={{ color: "var(--color-text-primary)" }}
                   >
                     {t(`${key}Title` as "card1Title" | "card2Title" | "card3Title")}
