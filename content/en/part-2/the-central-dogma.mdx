@@ -140,7 +140,8 @@ The central dogma is most useful as a framework for asking questions:
 The power of the central dogma is not that it's a complete description — it isn't. The power is that it gives you a map of where to look when something goes wrong, and where to intervene when you want to change what a cell does.
 
 <Lab title="Transcription: DNA to RNA" code={`# Transcription reads the template strand (3' to 5') and produces mRNA (5' to 3').
-# Every T in the template becomes U in the mRNA.
+# Each template base pairs with its complement, and RNA uses U instead of T:
+# template A -> U, T -> A, G -> C, C -> G.
 
 def transcribe(template_strand):
     mapping = {"A": "U", "T": "A", "G": "C", "C": "G"}
