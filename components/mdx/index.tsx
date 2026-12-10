@@ -5,6 +5,7 @@ import Depth from "./Depth";
 import InPractice from "./InPractice";
 import Callout from "./Callout";
 import Lab from "./Lab";
+import CentralDogmaScroll from "./CentralDogmaScroll";
 import React from "react";
 
 /**
@@ -17,6 +18,7 @@ export function getMdxComponents(locale: string) {
   return {
     Analogy: (p: React.ComponentProps<typeof Analogy>) => <Analogy {...p} locale={locale} />,
     Decoder: (p: React.ComponentProps<typeof Decoder>) => <Decoder {...p} locale={locale} />,
+    CentralDogmaScroll: () => <CentralDogmaScroll locale={locale} />,
     Depth: (p: React.ComponentProps<typeof Depth>) => <Depth {...p} locale={locale} />,
     InPractice: (p: React.ComponentProps<typeof InPractice>) => <InPractice {...p} locale={locale} />,
     Callout: (p: React.ComponentProps<typeof Callout>) => <Callout {...p} locale={locale} />,
