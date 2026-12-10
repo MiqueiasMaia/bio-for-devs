@@ -53,6 +53,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     });
 
+    // Glossary
+    entries.push({
+      url: localizedUrl(locale, "/glossary"),
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
+      alternates: {
+        languages: localizedLanguages("/glossary"),
+      },
+    });
+
     // Individual chapters
     for (const part of CURRICULUM) {
       for (const chapter of part.chapters) {
