@@ -53,7 +53,7 @@ export default function OgImage() {
             marginTop: 24,
           }}
         >
-          PhD Candidate · Professor · Developer
+          PhD student · Research Scholar, UIUC · Professor
         </div>
 
         {/* Affiliation */}

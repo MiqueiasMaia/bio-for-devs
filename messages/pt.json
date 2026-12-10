@@ -109,20 +109,30 @@
   "about": {
     "heading": "Sobre",
     "name": "Manoel Miqueias Maia",
-    "role": "Doutorando · Professor · Desenvolvedor",
-    "bioHeading": "// formação",
+    "role": "Doutorando, Fiocruz · Research Scholar, UIUC · Professor, Unifor",
+    "bioHeading": "Formação",
     "bio": "Sou graduado em Sistemas de Informação e mestre em Biotecnologia em Saúde, com pesquisa voltada ao desenvolvimento e validação de dispositivos médicos e protótipos. Atualmente curso doutorado em Biociências e Biotecnologia pela Fiocruz Ceará, em co-tutela com o Instituto Carlos Chagas (Fiocruz Paraná), onde estudo aprendizado de máquina e realidade virtual aplicada à neuroreabilitação de pacientes pós-AVC. Também sou professor da graduação em Análise e Desenvolvimento de Sistemas pela Universidade de Fortaleza.",
-    "whyHeading": "// por que este site?",
+    "whyHeading": "Por que este site",
     "why": "O Bio for Devs foi criado para me ajudar a cruzar a barreira de conhecimento entre engenharia de software e bioinformática. O conteúdo é estruturado com base no livro Biologia Molecular da Célula, do Alberts, reinterpretado por analogias computacionais — a mesma abordagem que me ajudou a compreender biologia celular e molecular durante o doutorado. Se você é desenvolvedor entrando na biologia, este é o recurso que gostaria de ter encontrado.",
-    "referenceHeading": "// referência bibliográfica",
+    "referenceHeading": "Referência",
     "reference": "ALBERTS, Bruce et al. Biologia molecular da célula. 6. ed. Porto Alegre: Artmed, 2017.",
-    "stackHeading": "// feito com",
+    "stackHeading": "Feito com",
     "stack": "Next.js 16, MDX, Python, pydeseq2, MNE-Python, Biopython.",
     "contactHeading": "// contato",
     "github": "GitHub",
     "linkedin": "LinkedIn",
-    "collabHeading": "// colaborações",
-    "collab": "Estou disponível para colaborações acadêmicas envolvendo os temas abordados neste site — bioinformática, biologia computacional, neurociência, bioestatística e ML aplicado à biologia. Sinta-se à vontade para entrar em contato."
+    "collabHeading": "Colaboração",
+    "collab": "Estou disponível para colaborações acadêmicas envolvendo os temas abordados neste site — bioinformática, biologia computacional, neurociência, bioestatística e ML aplicado à biologia. Sinta-se à vontade para entrar em contato.",
+    "eyebrow": "Sobre o autor",
+    "nameA": "Manoel Miqueias",
+    "nameB": "Maia",
+    "profilesHeading": "Perfis acadêmicos",
+    "collabCta": "Propor uma colaboração",
+    "portraitAlt": "Retrato de Manoel Miqueias Maia",
+    "profiles": {
+      "scholar": "Publicações e citações",
+      "lattes": "Currículo CNPq"
+    }
   },
   "notFound": {
     "title": "Página não encontrada",
