@@ -281,3 +281,9 @@ body {
   }
   .chapter-prose > .wide { max-width: none; clear: both; }
 }
+
+/* ─── Mol* figure (ProteinViewer) ─────────────────────────────────────── */
+.molstar-figure .msp-plugin { background: transparent !important; }
+.molstar-figure .msp-layout-standard { border: 0 !important; }
+.molstar-figure .msp-viewport-top-left-controls,
+.molstar-figure .msp-viewport-controls { display: none !important; }
