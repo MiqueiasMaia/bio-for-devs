@@ -11,7 +11,7 @@ interface CodeBlockProps {
 export default function CodeBlock({ children, filename, language, className }: CodeBlockProps) {
   const lang = language ?? (className?.replace("language-", "") || "");
   return (
-    <figure className="my-7 overflow-hidden rounded-2xl" style={{ backgroundColor: "#0E1B30" }}>
+    <figure className="my-7 overflow-hidden rounded-2xl" style={{ backgroundColor: "var(--color-code)" }}>
       {(filename || lang) && (
         <figcaption className="flex items-center justify-between px-5 pt-3 text-[13px] font-semibold" style={{ color: "rgba(243, 244, 246, 0.6)" }}>
           <span>{filename ?? lang}</span>

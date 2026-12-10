@@ -242,7 +242,7 @@ export default function CentralDogmaScroll({ locale = "en" }: { locale?: string 
         </div>
         <pre
           className="mt-3 overflow-x-auto rounded-2xl px-5 py-4 text-[13px] leading-relaxed lg:mt-0 lg:text-[15px]"
-          style={{ backgroundColor: "#0E1B30", color: "#B4BBC6", fontFamily: "var(--font-code)" }}
+          style={{ backgroundColor: "var(--color-code)", color: "#B4BBC6", fontFamily: "var(--font-code)" }}
           aria-label="Code"
         >
           {t.code.map(([line, comment], i) => (
