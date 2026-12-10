@@ -7,6 +7,7 @@ import Callout from "./Callout";
 import Lab from "./Lab";
 import CentralDogmaScroll from "./CentralDogmaScroll";
 import ProteinViewer from "./ProteinViewer";
+import NeuronScroll from "./NeuronScroll";
 import SplicingScroll from "./SplicingScroll";
 import SignalingScroll from "./SignalingScroll";
 import ReplicationScroll from "./ReplicationScroll";
@@ -24,6 +25,7 @@ export function getMdxComponents(locale: string) {
     Decoder: (p: React.ComponentProps<typeof Decoder>) => <Decoder {...p} locale={locale} />,
     CentralDogmaScroll: () => <CentralDogmaScroll locale={locale} />,
     ProteinViewer: () => <ProteinViewer locale={locale} />,
+    NeuronScroll: () => <NeuronScroll locale={locale} />,
     SplicingScroll: () => <SplicingScroll locale={locale} />,
     SignalingScroll: () => <SignalingScroll locale={locale} />,
     ReplicationScroll: () => <ReplicationScroll locale={locale} />,

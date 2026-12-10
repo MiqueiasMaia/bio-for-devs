@@ -150,7 +150,7 @@ export default function SignalingScroll({ locale = "en" }: { locale?: string }) 
               strokeDasharray={1}
               stroke={BRICK}
               strokeWidth={2.5}
-              strokeLinecap="round"
+              strokeLinecap="butt"
             />
           );
         }),
