@@ -34,6 +34,8 @@
   --color-danger: #B42318;
   --color-info: #24508F;
 
+  --color-footer: #13294B;
+
   --radius: 10px;
   --radius-lg: 16px;
 }
@@ -67,6 +69,8 @@
   --color-warning-bg: #3A2E12;
   --color-danger: #F38B7E;
   --color-info: #9DBCE8;
+
+  --color-footer: #081224;
 }
 
 /* ─── Tailwind v4 Theme Extension ────────────────────────────────────── */
@@ -97,6 +101,7 @@
   --color-brand: var(--color-brand);
   --color-brand-ink: var(--color-brand-ink);
   --color-brand-dim: var(--color-brand-dim);
+  --color-footer: var(--color-footer);
 
   --font-body: var(--font-sans, "Source Sans 3", system-ui, sans-serif);
   --font-mono: var(--font-code, "Source Code Pro", monospace);

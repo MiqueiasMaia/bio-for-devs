@@ -53,7 +53,7 @@ export default async function ChaptersPage({
   return (
     <>
       <Navbar />
-      <div className="pt-14">
+      <div className="pt-16">
         <div
           className="border-b py-12 px-4 md:px-6"
           style={{ borderColor: "var(--color-border)" }}
