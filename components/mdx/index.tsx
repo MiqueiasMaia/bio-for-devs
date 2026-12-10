@@ -7,6 +7,7 @@ import Callout from "./Callout";
 import Lab from "./Lab";
 import CentralDogmaScroll from "./CentralDogmaScroll";
 import ProteinViewer from "./ProteinViewer";
+import MapScroll from "./MapScroll";
 import EvolutionPlayground from "./EvolutionPlayground";
 import MutationPlayground from "./MutationPlayground";
 import DnaViewer from "./DnaViewer";
@@ -30,6 +31,7 @@ export function getMdxComponents(locale: string) {
     Decoder: (p: React.ComponentProps<typeof Decoder>) => <Decoder {...p} locale={locale} />,
     CentralDogmaScroll: () => <CentralDogmaScroll locale={locale} />,
     ProteinViewer: () => <ProteinViewer locale={locale} />,
+    MapScroll: () => <MapScroll locale={locale} />,
     EvolutionPlayground: () => <EvolutionPlayground locale={locale} />,
     MutationPlayground: () => <MutationPlayground locale={locale} />,
     DnaViewer: () => <DnaViewer locale={locale} />,
