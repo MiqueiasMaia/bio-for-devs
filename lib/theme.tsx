@@ -10,30 +10,30 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: "dark",
+  theme: "light",
   toggle: () => {},
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
     const saved = localStorage.getItem("theme") as Theme | null;
-    if (saved === "light") {
-      setTheme("light");
-      document.documentElement.classList.add("light");
+    if (saved === "dark") {
+      setTheme("dark");
+      document.documentElement.classList.add("dark");
     }
   }, []);
 
   function toggle() {
     setTheme((prev) => {
       const next = prev === "dark" ? "light" : "dark";
-      if (next === "light") {
-        document.documentElement.classList.add("light");
-        localStorage.setItem("theme", "light");
-      } else {
-        document.documentElement.classList.remove("light");
+      if (next === "dark") {
+        document.documentElement.classList.add("dark");
         localStorage.setItem("theme", "dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+        localStorage.setItem("theme", "light");
       }
       return next;
     });

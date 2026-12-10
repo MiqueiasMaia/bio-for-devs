@@ -1,27 +1,26 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import { JetBrains_Mono } from "next/font/google";
-import { Stack_Sans_Text } from "next/font/google";
+import { Source_Sans_3, Source_Code_Pro, Stack_Sans_Text } from "next/font/google";
 import { BASE_URL } from "@/lib/seo";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+// Biofor visual language: Source Sans 3 for text and headings, Source Code Pro
+// for code only, and Stack Sans Text for the "Bio for Devs" wordmark alone.
+const sourceSans = Source_Sans_3({
+  variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["400", "600", "700", "900"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
+const sourceCode = Source_Code_Pro({
+  variable: "--font-code",
   subsets: ["latin"],
+  weight: ["400", "600"],
 });
 
-// Brand wordmark and headings only — a bold professional sans, replacing
-// the old monospace "terminal" treatment (JetBrains Mono stays loaded above
-// for genuine code blocks).
 const stackSansText = Stack_Sans_Text({
-  variable: "--font-brand",
+  variable: "--font-wordmark-face",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["700"],
 });
 
 export const metadata: Metadata = {
@@ -94,12 +93,12 @@ export default function RootLayout({
   return (
     <html
       suppressHydrationWarning
-      className={`${inter.variable} ${jetbrainsMono.variable} ${stackSansText.variable}`}
+      className={`${sourceSans.variable} ${sourceCode.variable} ${stackSansText.variable}`}
     >
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch(e){}`,
+            __html: `try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}`,
           }}
         />
         <script

@@ -1,15 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="4" fill="#0a0a0a"/>
-  <!-- Rungs -->
-  <line x1="8" y1="4" x2="24" y2="4" stroke="#00ff9d" stroke-width="1.5" stroke-linecap="round" opacity="0.75"/>
-  <line x1="11" y1="8" x2="21" y2="8" stroke="#00ff9d" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
-  <line x1="8" y1="16" x2="24" y2="16" stroke="#00ff9d" stroke-width="1.5" stroke-linecap="round" opacity="0.75"/>
-  <line x1="11" y1="24" x2="21" y2="24" stroke="#00ff9d" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
-  <line x1="8" y1="28" x2="24" y2="28" stroke="#00ff9d" stroke-width="1.5" stroke-linecap="round" opacity="0.75"/>
-  <!-- Strand 2 (back) -->
-  <path d="M 24,4 C 24,9 8,13 8,16 C 8,19 24,23 24,28"
-        fill="none" stroke="#00ff9d" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
-  <!-- Strand 1 (front) -->
-  <path d="M 8,4 C 8,9 24,13 24,16 C 24,19 8,23 8,28"
-        fill="none" stroke="#00ff9d" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Bio for Devs mark, on the Biofor 32-unit grid: faint axes, a faint strand,
+       a full strand and two brick end points. -->
+  <rect width="32" height="32" rx="7" fill="#13294B"/>
+  <g transform="translate(3.2 3.2) scale(0.8)" fill="none" stroke="#ffffff" stroke-linecap="round">
+    <path d="M4.5 4V27.5H28" stroke-width="1.5" opacity="0.5"/>
+    <path d="M6 8C11 8 11 24 16 24S21 8 26 8" stroke-width="2.5" opacity="0.4"/>
+    <path d="M6 24C11 24 11 8 16 8S21 24 26 24" stroke-width="2.5"/>
+    <circle cx="6" cy="24" r="2" fill="#D64A1E" stroke="none"/>
+    <circle cx="26" cy="24" r="2" fill="#D64A1E" stroke="none"/>
+  </g>
 </svg>

@@ -1,46 +1,72 @@
 @import "tailwindcss";
 
 /* ─── Design Tokens ──────────────────────────────────────────────────── */
+/* Biofor visual language: navy and brick on cool grey, light by default.
+   accent-green keeps its name for compatibility; it is now the action blue
+   (links, focus, highlighted text). Brick (--color-brand) is for graphics and
+   large type; --color-brand-ink is the brick that is safe for small text. */
 :root {
-  --color-background: #0a0a0a;
-  --color-surface: #111111;
-  --color-surface-hover: #1a1a1a;
-  --color-border: #1f1f1f;
-  --color-border-bright: #2e2e2e;
+  --color-background: #F3F4F6;
+  --color-surface: #FFFFFF;
+  --color-surface-hover: #EAF0F8;
+  --color-border: #DCE0E6;
+  --color-border-bright: #C9D0DA;
 
-  --color-text-primary: #e8e8e8;
-  --color-text-secondary: #b0b0b0;
-  --color-text-muted: #888888;
+  --color-text-primary: #131C2B;
+  --color-text-secondary: #39424F;
+  --color-text-muted: #646E7D;
 
-  --color-accent-green: #00ff9d;
-  --color-accent-green-dim: rgba(0, 255, 157, 0.12);
-  --color-accent-cyan: #00b4d8;
-  --color-accent-cyan-dim: rgba(0, 180, 216, 0.12);
+  --color-primary: #13294B;
+  --color-primary-hover: #1C365F;
+  --color-on-primary: #FFFFFF;
 
-  --color-warning: #f59e0b;
-  --color-danger: #ef4444;
-  --color-info: #3b82f6;
+  --color-brand: #D64A1E;
+  --color-brand-ink: #B23A12;
+  --color-brand-dim: rgba(214, 74, 30, 0.10);
 
-  --radius: 4px;
-  --radius-lg: 6px;
+  --color-accent-green: #24508F;
+  --color-accent-green-dim: rgba(36, 80, 143, 0.10);
+  --color-accent-cyan: #13294B;
+  --color-accent-cyan-dim: rgba(19, 41, 75, 0.08);
+
+  --color-warning: #8A5A00;
+  --color-warning-bg: #FBF3DC;
+  --color-danger: #B42318;
+  --color-info: #24508F;
+
+  --radius: 10px;
+  --radius-lg: 16px;
 }
 
-/* Light mode override */
-.light {
-  --color-background: #f8f8f8;
-  --color-surface: #ffffff;
-  --color-surface-hover: #f0f0f0;
-  --color-border: #e2e2e2;
-  --color-border-bright: #d0d0d0;
+/* Dark mode: the same language at night, on deep navy */
+.dark {
+  --color-background: #0E1B30;
+  --color-surface: #13294B;
+  --color-surface-hover: #1C365F;
+  --color-border: #24406B;
+  --color-border-bright: #2E4C7A;
 
-  --color-text-primary: #111111;
-  --color-text-secondary: #444444;
-  --color-text-muted: #666666;
+  --color-text-primary: #F3F4F6;
+  --color-text-secondary: #C9D1DC;
+  --color-text-muted: #A3AEBD;
 
-  --color-accent-green: #009b5e;
-  --color-accent-green-dim: rgba(0, 155, 94, 0.10);
-  --color-accent-cyan: #0077a8;
-  --color-accent-cyan-dim: rgba(0, 119, 168, 0.10);
+  --color-primary: #DCE4F0;
+  --color-primary-hover: #FFFFFF;
+  --color-on-primary: #0E1B30;
+
+  --color-brand: #E8683A;
+  --color-brand-ink: #F08A62;
+  --color-brand-dim: rgba(232, 104, 58, 0.16);
+
+  --color-accent-green: #9DBCE8;
+  --color-accent-green-dim: rgba(157, 188, 232, 0.14);
+  --color-accent-cyan: #B7C8E2;
+  --color-accent-cyan-dim: rgba(183, 200, 226, 0.12);
+
+  --color-warning: #F2C46B;
+  --color-warning-bg: #3A2E12;
+  --color-danger: #F38B7E;
+  --color-info: #9DBCE8;
 }
 
 /* ─── Tailwind v4 Theme Extension ────────────────────────────────────── */
@@ -61,12 +87,21 @@
   --color-accent-cyan-dim: var(--color-accent-cyan-dim);
 
   --color-warning: var(--color-warning);
+  --color-warning-bg: var(--color-warning-bg);
   --color-danger: var(--color-danger);
   --color-info: var(--color-info);
 
-  --font-body: var(--font-inter, "Inter", sans-serif);
-  --font-mono: var(--font-mono, "JetBrains Mono", monospace);
-  --font-brand: var(--font-brand, "Stack Sans Text", "Inter", sans-serif);
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-on-primary: var(--color-on-primary);
+  --color-brand: var(--color-brand);
+  --color-brand-ink: var(--color-brand-ink);
+  --color-brand-dim: var(--color-brand-dim);
+
+  --font-body: var(--font-sans, "Source Sans 3", system-ui, sans-serif);
+  --font-mono: var(--font-code, "Source Code Pro", monospace);
+  --font-brand: var(--font-sans, "Source Sans 3", system-ui, sans-serif);
+  --font-wordmark: var(--font-wordmark-face, "Stack Sans Text", "Source Sans 3", sans-serif);
 
   --radius: var(--radius);
   --radius-lg: var(--radius-lg);
@@ -86,13 +121,19 @@ body {
 /* Bold brand-sans headings */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-brand);
+  font-weight: 700;
   letter-spacing: -0.02em;
+}
+
+/* Numbers line up in tables, counters and stats */
+body {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Selection color */
 ::selection {
-  background-color: var(--color-accent-green);
-  color: #0a0a0a;
+  background-color: var(--color-brand);
+  color: #ffffff;
 }
 
 /* Scrollbar */
@@ -105,7 +146,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 ::-webkit-scrollbar-thumb {
   background: var(--color-border-bright);
-  border-radius: 3px;
+  border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-text-muted);
@@ -113,7 +154,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Focus ring */
 :focus-visible {
-  outline: 1px solid var(--color-accent-green);
+  outline: 2px solid var(--color-accent-green);
   outline-offset: 2px;
 }
 
@@ -181,7 +222,7 @@ h1, h2, h3, h4, h5, h6 {
 .prose a {
   color: var(--color-accent-green);
   text-decoration: underline;
-  text-decoration-color: rgba(0, 255, 157, 0.4);
+  text-decoration-color: color-mix(in srgb, var(--color-accent-green) 40%, transparent);
   text-underline-offset: 3px;
   transition: text-decoration-color 0.15s;
 }
