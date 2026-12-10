@@ -9,56 +9,32 @@ interface Props {
   nextLabel: string;
 }
 
+/** Previous / next chapter cards. The last chapter points back to the index. */
 export default function ChapterNav({ prev, next, locale, prevLabel, nextLabel }: Props) {
-  if (!prev && !next) return null;
+  const title = (c: Chapter) => (locale === "pt" ? c.titlePt : c.titleEn);
+  const card = "flex flex-1 flex-col gap-1 rounded-2xl px-6 py-5 transition-shadow hover:[box-shadow:0_0_0_2px_var(--color-accent-green)]";
+  const pt = locale === "pt";
 
   return (
-    <nav
-      className="mt-16 flex items-stretch justify-between gap-4 border-t pt-8"
-      style={{ borderColor: "var(--color-border)" }}
-    >
+    <nav aria-label={pt ? "Navegação entre capítulos" : "Chapter navigation"} className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-2" style={{ clear: "both" }}>
       {prev ? (
-        <Link
-          href={`/chapters/${prev.slug}`}
-          className="flex flex-1 flex-col gap-1 border border-[var(--color-border)] hover:border-[var(--color-accent-green)] p-4 transition-colors duration-150"
-        >
-          <span
-            className="font-brand text-xs uppercase tracking-widest"
-            style={{ color: "var(--color-text-muted)" }}
-          >
-            ← {prevLabel}
-          </span>
-          <span
-            className="font-brand text-sm font-bold"
-            style={{ color: "var(--color-text-primary)" }}
-          >
-            {prev.number} — {locale === "pt" ? prev.titlePt : prev.titleEn}
-          </span>
+        <Link href={`/chapters/${prev.slug}`} className={card} style={{ backgroundColor: "var(--color-surface)" }}>
+          <span className="text-sm" style={{ color: "var(--color-text-muted)" }}>← {prevLabel} · {prev.number}</span>
+          <span className="text-lg font-bold" style={{ color: "var(--color-primary)" }}>{title(prev)}</span>
         </Link>
       ) : (
-        <div className="flex-1" />
+        <div />
       )}
-
       {next ? (
-        <Link
-          href={`/chapters/${next.slug}`}
-          className="flex flex-1 flex-col items-end gap-1 border border-[var(--color-border)] hover:border-[var(--color-accent-green)] p-4 text-right transition-colors duration-150"
-        >
-          <span
-            className="font-brand text-xs uppercase tracking-widest"
-            style={{ color: "var(--color-text-muted)" }}
-          >
-            {nextLabel} →
-          </span>
-          <span
-            className="font-brand text-sm font-bold"
-            style={{ color: "var(--color-text-primary)" }}
-          >
-            {next.number} — {locale === "pt" ? next.titlePt : next.titleEn}
-          </span>
+        <Link href={`/chapters/${next.slug}`} className={`${card} md:text-right`} style={{ backgroundColor: "var(--color-surface)", boxShadow: "inset 0 0 0 2px var(--color-primary)" }}>
+          <span className="text-sm" style={{ color: "var(--color-text-muted)" }}>{nextLabel} · {next.number} →</span>
+          <span className="text-lg font-bold" style={{ color: "var(--color-primary)" }}>{title(next)}</span>
         </Link>
       ) : (
-        <div className="flex-1" />
+        <Link href="/chapters" className={`${card} md:text-right`} style={{ backgroundColor: "var(--color-surface)", boxShadow: "inset 0 0 0 2px var(--color-primary)" }}>
+          <span className="text-sm" style={{ color: "var(--color-text-muted)" }}>{pt ? "Você chegou ao fim" : "You reached the end"} →</span>
+          <span className="text-lg font-bold" style={{ color: "var(--color-primary)" }}>{pt ? "Voltar para todos os capítulos" : "Back to all chapters"}</span>
+        </Link>
       )}
     </nav>
   );

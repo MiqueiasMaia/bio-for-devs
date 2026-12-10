@@ -10,13 +10,10 @@ import { getMdxComponents } from "@/components/mdx";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ReadingProgress from "@/components/chapter/ReadingProgress";
-import TableOfContents from "@/components/chapter/TableOfContents";
 import ChapterNav from "@/components/chapter/ChapterNav";
-import ChapterViz from "@/components/chapter/ChapterViz";
-import PartVizSection from "@/components/chapter/PartVizSection";
+import ChapterDrawers from "@/components/chapter/ChapterDrawers";
 import { findGlossaryEntriesInContent } from "@/lib/glossary";
 import { GlossaryProvider } from "@/components/glossary/GlossaryProvider";
-import GlossaryPanel from "@/components/glossary/GlossaryPanel";
 import {
   BASE_URL,
   localizedAlternates,
@@ -93,6 +90,19 @@ export default async function ChapterPage({ params }: Props) {
     isPartOf: { "@id": `${BASE_URL}/#website` },
   };
 
+  const tc = await getTranslations("chapters");
+  const pt = locale === "pt";
+  const partNo = String(meta.part.number).padStart(2, "0");
+  const partTitle = tc(`parts.${meta.part.number}`);
+  const index = meta.part.chapters.findIndex((c) => c.slug === slug);
+  const labCount = (content.match(/<Lab\b/g) ?? []).length;
+  const partChapters = meta.part.chapters.map((c) => ({
+    slug: c.slug,
+    number: c.number,
+    title: pt ? c.titlePt : c.titleEn,
+    current: c.slug === slug,
+  }));
+
   return (
     <>
       <script
@@ -103,117 +113,76 @@ export default async function ChapterPage({ params }: Props) {
       <Navbar />
 
       <GlossaryProvider entries={glossaryEntries} locale={locale}>
-      <div className="mx-auto max-w-6xl px-4 pt-24 pb-16 md:px-6">
-        <div className="grid grid-cols-1 gap-16 lg:grid-cols-[1fr_280px]">
-          {/* Main content */}
-          <main className="min-w-0">
-            {/* Chapter header */}
-            <header className="mb-10 border-b pb-8" style={{ borderColor: "var(--color-border)" }}>
-              <div className="flex items-start gap-6">
-              <div className="min-w-0 flex-1">
-              <div className="mb-3 flex flex-wrap items-center gap-3">
-                <span
-                  className="font-brand text-xs uppercase tracking-widest"
-                  style={{ color: "var(--color-accent-green)" }}
-                >
-                  {t("part")} {meta.part.number}
-                </span>
-                <span style={{ color: "var(--color-border-bright)" }}>·</span>
-                <span
-                  className="font-brand text-xs"
-                  style={{ color: "var(--color-text-muted)" }}
-                >
-                  {meta.chapter.number}
-                </span>
-                <span style={{ color: "var(--color-border-bright)" }}>·</span>
-                <span
-                  className="font-brand text-xs"
-                  style={{ color: "var(--color-text-muted)" }}
-                >
-                  {frontmatter.estimatedMinutes} {t("estimatedRead")}
-                </span>
-              </div>
+        <main className="mx-auto w-full max-w-[1440px] px-5 pt-24 pb-20 md:px-10 lg:px-16">
+          <ChapterDrawers
+            partLabel={`${t("part")} ${partNo}`}
+            position={pt ? `${index + 1} de ${meta.part.chapters.length}` : `${index + 1} of ${meta.part.chapters.length}`}
+            chapters={partChapters}
+            headings={headings}
+            locale={locale}
+          />
 
-              <h1
-                className="font-brand text-3xl font-bold leading-tight tracking-tight md:text-4xl"
-                style={{ color: "var(--color-text-primary)" }}
-              >
-                {frontmatter.title}
-              </h1>
-
-              {frontmatter.description && (
-                <p
-                  className="mt-4 text-base leading-relaxed"
-                  style={{ color: "var(--color-text-muted)" }}
-                >
-                  {frontmatter.description}
-                </p>
+          <header className="mt-12 mb-14 lg:w-3/4">
+            <p className="text-[15px] font-semibold" style={{ color: "var(--color-text-muted)" }}>
+              {t("part")} {partNo} · {partTitle}
+            </p>
+            <p
+              className="mt-6 font-bold leading-none tracking-tight"
+              style={{ color: "var(--color-brand)", fontSize: "clamp(56px, 7vw, 88px)" }}
+              aria-hidden="true"
+            >
+              {meta.chapter.number}
+            </p>
+            <h1
+              className="mt-3 font-bold leading-[1.02] tracking-tight"
+              style={{ color: "var(--color-primary)", fontSize: "clamp(40px, 5.2vw, 72px)" }}
+            >
+              {frontmatter.title}
+            </h1>
+            {frontmatter.description && (
+              <p className="mt-6 max-w-[36ch] text-xl leading-snug md:text-2xl" style={{ color: "var(--color-text-secondary)" }}>
+                {frontmatter.description}
+              </p>
+            )}
+            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px]" style={{ color: "var(--color-text-muted)" }}>
+              <span>{frontmatter.estimatedMinutes} {t("estimatedRead")}</span>
+              {labCount > 0 && (
+                <span>{labCount} {labCount === 1 ? "lab" : "labs"}</span>
               )}
-
-              {frontmatter.tags && frontmatter.tags.length > 0 && (
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {frontmatter.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="font-brand text-[10px] uppercase tracking-wider border px-2 py-0.5"
-                      style={{
-                        color: "var(--color-text-muted)",
-                        borderColor: "var(--color-border-bright)",
-                      }}
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              )}
-              </div>
-              <ChapterViz part={meta.part.number} />
-              </div>
-            </header>
-
-            {/* MDX body */}
-            <article className="max-w-[68ch]">
-              <PartVizSection part={meta.part.number} slug={slug} />
-              <MDXRemote
-                source={content}
-                components={mdxComponents}
-                options={{
-                  blockJS: false,
-                  mdxOptions: {
-                    remarkPlugins: [remarkGfm],
-                    rehypePlugins: [rehypeSlug],
-                  },
-                }}
-              />
-            </article>
-
-            {/* Prev / Next */}
-            <ChapterNav
-              prev={prev}
-              next={next}
-              locale={locale}
-              prevLabel={t("previousChapter")}
-              nextLabel={t("nextChapter")}
-            />
-          </main>
-
-          {/* TOC sidebar */}
-          <aside className="hidden lg:block">
-            <div className="sticky top-20">
-              <TableOfContents
-                headings={headings}
-                label={t("tableOfContents")}
-              />
-              <div className="mt-8">
-                <GlossaryPanel />
-              </div>
+              {frontmatter.tags?.map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-full px-3 py-1 text-sm font-semibold"
+                  style={{ backgroundColor: "var(--color-surface-hover)", color: "var(--color-text-secondary)" }}
+                >
+                  {tag}
+                </span>
+              ))}
             </div>
-          </aside>
-        </div>
-      </div>
-      <div className="lg:hidden">
-        <GlossaryPanel />
-      </div>
+          </header>
+
+          <article className="chapter-prose">
+            <MDXRemote
+              source={content}
+              components={mdxComponents}
+              options={{
+                blockJS: false,
+                mdxOptions: {
+                  remarkPlugins: [remarkGfm],
+                  rehypePlugins: [rehypeSlug],
+                },
+              }}
+            />
+          </article>
+
+          <ChapterNav
+            prev={prev}
+            next={next}
+            locale={locale}
+            prevLabel={t("previousChapter")}
+            nextLabel={t("nextChapter")}
+          />
+        </main>
       </GlossaryProvider>
 
       <Footer />

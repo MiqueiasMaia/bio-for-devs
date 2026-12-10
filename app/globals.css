@@ -259,3 +259,25 @@ body {
   color: var(--color-text-primary);
   font-weight: 600;
 }
+
+/* ─── Chapter layout (Biofor design) ──────────────────────────────────── */
+/* Body text runs in 8 of 12 columns; analogies and callouts float into the
+   right 4 columns as side notes; labs, decoders and code run full width.
+   Below 1024px everything stacks in one column. */
+.chapter-prose { color: var(--color-text-primary); }
+.chapter-prose::after { content: ""; display: block; clear: both; }
+.chapter-prose > * { max-width: 100%; }
+.chapter-prose .note p,
+.chapter-prose .note li { font-size: 17px; line-height: 1.6; margin-bottom: 0.5rem; color: var(--color-text-secondary); }
+.chapter-prose .note p:last-child { margin-bottom: 0; }
+@media (min-width: 1024px) {
+  .chapter-prose > * { max-width: calc(66.666% - 16px); }
+  .chapter-prose > .note {
+    float: right;
+    clear: right;
+    width: calc(33.333% - 8px);
+    max-width: none;
+    margin: 0.25rem 0 1.5rem 24px;
+  }
+  .chapter-prose > .wide { max-width: none; clear: both; }
+}

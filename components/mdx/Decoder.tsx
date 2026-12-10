@@ -1,74 +1,33 @@
+import { lang } from "./ui";
+
 interface DecoderProps {
   bio: string;
   dev: string;
   title?: string;
+  locale?: string;
 }
 
-export default function Decoder({ bio, dev, title }: DecoderProps) {
+/** "Biology / For developers": a full-width panel with two columns. */
+export default function Decoder({ bio, dev, title, locale }: DecoderProps) {
+  const pt = lang(locale) === "pt";
+  const head = "text-[13px] font-semibold";
   return (
-    <div
-      className="my-8 border font-brand text-sm"
-      style={{ borderColor: "var(--color-border-bright)" }}
+    <section
+      className="wide my-10 grid grid-cols-1 gap-6 rounded-2xl px-7 py-7 md:grid-cols-2 md:gap-12"
+      style={{ backgroundColor: "var(--color-surface)" }}
+      aria-label={title ?? (pt ? "Biologia e tradução para devs" : "Biology and its developer translation")}
     >
-      {/* Header */}
-      <div
-        className="flex items-center gap-3 border-b px-4 py-2 text-xs uppercase tracking-widest"
-        style={{
-          borderColor: "var(--color-border)",
-          backgroundColor: "var(--color-surface)",
-          color: "var(--color-text-muted)",
-        }}
-      >
-        <span style={{ color: "var(--color-accent-green)" }}>⟷</span>
-        <span>DECODER{title ? ` · ${title}` : ""}</span>
+      <div>
+        <p className={head} style={{ color: "var(--color-text-muted)" }}>{pt ? "Biologia" : "Biology"}</p>
+        <p className="mt-3 text-[17px] leading-relaxed" style={{ color: "var(--color-text-primary)" }}>{bio}</p>
       </div>
-
-      {/* Two columns */}
-      <div className="grid grid-cols-1 md:grid-cols-2">
-        {/* Biology side */}
-        <div
-          className="border-b p-5 md:border-b-0 md:border-r"
-          style={{ borderColor: "var(--color-border)" }}
-        >
-          <div
-            className="mb-3 text-[10px] uppercase tracking-widest"
-            style={{ color: "var(--color-text-muted)" }}
-          >
-            Biology
-          </div>
-          <p
-            className="text-[0.8125rem] leading-relaxed"
-            style={{
-              color: "var(--color-text-secondary)",
-              fontFamily: "inherit",
-            }}
-          >
-            {bio}
-          </p>
-        </div>
-
-        {/* Computation side */}
-        <div
-          className="p-5"
-          style={{ backgroundColor: "rgba(0,255,157,0.02)" }}
-        >
-          <div
-            className="mb-3 text-[10px] uppercase tracking-widest"
-            style={{ color: "var(--color-accent-green)" }}
-          >
-            {"{ }"} For Developers
-          </div>
-          <p
-            className="text-[0.8125rem] leading-relaxed"
-            style={{
-              color: "var(--color-text-secondary)",
-              fontFamily: "inherit",
-            }}
-          >
-            {dev}
-          </p>
-        </div>
+      <div className="md:pl-12 md:[box-shadow:inset_1px_0_0_var(--color-border)]">
+        <p className={head} style={{ color: "var(--color-text-muted)" }}>{pt ? "Para devs" : "For developers"}</p>
+        <p className="mt-3 text-[17px] leading-relaxed" style={{ color: "var(--color-text-primary)" }}>
+          <span aria-hidden="true" className="mr-1.5" style={{ color: "var(--color-brand)" }}>›</span>
+          {dev}
+        </p>
       </div>
-    </div>
+    </section>
   );
 }

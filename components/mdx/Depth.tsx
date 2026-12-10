@@ -1,52 +1,36 @@
 "use client";
 
 import { useState } from "react";
+import { lang } from "./ui";
 
 interface DepthProps {
   title?: string;
   children: React.ReactNode;
+  locale?: string;
 }
 
-export default function Depth({ title, children }: DepthProps) {
+/** "Go deeper": a collapsible white card in the text column. */
+export default function Depth({ title, children, locale }: DepthProps) {
   const [open, setOpen] = useState(false);
-
+  const pt = lang(locale) === "pt";
   return (
-    <div
-      className="my-6 border font-brand text-sm"
-      style={{ borderColor: "var(--color-border)" }}
-    >
+    <section className="my-7 rounded-2xl" style={{ backgroundColor: "var(--color-surface)" }}>
       <button
+        type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-center gap-3 px-4 py-3 text-left text-xs uppercase tracking-widest transition-colors"
-        style={{
-          backgroundColor: open
-            ? "rgba(0,255,157,0.04)"
-            : "var(--color-surface)",
-          color: open ? "var(--color-accent-green)" : "var(--color-text-muted)",
-          borderBottom: open ? "1px solid var(--color-border)" : "none",
-        }}
+        aria-expanded={open}
+        className="flex w-full items-center gap-3 px-6 py-4 text-left text-[17px] font-semibold"
+        style={{ color: "var(--color-primary)" }}
       >
-        <span
-          className="transition-transform duration-200"
-          style={{ display: "inline-block", transform: open ? "rotate(90deg)" : "rotate(0deg)" }}
+        <svg
+          width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"
+          style={{ transform: open ? "rotate(90deg)" : "none", transition: "transform .2s" }}
         >
-          ▶
-        </span>
-        <span style={{ color: "var(--color-accent-green)", marginRight: 2 }}>⬇</span>
-        <span>{title ?? "Go deeper"}</span>
+          <path d="M9 6l6 6-6 6" />
+        </svg>
+        <span>{title ?? (pt ? "Para ir mais fundo" : "Go deeper")}</span>
       </button>
-
-      {open && (
-        <div
-          className="px-5 py-4 text-[0.8125rem] leading-relaxed"
-          style={{
-            color: "var(--color-text-secondary)",
-            backgroundColor: "rgba(0,255,157,0.015)",
-          }}
-        >
-          {children}
-        </div>
-      )}
-    </div>
+      {open && <div className="px-6 pb-5 [&_p]:text-[17px]">{children}</div>}
+    </section>
   );
 }

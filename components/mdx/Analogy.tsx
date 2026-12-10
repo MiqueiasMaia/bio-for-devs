@@ -1,25 +1,23 @@
+import { Badge, lang } from "./ui";
+
 interface AnalogyProps {
   children: React.ReactNode;
   title?: string;
+  locale?: string;
 }
 
-export default function Analogy({ children, title }: AnalogyProps) {
+/** Computational analogy, shown as a white side note. */
+export default function Analogy({ children, title, locale }: AnalogyProps) {
+  const pt = lang(locale) === "pt";
   return (
-    <div
-      className="my-8 border-l-2 px-5 py-4"
-      style={{
-        borderColor: "var(--color-accent-green)",
-        backgroundColor: "var(--color-accent-green-dim)",
-      }}
-    >
-      <div
-        className="mb-2 flex items-center gap-2 font-brand text-xs uppercase tracking-widest"
-        style={{ color: "var(--color-accent-green)" }}
-      >
-        <span>{"{ }"}</span>
-        <span>{title ?? "Computational Analogy"}</span>
-      </div>
-      <div style={{ color: "var(--color-text-secondary)" }}>{children}</div>
-    </div>
+    <aside className="note my-7 rounded-2xl px-6 py-5" style={{ backgroundColor: "var(--color-surface)" }} aria-label={pt ? "Analogia computacional" : "Computational analogy"}>
+      <Badge>{pt ? "Analogia" : "Analogy"}</Badge>
+      {title && (
+        <p className="mt-3 mb-2 text-lg font-bold leading-snug" style={{ color: "var(--color-primary)" }}>
+          {title}
+        </p>
+      )}
+      <div className={title ? "" : "mt-3"}>{children}</div>
+    </aside>
   );
 }

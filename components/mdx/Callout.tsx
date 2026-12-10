@@ -1,39 +1,36 @@
+import { Badge, lang } from "./ui";
+
 type CalloutType = "info" | "warning" | "tip";
 
 interface CalloutProps {
   children: React.ReactNode;
   type?: CalloutType;
   title?: string;
+  locale?: string;
 }
 
-const CONFIG: Record<CalloutType, { icon: string; colorVar: string; dimVar: string; label: string }> = {
-  info: { icon: "ℹ", colorVar: "--color-info", dimVar: "rgba(59,130,246,0.1)", label: "Note" },
-  warning: { icon: "⚠", colorVar: "--color-warning", dimVar: "rgba(245,158,11,0.1)", label: "Warning" },
-  tip: { icon: "★", colorVar: "--color-accent-green", dimVar: "--color-accent-green-dim", label: "Tip" },
+const LABELS = {
+  en: { info: "Note", warning: "Watch out", tip: "Tip" },
+  pt: { info: "Nota", warning: "Atenção", tip: "Dica" },
 };
 
-export default function Callout({ children, type = "info", title }: CalloutProps) {
-  const cfg = CONFIG[type];
-  const dimBg = cfg.dimVar.startsWith("--")
-    ? `var(${cfg.dimVar})`
-    : cfg.dimVar;
-
+/** Side note. Warnings use the ochre attention colour; notes and tips are white. */
+export default function Callout({ children, type = "info", title, locale }: CalloutProps) {
+  const l = lang(locale);
+  const warn = type === "warning";
   return (
-    <div
-      className="my-6 border-l-2 px-5 py-4"
-      style={{
-        borderColor: `var(${cfg.colorVar})`,
-        backgroundColor: dimBg,
-      }}
+    <aside
+      className="note my-7 rounded-2xl px-6 py-5"
+      style={{ backgroundColor: warn ? "var(--color-warning-bg)" : "var(--color-surface)" }}
+      aria-label={LABELS[l][type]}
     >
-      <div
-        className="mb-2 flex items-center gap-2 font-brand text-xs uppercase tracking-widest"
-        style={{ color: `var(${cfg.colorVar})` }}
-      >
-        <span>{cfg.icon}</span>
-        <span>{title ?? cfg.label}</span>
-      </div>
-      <div style={{ color: "var(--color-text-secondary)" }}>{children}</div>
-    </div>
+      <Badge tone={warn ? "white" : "soft"}>{LABELS[l][type]}</Badge>
+      {title && (
+        <p className="mt-3 mb-2 text-lg font-bold leading-snug" style={{ color: warn ? "var(--color-warning)" : "var(--color-primary)" }}>
+          {title}
+        </p>
+      )}
+      <div className={title ? "" : "mt-3"}>{children}</div>
+    </aside>
   );
 }

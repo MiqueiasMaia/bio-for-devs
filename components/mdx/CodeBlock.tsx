@@ -7,49 +7,29 @@ interface CodeBlockProps {
   className?: string;
 }
 
+/** Code block on a deep-navy panel, in Source Code Pro. */
 export default function CodeBlock({ children, filename, language, className }: CodeBlockProps) {
   const lang = language ?? (className?.replace("language-", "") || "");
-
   return (
-    <div className="my-6">
+    <figure className="my-7 overflow-hidden rounded-2xl" style={{ backgroundColor: "#0E1B30" }}>
       {(filename || lang) && (
-        <div
-          className="flex items-center justify-between border border-b-0 px-4 py-2 font-mono text-xs"
-          style={{
-            backgroundColor: "var(--color-surface)",
-            borderColor: "var(--color-border)",
-            color: "var(--color-text-muted)",
-          }}
-        >
+        <figcaption className="flex items-center justify-between px-5 pt-3 text-[13px] font-semibold" style={{ color: "rgba(243, 244, 246, 0.6)" }}>
           <span>{filename ?? lang}</span>
-          {filename && lang && (
-            <span style={{ color: "var(--color-accent-cyan)" }}>{lang}</span>
-          )}
-        </div>
+          {filename && lang && <span>{lang}</span>}
+        </figcaption>
       )}
-      <pre
-        className="overflow-x-auto px-5 py-4 font-mono text-sm leading-relaxed border"
-        style={{
-          backgroundColor: "var(--color-surface)",
-          borderColor: "var(--color-border)",
-          color: "var(--color-text-primary)",
-        }}
-      >
+      <pre className="overflow-x-auto px-5 py-4 font-mono text-[15px] leading-[1.7]" style={{ color: "#E6EAF0" }}>
         <code>{children}</code>
       </pre>
-    </div>
+    </figure>
   );
 }
 
 export function InlineCode({ children }: { children?: React.ReactNode }) {
   return (
     <code
-      className="font-mono text-[0.875em] px-1.5 py-0.5 border"
-      style={{
-        backgroundColor: "var(--color-surface)",
-        borderColor: "var(--color-border)",
-        color: "var(--color-accent-cyan)",
-      }}
+      className="rounded-md px-1.5 py-0.5 font-mono text-[0.85em]"
+      style={{ backgroundColor: "var(--color-surface-hover)", color: "var(--color-primary)" }}
     >
       {children}
     </code>

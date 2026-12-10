@@ -1,28 +1,21 @@
+import { Badge, lang } from "./ui";
+
 interface InPracticeProps {
   children: React.ReactNode;
   tool?: string;
+  locale?: string;
 }
 
-export default function InPractice({ children, tool }: InPracticeProps) {
+/** "In practice" block: a white card in the text column, naming the tool. */
+export default function InPractice({ children, tool, locale }: InPracticeProps) {
+  const pt = lang(locale) === "pt";
   return (
-    <div
-      className="my-8 border-l-2 px-5 py-4"
-      style={{
-        borderColor: "var(--color-accent-cyan)",
-        backgroundColor: "var(--color-accent-cyan-dim)",
-      }}
-    >
-      <div
-        className="mb-2 flex items-center gap-2 font-brand text-xs uppercase tracking-widest"
-        style={{ color: "var(--color-accent-cyan)" }}
-      >
-        <span>{"</>"}</span>
-        <span>In Practice</span>
-        {tool && (
-          <span style={{ color: "var(--color-text-muted)" }}>— {tool}</span>
-        )}
+    <section className="my-8 rounded-2xl px-6 py-5" style={{ backgroundColor: "var(--color-surface)" }}>
+      <div className="mb-3 flex flex-wrap items-center gap-2">
+        <Badge>{pt ? "Na prática" : "In practice"}</Badge>
+        {tool && <span className="text-[15px] font-semibold" style={{ color: "var(--color-text-muted)" }}>{tool}</span>}
       </div>
-      <div style={{ color: "var(--color-text-secondary)" }}>{children}</div>
-    </div>
+      {children}
+    </section>
   );
 }

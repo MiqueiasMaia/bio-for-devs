@@ -2,17 +2,16 @@
 
 import { useEffect, useState } from "react";
 
+/** Brick reading-progress bar along the top edge of the page. */
 export default function ReadingProgress() {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     function update() {
       const el = document.documentElement;
-      const scrolled = el.scrollTop || document.body.scrollTop;
       const total = el.scrollHeight - el.clientHeight;
-      setProgress(total > 0 ? (scrolled / total) * 100 : 0);
+      setProgress(total > 0 ? (el.scrollTop / total) * 100 : 0);
     }
-
     window.addEventListener("scroll", update, { passive: true });
     update();
     return () => window.removeEventListener("scroll", update);
@@ -20,12 +19,15 @@ export default function ReadingProgress() {
 
   return (
     <div
-      className="fixed top-0 left-0 right-0 z-[60] h-[2px] origin-left transition-transform duration-75"
-      style={{
-        backgroundColor: "var(--color-accent-green)",
-        transform: `scaleX(${progress / 100})`,
-        boxShadow: "0 0 8px var(--color-accent-green)",
-      }}
-    />
+      role="progressbar"
+      aria-label="Reading progress"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(progress)}
+      className="fixed top-0 left-0 right-0 z-[60] h-1"
+      style={{ backgroundColor: "var(--color-border)" }}
+    >
+      <div className="h-1" style={{ width: `${progress}%`, backgroundColor: "var(--color-brand)" }} />
+    </div>
   );
 }
