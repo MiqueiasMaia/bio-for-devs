@@ -16,7 +16,26 @@
     "noInstall": "No install",
     "part": "Part",
     "labAvailable": "Interactive lab",
-    "open": "Open"
+    "open": "Open",
+    "titleA": "Code",
+    "titleB": "labs",
+    "lede": "Run and modify Python directly in your browser. No install: each lab lives inside its chapter, next to the biology it explains.",
+    "meta": "{labs} labs in {chapters} chapters · Python · runs in your browser",
+    "groupMeta": "{labs} labs in {chapters} chapters",
+    "groupMetaOne": "{labs} labs",
+    "lab": "Lab",
+    "labsN": "{count} labs",
+    "openIn": "Open in chapter {number}",
+    "summaries": {
+      "dna-the-source-code": "Compute the GC content of a sequence and build its reverse complement.",
+      "genes-functions-in-the-source-code": "Split a toy gene into its parts and count the exons and introns.",
+      "replication-the-git-clone-of-life": "Build the complementary strand and simulate the two daughter molecules of replication.",
+      "rna-the-bytecode": "Convert DNA to mRNA and find the open reading frames between start and stop codons.",
+      "proteins-the-runtime-executable": "Profile a protein — the insulin B-chain — as hydrophobic, polar or charged residues.",
+      "the-central-dogma": "Transcribe a DNA template into mRNA, then translate it into a protein, codon by codon.",
+      "mutations-and-variants": "Apply a point mutation and check whether the protein changes.",
+      "evolution-as-optimization": "Evolve random DNA strings toward a target with a small genetic algorithm."
+    }
   },
   "hero": {
     "title": "Bio for Devs",

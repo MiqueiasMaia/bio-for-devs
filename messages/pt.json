@@ -16,7 +16,26 @@
     "noInstall": "Sem instalação",
     "part": "Parte",
     "labAvailable": "Lab interativo",
-    "open": "Abrir"
+    "open": "Abrir",
+    "titleA": "Labs de",
+    "titleB": "código",
+    "lede": "Rode e modifique Python direto no navegador. Sem instalar nada: cada lab vive dentro do seu capítulo, ao lado da biologia que ele explica.",
+    "meta": "{labs} labs em {chapters} capítulos · Python · roda no navegador",
+    "groupMeta": "{labs} labs em {chapters} capítulos",
+    "groupMetaOne": "{labs} labs",
+    "lab": "Lab",
+    "labsN": "{count} labs",
+    "openIn": "Abrir no capítulo {number}",
+    "summaries": {
+      "dna-the-source-code": "Calcule o conteúdo GC de uma sequência e monte seu complemento reverso.",
+      "genes-functions-in-the-source-code": "Divida um gene de brinquedo em suas partes e conte éxons e íntrons.",
+      "replication-the-git-clone-of-life": "Monte a fita complementar e simule as duas moléculas-filhas da replicação.",
+      "rna-the-bytecode": "Converta DNA em mRNA e encontre as fases abertas de leitura entre os códons de início e de parada.",
+      "proteins-the-runtime-executable": "Trace o perfil de uma proteína — a cadeia B da insulina — em resíduos hidrofóbicos, polares ou carregados.",
+      "the-central-dogma": "Transcreva um molde de DNA em mRNA e depois traduza em proteína, códon por códon.",
+      "mutations-and-variants": "Aplique uma mutação pontual e verifique se a proteína muda.",
+      "evolution-as-optimization": "Evolua sequências aleatórias de DNA em direção a um alvo com um pequeno algoritmo genético."
+    }
   },
   "hero": {
     "title": "Bio for Devs",

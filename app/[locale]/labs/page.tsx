@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { CURRICULUM } from "@/lib/chapters";
+import { loadChapter } from "@/lib/mdx";
 import {
   localizedAlternates,
   localizedUrl,
@@ -46,124 +47,103 @@ export default async function LabsPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("labs");
+  const tc = await getTranslations("chapters");
   const isEn = locale === "en";
 
-  const labParts = CURRICULUM.map((part) => ({
-    ...part,
-    chapters: part.chapters.filter((c) => c.hasLab),
-  })).filter((part) => part.chapters.length > 0);
+  // Only chapters whose content really carries a lab; the count comes from
+  // the chapter itself, so the page can't drift from what readers will find.
+  const labParts = (
+    await Promise.all(
+      CURRICULUM.map(async (part) => {
+        const chapters = (
+          await Promise.all(
+            part.chapters
+              .filter((c) => c.hasLab)
+              .map(async (c) => {
+                const data = await loadChapter(c.slug, locale);
+                const labs = (data?.content.match(/<Lab\b/g) ?? []).length;
+                return { ...c, labs };
+              }),
+          )
+        ).filter((c) => c.labs > 0);
+        return { ...part, chapters, labs: chapters.reduce((a, c) => a + c.labs, 0) };
+      }),
+    )
+  ).filter((part) => part.chapters.length > 0);
 
-  const totalLabs = labParts.reduce((acc, p) => acc + p.chapters.length, 0);
+  const totalLabs = labParts.reduce((acc, p) => acc + p.labs, 0);
+  const totalChapters = labParts.reduce((acc, p) => acc + p.chapters.length, 0);
 
   return (
     <>
       <Navbar />
-      <div className="mx-auto max-w-4xl px-4 pt-32 pb-24 md:px-6">
-        {/* Header */}
-        <div className="mb-16">
-          <p
-            className="mb-3 font-brand text-xs uppercase tracking-widest"
-            style={{ color: "var(--color-accent-green)" }}
-          >
-            {t("eyebrow")}
-          </p>
-          <h1
-            className="mb-4 font-brand text-3xl font-bold tracking-tight md:text-4xl"
-            style={{ color: "var(--color-text-primary)" }}
-          >
-            {t("heading")}
-          </h1>
-          <p
-            className="max-w-xl text-base leading-relaxed"
-            style={{ color: "var(--color-text-secondary)" }}
-          >
-            {t("description")}
-          </p>
+      <main className="mx-auto w-full max-w-[1440px] px-5 pt-28 pb-28 md:px-10 lg:px-16">
+        <h1
+          className="font-bold leading-[1.02] tracking-tight"
+          style={{ color: "var(--color-primary)", fontSize: "clamp(44px, 5.2vw, 72px)" }}
+        >
+          {t("titleA")} <span style={{ color: "var(--color-brand)" }}>{t("titleB")}</span>
+        </h1>
+        <p
+          className="mt-5 max-w-[820px] text-xl leading-snug md:text-2xl"
+          style={{ color: "var(--color-text-secondary)" }}
+        >
+          {t("lede")}
+        </p>
+        <p className="mt-4 text-[15px]" style={{ color: "var(--color-text-muted)" }}>
+          {t("meta", { labs: totalLabs, chapters: totalChapters })}
+        </p>
 
-          {/* Meta row */}
-          <div
-            className="mt-6 flex flex-wrap gap-6 border-t pt-6 font-brand text-xs uppercase tracking-widest"
-            style={{
-              borderColor: "var(--color-border)",
-              color: "var(--color-text-muted)",
-            }}
-          >
-            <span>
-              <span style={{ color: "var(--color-accent-green)" }}>
-                {totalLabs}
-              </span>{" "}
-              {t("labsCount")}
-            </span>
-            <span>{t("runtime")}</span>
-            <span>{t("noInstall")}</span>
-          </div>
-        </div>
-
-        {/* Lab list by part */}
-        <div className="space-y-12">
-          {labParts.map((part) => (
-            <section key={part.number}>
-              {/* Part header */}
-              <div
-                className="mb-6 flex items-center gap-4 border-b pb-3"
-                style={{ borderColor: "var(--color-border)" }}
-              >
-                <span
-                  className="font-brand text-xs uppercase tracking-widest"
-                  style={{ color: "var(--color-text-muted)" }}
-                >
-                  {t("part")} {part.number}
+        {labParts.map((part) => {
+          const partNo = String(part.number).padStart(2, "0");
+          const id = `labs-part-${partNo}`;
+          return (
+            <section key={part.number} aria-labelledby={id} className="mt-16">
+              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <h2 id={id} className="text-[26px] font-bold leading-tight md:text-[30px]" style={{ color: "var(--color-primary)" }}>
+                  {t("part")} {partNo} · {tc(`parts.${part.number}`)}
+                </h2>
+                <span className="text-base" style={{ color: "var(--color-text-muted)" }}>
+                  {part.chapters.length > 1
+                    ? t("groupMeta", { labs: part.labs, chapters: part.chapters.length })
+                    : t("groupMetaOne", { labs: part.labs })}
                 </span>
               </div>
-
-              {/* Chapter cards */}
-              <div className="space-y-4">
+              <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {part.chapters.map((chapter) => (
                   <Link
                     key={chapter.slug}
                     href={`/chapters/${chapter.slug}`}
-                    className="group flex items-start justify-between border p-5 transition-colors"
-                    style={{
-                      borderColor: "var(--color-border)",
-                      backgroundColor: "transparent",
-                    }}
+                    className="flex flex-col gap-3 rounded-2xl p-6 transition-shadow hover:[box-shadow:0_0_0_2px_var(--color-accent-green)]"
+                    style={{ backgroundColor: "var(--color-surface)" }}
                   >
-                    <div className="flex items-start gap-4">
-                      <span
-                        className="mt-0.5 shrink-0 font-brand text-xs"
-                        style={{ color: "var(--color-text-muted)" }}
-                      >
+                    <div className="flex items-center justify-between">
+                      <span className="text-4xl font-bold leading-none tracking-tight" style={{ color: "var(--color-brand)" }}>
                         {chapter.number}
                       </span>
-                      <div>
-                        <p
-                          className="font-brand text-sm font-medium transition-colors group-hover:opacity-80"
-                          style={{ color: "var(--color-text-primary)" }}
-                        >
-                          {isEn ? chapter.titleEn : chapter.titlePt}
-                        </p>
-                        <p
-                          className="mt-1 font-brand text-xs uppercase tracking-widest"
-                          style={{ color: "var(--color-accent-green)" }}
-                        >
-                          {t("labAvailable")}
-                        </p>
-                      </div>
+                      <span
+                        className="rounded-full px-2.5 py-0.5 text-[13px] font-semibold"
+                        style={{ backgroundColor: "var(--color-surface-hover)", color: "var(--color-primary)" }}
+                      >
+                        {chapter.labs > 1 ? t("labsN", { count: chapter.labs }) : t("lab")}
+                      </span>
                     </div>
-
-                    <span
-                      className="mt-0.5 shrink-0 font-brand text-xs uppercase tracking-widest transition-opacity group-hover:opacity-100"
-                      style={{ color: "var(--color-text-muted)", opacity: 0.4 }}
-                    >
-                      {t("open")} →
+                    <h3 className="text-[21px] font-bold leading-tight" style={{ color: "var(--color-primary)" }}>
+                      {isEn ? chapter.titleEn : chapter.titlePt}
+                    </h3>
+                    <p className="text-base leading-normal" style={{ color: "var(--color-text-secondary)" }}>
+                      {t(`summaries.${chapter.slug}`)}
+                    </p>
+                    <span className="mt-auto pt-2 text-[15px] font-semibold" style={{ color: "var(--color-accent-green)" }}>
+                      {t("openIn", { number: chapter.number })} →
                     </span>
                   </Link>
                 ))}
               </div>
             </section>
-          ))}
-        </div>
-      </div>
+          );
+        })}
+      </main>
       <Footer />
     </>
   );
