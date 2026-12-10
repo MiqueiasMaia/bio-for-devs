@@ -205,11 +205,14 @@ def translate_dna(dna):
         protein.append(aa)
     return protein
 
-def point_mutate(dna, position, new_base):
-    return dna[:position] + new_base + dna[position+1:]
+def point_mutate(dna, index, old_base, new_base):
+    """Troca a base num índice (que começa em 0), conferindo se a base antiga é a esperada."""
+    if dna[index] != old_base:
+        raise ValueError(f"index {index}: {dna[index]} != {old_base}")
+    return dna[:index] + new_base + dna[index+1:]
 
 original = "ATGGCTGAGCGT"
-mutant = point_mutate(original, 5, "T")   # posição 5: C -> T
+mutant = point_mutate(original, 4, "C", "T")   # 5ª base (índice 4): C -> T, GCT -> GTT
 
 orig_protein = translate_dna(original)
 mut_protein  = translate_dna(mutant)
@@ -220,5 +223,5 @@ print()
 if orig_protein == mut_protein:
     print("Resultado: mutação sinônima (silenciosa) -- mesma proteína")
 else:
-    print("Resultado: mutação missense -- proteína alterada na posição", 
-          next(i for i,(a,b) in enumerate(zip(orig_protein,mut_protein)) if a!=b) + 1)`} />
+    pos = next(i for i, (a, b) in enumerate(zip(orig_protein, mut_protein)) if a != b)
+    print(f"Resultado: mutação missense -- aminoácido {pos + 1} mudou de {orig_protein[pos]} para {mut_protein[pos]}")`} />

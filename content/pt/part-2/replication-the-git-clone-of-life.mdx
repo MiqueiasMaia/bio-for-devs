@@ -137,30 +137,33 @@ A entrada aberrante na fase S — replicar o DNA sem licenciamento adequado e co
   dev="Replicação é um git clone distribuído com verificação de integridade embutida. A helicase é o descompressor, a DNA polimerase é o processo de escrita (5'→3' apenas — como um stream que só faz append), a fita líder é escrita sequencial, a fita tardia é chunked (fragmentos de Okazaki = escritas em lotes depois unidas). Taxa de erro após revisão: 1e-10 — melhor que a maioria dos checksums."
 />
 
-<Lab title="Simulando a Replicação do DNA" code={`# Replicação do DNA: cada fita serve como molde para uma nova fita complementar.
-# O resultado são duas moléculas de fita dupla idênticas.
+<Lab title="Simulando a Replicação do DNA" code={`# A replicação do DNA é semiconservativa: cada fita da molécula original
+# serve de molde, e cada filha fica com uma fita antiga e uma nova.
+# As duas filhas terminam com a mesma sequência da original.
+
+COMPLEMENT = {"A": "T", "T": "A", "G": "C", "C": "G"}
+
+def complement(strand):
+    return "".join(COMPLEMENT[b] for b in strand)
 
 def replicate(dna):
-    complement = {"A": "T", "T": "A", "G": "C", "C": "G"}
-    strand1 = dna
-    strand2 = "".join(complement[b] for b in dna)
-    new_strand1 = "".join(complement[b] for b in strand2)  # molde = fita2
-    new_strand2 = "".join(complement[b] for b in strand1)  # molde = fita1
-    return (strand1, new_strand1), (strand2, new_strand2)
+    old_top = dna                      # 5' -> 3'
+    old_bottom = complement(dna)       # 3' -> 5', pareada base a base com old_top
+    new_bottom = complement(old_top)   # construída sobre a fita de cima antiga
+    new_top = complement(old_bottom)   # construída sobre a fita de baixo antiga
+    return (old_top, new_bottom), (new_top, old_bottom)
+
+def show(title, molecule):
+    top, bottom = molecule
+    print(title)
+    print("  5'-" + top + "-3'")
+    print("  3'-" + bottom + "-5'")
+    print()
 
 original = "ATCGATCGTTACG"
 daughter1, daughter2 = replicate(original)
 
-print("Dupla hélice original:")
-print("  5'-" + daughter1[0] + "-3'")
-print("  3'-" + daughter1[1][::-1] + "-5'")
-print()
-print("Molécula-filha 1 (idêntica ao original):")
-print("  5'-" + daughter1[0] + "-3'")
-print("  3'-" + daughter1[1][::-1] + "-5'")
-print()
-print("Molécula-filha 2 (idêntica ao original):")
-print("  5'-" + daughter2[1] + "-3'")
-print("  3'-" + daughter2[0][::-1] + "-5'")
-print()
-print("Ambas as filhas idênticas:", daughter1[0] == daughter2[1])`} />
+show("Dupla hélice original:", (original, complement(original)))
+show("Molécula-filha 1 (cima antiga + baixo nova):", daughter1)
+show("Molécula-filha 2 (cima nova + baixo antiga):", daughter2)
+print("Ambas as filhas idênticas:", daughter1 == daughter2)`} />

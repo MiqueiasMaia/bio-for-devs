@@ -145,30 +145,33 @@ The replication machinery is thus not just a copying mechanism — it is deeply 
   dev="Replication is a distributed git clone with built-in integrity checking. The helicase is the decompressor, DNA polymerase is the write process (5'→3' only — like a stream that can only append), the leading strand is sequential write, the lagging strand is chunked (Okazaki fragments = batched writes later joined). Error rate after proofreading: 1e-10 — better than most checksums."
 />
 
-<Lab title="Simulating DNA Replication" code={`# DNA replication: each strand serves as a template for a new complementary strand.
-# The result is two identical double-stranded molecules.
+<Lab title="Simulating DNA Replication" code={`# DNA replication is semiconservative: each strand of the original molecule
+# serves as a template, and each daughter keeps one old strand plus one new one.
+# Both daughters end up with the same sequence as the original.
+
+COMPLEMENT = {"A": "T", "T": "A", "G": "C", "C": "G"}
+
+def complement(strand):
+    return "".join(COMPLEMENT[b] for b in strand)
 
 def replicate(dna):
-    complement = {"A": "T", "T": "A", "G": "C", "C": "G"}
-    strand1 = dna
-    strand2 = "".join(complement[b] for b in dna)
-    new_strand1 = "".join(complement[b] for b in strand2)  # template = strand2
-    new_strand2 = "".join(complement[b] for b in strand1)  # template = strand1
-    return (strand1, new_strand1), (strand2, new_strand2)
+    old_top = dna                      # 5' -> 3'
+    old_bottom = complement(dna)       # 3' -> 5', paired base by base with old_top
+    new_bottom = complement(old_top)   # built on the old top strand
+    new_top = complement(old_bottom)   # built on the old bottom strand
+    return (old_top, new_bottom), (new_top, old_bottom)
+
+def show(title, molecule):
+    top, bottom = molecule
+    print(title)
+    print("  5'-" + top + "-3'")
+    print("  3'-" + bottom + "-5'")
+    print()
 
 original = "ATCGATCGTTACG"
 daughter1, daughter2 = replicate(original)
 
-print("Original double helix:")
-print("  5'-" + daughter1[0] + "-3'")
-print("  3'-" + daughter1[1][::-1] + "-5'")
-print()
-print("Daughter molecule 1 (identical to original):")
-print("  5'-" + daughter1[0] + "-3'")
-print("  3'-" + daughter1[1][::-1] + "-5'")
-print()
-print("Daughter molecule 2 (identical to original):")
-print("  5'-" + daughter2[1] + "-3'")
-print("  3'-" + daughter2[0][::-1] + "-5'")
-print()
-print("Both daughters identical:", daughter1[0] == daughter2[1])`} />
+show("Original double helix:", (original, complement(original)))
+show("Daughter molecule 1 (old top + new bottom):", daughter1)
+show("Daughter molecule 2 (new top + old bottom):", daughter2)
+print("Both daughters identical:", daughter1 == daughter2)`} />
