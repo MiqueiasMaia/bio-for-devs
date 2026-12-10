@@ -90,7 +90,15 @@
       "6": "Variação, Evolução e Doenças",
       "7": "Neurociência Computacional",
       "8": "Bioestatística e ML Aplicado à Biologia"
-    }
+    },
+    "indexLede": "As partes 0–3 são o núcleo: leia em ordem. As partes 4–8 são módulos: escolha as que combinam com o seu trabalho.",
+    "search": "Buscar capítulos",
+    "labLegend": "roda Python no navegador",
+    "partMeta": "{count} capítulos · {minutes} min de leitura",
+    "min": "min",
+    "empty": "Nenhum capítulo corresponde a “{query}”.",
+    "part": "Parte",
+    "indexTitleRest": " capítulos, {parts} partes"
   },
   "footer": {
     "madeBy": "Feito por",

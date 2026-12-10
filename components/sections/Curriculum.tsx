@@ -19,7 +19,7 @@ const HIGHLIGHTS: Record<number, [string, string]> = {
 };
 
 /** Suggested reading paths per profile (parts, in order). */
-const PATHS = [
+export const PATHS = [
   { key: "pathAll", parts: null },
   { key: "pathDev", parts: [0, 1, 2, 3] },
   { key: "pathData", parts: [0, 2, 6, 8] },
@@ -61,7 +61,7 @@ export default function Curriculum() {
         <div
           role="group"
           aria-label={t("showPath")}
-          className="inline-flex flex-wrap rounded-full border p-[3px]"
+          className="inline-flex flex-wrap rounded-[22px] border p-[3px] sm:rounded-full"
           style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-background)" }}
         >
           {PATHS.map((p, i) => (

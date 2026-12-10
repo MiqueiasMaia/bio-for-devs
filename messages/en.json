@@ -90,7 +90,15 @@
       "6": "Variation, Evolution and Disease",
       "7": "Computational Neuroscience",
       "8": "Biostatistics and ML Applied to Biology"
-    }
+    },
+    "indexLede": "Parts 0–3 are the core: read them in order. Parts 4–8 are modules: take the ones that match your work.",
+    "search": "Search chapters",
+    "labLegend": "runs Python in your browser",
+    "partMeta": "{count} chapters · {minutes} min of reading",
+    "min": "min",
+    "empty": "No chapter matches “{query}”.",
+    "part": "Part",
+    "indexTitleRest": " chapters, {parts} parts"
   },
   "footer": {
     "madeBy": "Made by",
