@@ -144,9 +144,17 @@
     }
   },
   "notFound": {
-    "title": "Página não encontrada",
-    "description": "A página que você está procurando não existe.",
-    "back": "Voltar para o início"
+    "eyebrow": "Erro 404",
+    "titleA": "Nenhum alinhamento ",
+    "titleB": "encontrado.",
+    "lede": "Este endereço não se alinha a nenhuma página. O link pode ser antigo, ou uma letra pode ter sofrido mutação no caminho.",
+    "browse": "Ver os capítulos",
+    "home": "Voltar ao início",
+    "figure": "O endereço pedido alinhado contra a página mais próxima deste site",
+    "closest": "Mais próximo:",
+    "mismatches": "{count, plural, one {# diferença} other {# diferenças}}",
+    "start": "Bons lugares para começar",
+    "metaTitle": "Página não encontrada"
   },
   "home": {
     "titleA": "Biologia para quem pensa em ",

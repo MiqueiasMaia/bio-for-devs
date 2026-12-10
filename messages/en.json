@@ -144,9 +144,17 @@
     }
   },
   "notFound": {
-    "title": "Page not found",
-    "description": "The page you're looking for doesn't exist.",
-    "back": "Go back home"
+    "eyebrow": "Error 404",
+    "titleA": "No match ",
+    "titleB": "found.",
+    "lede": "This address doesn't align to any page. The link may be old, or a letter may have mutated on the way here.",
+    "browse": "Browse the chapters",
+    "home": "Back to home",
+    "figure": "The requested address aligned against the closest page on this site",
+    "closest": "Closest hit:",
+    "mismatches": "{count, plural, one {# mismatch} other {# mismatches}}",
+    "start": "Good places to start",
+    "metaTitle": "Page not found"
   },
   "home": {
     "titleA": "Biology for people who think in ",
