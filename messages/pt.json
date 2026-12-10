@@ -5,7 +5,8 @@
     "about": "Sobre",
     "startReading": "Começar a Ler",
     "toggleTheme": "Alternar tema",
-    "switchLanguage": "EN"
+    "switchLanguage": "EN",
+    "glossary": "Glossário"
   },
   "labs": {
     "eyebrow": "Interativo",
@@ -190,5 +191,29 @@
     "collab": "Propor uma colaboração",
     "credits": "Feito por Manoel Miqueias Maia · Fiocruz · UIUC · Unifor",
     "license": "Texto licenciado sob"
+  },
+  "glossary": {
+    "titleRest": " termos, decodificados",
+    "lede": "Cada termo tem uma definição direta, uma analogia de software e a armadilha em que essa analogia pode te levar.",
+    "search": "Buscar termos e definições",
+    "searchLabel": "Buscar termos",
+    "category": "Categoria",
+    "cats": {
+      "all": "Todos",
+      "cell": "Célula",
+      "genetics": "Genética",
+      "omics": "Ômicas",
+      "statistics": "Estatística",
+      "immunology": "Imunologia",
+      "neuroscience": "Neurociência"
+    },
+    "terms": "Termos",
+    "definition": "Definição",
+    "analogy": "Analogia",
+    "pitfall": "Cuidado",
+    "link": "Link para este termo",
+    "empty": "Nenhum termo corresponde a “{query}”.",
+    "metaTitle": "Glossário",
+    "metaDescription": "Termos de biologia para desenvolvedores: definição direta, analogia de software e a armadilha que cada analogia pode trazer."
   }
 }

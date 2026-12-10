@@ -5,7 +5,8 @@
     "about": "About",
     "startReading": "Start Reading",
     "toggleTheme": "Toggle theme",
-    "switchLanguage": "PT"
+    "switchLanguage": "PT",
+    "glossary": "Glossary"
   },
   "labs": {
     "eyebrow": "Interactive",
@@ -190,5 +191,29 @@
     "collab": "Propose a collaboration",
     "credits": "Made by Manoel Miqueias Maia · Fiocruz · UIUC · Unifor",
     "license": "Text licensed under"
+  },
+  "glossary": {
+    "titleRest": " terms, decoded",
+    "lede": "Each term has a plain definition, an analogy from software, and the trap that analogy can lead you into.",
+    "search": "Search terms and definitions",
+    "searchLabel": "Search terms",
+    "category": "Category",
+    "cats": {
+      "all": "All",
+      "cell": "Cell",
+      "genetics": "Genetics",
+      "omics": "Omics",
+      "statistics": "Statistics",
+      "immunology": "Immunology",
+      "neuroscience": "Neuroscience"
+    },
+    "terms": "Terms",
+    "definition": "Definition",
+    "analogy": "Analogy",
+    "pitfall": "Watch out",
+    "link": "Link to this term",
+    "empty": "No term matches “{query}”.",
+    "metaTitle": "Glossary",
+    "metaDescription": "Biology terms for developers: a plain definition, a software analogy and the trap each analogy can lead you into."
   }
 }

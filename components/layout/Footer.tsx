@@ -49,6 +49,7 @@ export default function Footer() {
             {col(t("footerRead"), [
               <Link key="c" href="/chapters" className={linkCls}>{tn("chapters")}</Link>,
               <Link key="l" href="/labs" className={linkCls}>{tn("labs")}</Link>,
+              <Link key="g" href="/glossary" className={linkCls}>{tn("glossary")}</Link>,
               <Link key="h" href="/chapters/how-to-read-this-site" className={linkCls}>{t("howToRead")}</Link>,
             ])}
             {col(t("footerAuthor"), [

@@ -9,6 +9,7 @@ import Mark from "@/components/brand/Mark";
 const LINKS = [
   { href: "/chapters" as const, key: "chapters" },
   { href: "/labs" as const, key: "labs" },
+  { href: "/glossary" as const, key: "glossary" },
   { href: "/about" as const, key: "about" },
 ];
 
